@@ -22,6 +22,8 @@ Earlier experiments remain available for URL continuity:
 
 The two earlier LLM-wrapper experiments are explicitly archived, marked `noindex`, and have live external model calls disabled. They are preserved as historical prototypes and are not current recruiter proof.
 
-Existing case-study URLs remain unchanged. The downloadable PDF remains at `Hirro-Kuizon-Content-SEO-AI-Ops-CV-2026.pdf` for URL compatibility and is synchronized with the September 2026 positioning release; `cv.html` remains the browser-readable and printable version.
+Existing case-study URLs remain unchanged. The downloadable PDF remains at `Hirro-Kuizon-Content-SEO-AI-Ops-CV-2026.pdf` for URL compatibility and is synchronized with the December 2026 CV update; `cv.html` remains the browser-readable and printable version.
 
 The September 2026 positioning release updates the hiring surface to reflect verified growth from AI-assisted drafting into AI-assisted systems operations: research, production, QA, publishing and monitoring with authority-aware release control. It preserves existing case-study URLs, demos, visual identity and project boundaries; independent systems work is described as capability evidence rather than client engagement.
+
+The December 2026 update adds an ongoing commercial AI production engagement in anonymized form to the homepage, browser CV and downloadable CV. It describes current responsibilities rather than completed delivery or client outcomes. Client identity and proprietary materials remain confidential; existing positioning, case-study URLs and Systems Lab demonstrations are preserved.

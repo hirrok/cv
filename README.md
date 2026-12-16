@@ -12,6 +12,8 @@ Current featured artifacts:
 - `opportunity-intelligence.html`: deterministic structured assessment across six operating dimensions with transparent scoring and priority actions.
 - `roi-estimator.html`: hardened Automation Value Model comparing low/base/high recovery assumptions while separating capacity value, direct labor savings and automation cost.
 
+- `automation-workflow-trace.html`: deterministic workflow architecture demonstration covering intake, JSON normalization, scoring, failure handling, auditability and human release control.
+
 Earlier experiments remain available for URL continuity:
 
 - `business-scorecard.html`

@@ -1,6 +1,6 @@
 /* R04 deterministic state and navigation tests. No DOM rendering claimed. */
 const assert=require('node:assert/strict');
-const {initial,transition,legacyTarget,stationIndex,limits}=require('./workshop.js');
+const {initial,transition,legacyTarget,stationIndex,limits,JOURNAL,CAREER,CASES,SYSTEMS}=require('./workshop.js');
 let s=initial();
 assert.equal(s.powered,false);assert.equal(s.envelope,false);
 for(const k of ['journal','cv','work']){
@@ -44,8 +44,9 @@ const action=a=>{const b=new E({action:a});b.closest=()=>b;ids.inspector.fire('c
 const trigger=k=>{const b=objects.find(o=>o.dataset.object===k);let prevented=false;b.fire('click',{preventDefault:()=>prevented=true});assert.equal(prevented,true);assert.equal(ids.inspector.open,true);assert.equal(focused,ids.close);assert.match(html(),/id="object-title"/);return b}
 let b=trigger('journal');action('journal-next');assert.match(html(),/Time is worth protecting/);ids.inspector.close();assert.equal(focused,b);b=trigger('journal');action('journal-next');action('journal-next');assert.match(html(),/Listen on Apple Podcasts/);ids.inspector.close();
 b=trigger('cv');action('cv-next');assert.match(html(),/2023–present/);ids.inspector.close();
-b=trigger('work');assert.match(html(),/kt02-cover.webp/);assert.match(html(),/physical-trigger/);action('projector');assert.match(html(),/Projection \/ documented work/);assert.match(html(),/<video controls playsinline muted preload="none"/);assert.match(html(),/kt02-excerpt.mp4/);action('work-next');assert.match(html(),/Watch related public coverage/);action('work-next');assert.match(html(),/RECON Plumbing NSW/);ids.inspector.close();
-b=trigger('lab');action('power');assert.match(html(),/LOCAL CONTROL PANEL/);action('gate-next');assert.match(html(),/PREPARED/);action('gate-next');assert.match(html(),/APPROVED/);action('gate-next');assert.match(html(),/SIMULATED RELEASE/);ids.inspector.close();
+b=trigger('work');assert.match(html(),/NVIDIA GeForce Philippines/);assert.match(html(),/Vertux, ASUS ROG and MSI/);assert.match(html(),/224.5K/);assert.match(html(),/case-picker/);assert.match(html(),/physical-trigger/);action('work-next');assert.match(html(),/RECON Plumbing NSW/);
+ids['object-content'].fire('change',{target:{id:'case-picker',value:'2'}});assert.match(html(),/kt02-cover.webp/);action('projector');assert.match(html(),/Projection \/ documented work/);assert.match(html(),/<video controls playsinline muted preload="none"/);assert.match(html(),/kt02-excerpt.mp4/);action('work-next');assert.match(html(),/Independent AI systems operations/);action('work-next');assert.match(html(),/Podcast production support/);ids.inspector.close();
+b=trigger('lab');assert.match(html(),/Growth Operations Command Center/);assert.match(html(),/Full systems lab/);action('power');assert.match(html(),/LOCAL CONTROL PANEL/);action('gate-next');assert.match(html(),/PREPARED/);action('gate-next');assert.match(html(),/APPROVED/);action('gate-next');assert.match(html(),/SIMULATED RELEASE/);ids.inspector.close();
 b=trigger('contact');action('envelope');assert.match(html(),/mailto:hirro.kuizon@gmail.com/);ids.inspector.close();assert.equal(focused,b);assert.equal(objects.filter(o=>o.classes.has('visited')).length,10);
 ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'true');ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'false');console.log('PASS: mocked DOM navigation, direct object actions, publication media, podcast link, optional sound state, terminal simulation, contact reveal, focus and progress.');
 
@@ -65,3 +66,15 @@ const css=fs.readFileSync(__dirname+'/workshop.css','utf8');
 assert.match(css,/\.fallback-object:target\{display:flex;position:fixed/);
 assert.match(css,/font-family:"Ribbon Impression"/);
 console.log('PASS: native fixed popup and close links, no visible discovery labels, embedded ribbon font.');
+
+assert.equal(limits.cv,7);assert.equal(limits.work,5);
+assert.equal(transition(initial(),'work-pick-2').work,2);
+assert.equal(transition(initial(),'work-pick-999').work,4);
+for(const c of CAREER){assert.ok(markup.includes(c.title));assert.ok(markup.includes(c.body));}
+for(const c of CASES){assert.ok(markup.includes(c.title));assert.ok(markup.includes(c.body));assert.ok(markup.includes(c.note));for(const [value,label] of c.metrics){assert.ok(markup.includes(value));assert.ok(markup.includes(label));}}
+for(const [title,url,desc] of SYSTEMS){assert.ok(markup.includes(title));assert.ok(markup.includes(url));assert.ok(markup.includes(desc));}
+assert.match(markup,/class="fast-link" href="classic.html">Portfolio/);
+assert.match(markup,/class="fast-link" href="cv.html">CV/);
+assert.match(markup,/class="fast-link" href="classic.html#contact">Contact/);
+assert.match(markup,/name="robots" content="noindex,nofollow"/);
+console.log('PASS: seven career pages, five cases, four systems, identical native-popup evidence, bounded case selection, direct routes, publication guard.');

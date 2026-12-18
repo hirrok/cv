@@ -6,23 +6,137 @@ const JOURNAL=[
  {title:'Ibig Sabihin.',body:'<p>A personal storytelling and conversation podcast in Filipino and English, hosted by Hirro Kuizon.</p><p>One public episode: a reflection on trading the campfire for the phone screen.</p><a href="https://podcasts.apple.com/au/podcast/ibig-sabihin/id1696273985">Listen on Apple Podcasts ↗</a>'}
 ];
 const CAREER=[
- {title:'Hirro Mac Joseph Kuizon',body:'<p>Content systems / Community &amp; growth operations / AI-assisted execution</p><p>Philippines · Remote · Part-time &amp; fractional</p><p>Independent creative and operational work.</p>'},
- {title:'2023–present',body:'<p><strong>Independent digital marketing, content &amp; AI systems operations.</strong></p><p>SEO content, reporting, media production, web publishing, research and workflows with human review at consequential release points.</p>'},
- {title:'2017–2023',body:'<p><strong>NVIDIA GeForce Philippines</strong></p><p>Social Media &amp; Community Manager, contracted via First Tier Brands. Community and editorial programs, creator coordination, local campaigns and reporting.</p>'},
- {title:'2013–2017',body:'<p><strong>Rumble Royale</strong> · Co-founder &amp; Marketing Head.</p><p>Built a Philippine gaming community and led marketing, content and partner relationships.</p><p class="meta">Selected timeline. Full employment history and qualifications remain in the CV.</p>'}
+ {
+  "title": "Hirro Mac Joseph Kuizon",
+  "body": "<p>Content systems · Community &amp; growth operations · AI-assisted execution</p><p>Philippines · Remote · Part-time &amp; fractional · Async collaboration</p><p>Six years supporting NVIDIA GeForce Philippines through First Tier Brands. I turn business knowledge into content, communities and repeatable operations, from research and production through review, publishing and measurement.</p><h4>What I can own</h4><ul><li>Editorial planning, briefs, community programs and creator coordination.</li><li>Campaign tracking, approvals, website updates and performance reporting.</li><li>AI-assisted production workflows, explicit sources, QA and human approval at consequential release points.</li></ul>"
+ },
+ {
+  "title": "2023–present",
+  "body": "<p><strong>Independent digital marketing, content &amp; AI systems operations.</strong></p><p>Client and independent work: SEO content, reporting, website maintenance, media production and AI-assisted operating workflows.</p><ul><li>RECON Plumbing NSW, March 2025–June 2026: connected field-job knowledge with useful web content, search analysis and owner reporting.</li><li>Podcast production support, 2025: long-form editing and repurposing with Descript; audio mastering with Auphonic.</li><li>Independent AI systems work, 2026: research, production, web publishing, QA, analytics and recurring monitoring with human review at release.</li></ul>"
+ },
+ {
+  "title": "2023–2024",
+  "body": "<p><strong>Virtual Assistant — AML Compliance</strong></p><p>Remote administrative and documentation support for cryptocurrency-related compliance audits.</p>"
+ },
+ {
+  "title": "June 2017–2023",
+  "body": "<p><strong>NVIDIA GeForce Philippines</strong> · Social Media &amp; Community Manager, contracted via First Tier Brands.</p><p>Community and editorial programs, UGC, contributor rewards, seasonal activations and product-launch discussions. Coordinated influencer relationships, agency discussions, product seeding, publishing approvals and post-campaign reporting.</p><p>Supported TNC Dayo Series partner onboarding and field execution with Vertux, ASUS ROG and MSI across relevant event legs. Prepared monthly performance reports and quarterly KPI proposals for agency and NVIDIA stakeholder review.</p><p><a href=\"case-studies/nvidia-geforce-ph.html\">Documented NVIDIA case study →</a></p>"
+ },
+ {
+  "title": "2013–June 2017",
+  "body": "<p><strong>Rumble Royale</strong> · Co-founder &amp; Marketing Head.</p><p>Co-founded a Philippine gaming community and led marketing, content, community development and partner acquisition during its founding community and events period.</p><p>Related coverage: <a href=\"https://esports.inquirer.net/11989/watch-the-world-championship-finals-of-league-of-legends-at-sm-north-edsa-on-halloween\">2015 Worlds viewing party — Inquirer Esports</a> · <a href=\"https://www.facebook.com/PotatoTornadoYuuko/posts/saving-the-best-event-post-for-last-huwaaaw-xdokay-so-lemme-get-this-straighti-t/682101621942128/\">2016 event recap — Yuuko Ishikawa</a>.</p>"
+ },
+ {
+  "title": "Selected work · 2016",
+  "body": "<p><strong>ImagineOT / Imagine Therapies</strong> · Website &amp; marketing support.</p><p>Coordinated website content and brand assets with the team and supported WordPress-related work.</p>"
+ },
+ {
+  "title": "Capabilities &amp; tools",
+  "body": "<p><strong>Content &amp; growth:</strong> editorial planning, community programs, creator coordination, SEO, campaign reporting and website maintenance.</p><p><strong>AI systems:</strong> agent-assisted research and production, workflow architecture, QA gates, web publishing, recurring monitoring, lightweight web tools, Google Apps Script, HTML/CSS and GitHub Pages.</p><p><strong>Production:</strong> podcast support, media editing, content repurposing, publishing workflows, Descript, Auphonic, Adobe Express and Canva.</p>"
+ }
 ];
 const CASES=[
- {title:'Ang Huling Araw ni Ma’am',meta:'Living Komiks · K-TALYER Episode 02',body:'An independent narrated comic about preserving institutional knowledge when an experienced employee retires.',metrics:[],note:'English-subtitled publication-package excerpt, intentionally silent for this portfolio. Original social publication URL not independently confirmed.',cover:'workshop/kt02-cover.webp',video:'workshop/kt02-excerpt.mp4'},
- {title:'NVIDIA GeForce Philippines',meta:'Community, campaigns &amp; partnerships · June 2017–2023',body:'Managed community programs, creator coordination, product-seeding support and reporting.',metrics:[['51K → 224.5K','Facebook audience'],['30K → 135K','Community membership']],note:'Operator-reported channel growth during tenure; not independently audited or solely attributed.',link:'case-studies/nvidia-geforce-ph.html',media:'https://www.youtube.com/watch?v=lvDoEevZUSg'},
- {title:'RECON Plumbing NSW',meta:'SEO &amp; content operations · March 2025–June 2026',body:'Connected field-job knowledge with searchable website content and owner reporting.',metrics:[['639','Search clicks'],['47,814','Impressions'],['1.34%','CTR']],note:'Historical Search Console dataset, compiled June 2026; not live data or attributed revenue.',link:'case-studies/recon-plumbing.html'},
- {title:'Podcast production support',meta:'Selected freelance work · 2025',body:'Supported podcast editing and long-form repurposing using Descript, and audio mastering using Auphonic.',metrics:[],note:'A documented professional engagement; no confidential production footage or samples included.',link:'cv.html'}
+ {
+  "title": "NVIDIA GeForce Philippines",
+  "short": "NVIDIA",
+  "meta": "Social Media &amp; Community Manager · June 2017–2023 · via First Tier Brands",
+  "body": "<p>Managed social and community programs, creator relationships, product seeding, local campaigns and reporting.</p><ul><li>Coordinated partner onboarding for the TNC Dayo Series, including Vertux, ASUS ROG and MSI across relevant event legs.</li><li>Executed on-location community broadcasts and product-launch discussions; handed off ongoing creator-seeding work.</li><li>Prepared performance reports and quarterly KPIs for agency and NVIDIA stakeholder review.</li></ul><p>Related coverage: <a href=\"https://www.youtube.com/watch?v=lvDoEevZUSg\">GeForce demo — Orange Magazine TV</a> · <a href=\"https://www.facebook.com/groups/GeForceCommunityPH/posts/5255547787881732/\">12 Gifts of Christmas — Facebook community post</a>.</p>",
+  "metrics": [
+   [
+    "51K → 224.5K",
+    "Facebook audience"
+   ],
+   [
+    "30K → 135K",
+    "Community members"
+   ],
+   [
+    "22K",
+    "Instagram reached"
+   ]
+  ],
+  "note": "Operator-reported full-tenure figures; channel growth during tenure, not independently audited or solely attributed. Related coverage is not a film authored by Hirro.",
+  "link": "case-studies/nvidia-geforce-ph.html"
+ },
+ {
+  "title": "RECON Plumbing NSW",
+  "short": "RECON Plumbing",
+  "meta": "Growth &amp; content operations · March 2025–June 2026",
+  "body": "<p>Connected completed field jobs with useful website content, search analysis and owner reporting for a commercial plumbing business in Sydney.</p><p>Field capture · Editorial planning · Search reporting.</p>",
+  "metrics": [
+   [
+    "639",
+    "Search clicks"
+   ],
+   [
+    "47,814",
+    "Search impressions"
+   ],
+   [
+    "1.34%",
+    "Click-through rate"
+   ]
+  ],
+  "note": "Historical Search Console dataset compiled June 2026; not live data or a claim of attributable revenue.",
+  "link": "case-studies/recon-plumbing.html"
+ },
+ {
+  "title": "Ang Huling Araw ni Ma’am",
+  "short": "Living Komiks",
+  "meta": "Living Komiks · K-TALYER Episode 02",
+  "body": "<p>An independent narrated comic about preserving institutional knowledge when an experienced employee retires.</p>",
+  "metrics": [],
+  "note": "English-subtitled publication-package excerpt, intentionally silent for this portfolio. Original social publication URL not independently confirmed.",
+  "cover": "workshop/kt02-cover.webp",
+  "video": "workshop/kt02-excerpt.mp4"
+ },
+ {
+  "title": "Independent AI systems operations",
+  "short": "AI systems",
+  "meta": "2026 · Independent operator-built workflows",
+  "body": "<p>Built and operated AI-assisted workflows for research, scripting, media production, web publishing, QA, analytics and recurring operational work.</p><ul><li>Structured multi-stage workflows from research through production, scheduling and post-publication measurement.</li><li>Used agents and code-assisted tooling to update web properties, produce operational artifacts and reduce repetitive work.</li><li>Retained human approval at consequential release points; used automation for reversible research, transformation, checking and monitoring.</li></ul>",
+  "metrics": [],
+  "note": "Independent capability work, not a client engagement or independently audited commercial result. The systems demonstrations use fictional data.",
+  "link": "systems-lab.html"
+ },
+ {
+  "title": "Podcast production support",
+  "short": "Podcast production",
+  "meta": "Selected freelance work · 2025",
+  "body": "<p>Supported podcast production and media editing with Descript for editing and repurposing long-form content, and Auphonic for audio mastering.</p>",
+  "metrics": [],
+  "note": "Documented professional engagement; no confidential production footage or samples included. Distinct from the personal Ibig Sabihin podcast.",
+  "link": "cv.html"
+ }
+];
+const SYSTEMS=[
+ [
+  "Growth Operations Command Center",
+  "growth-operations-command-center.html",
+  "Run a fictional operating week across leads, content, approvals, machine-prepared drafts and a human decision log — no external AI dependency."
+ ],
+ [
+  "Opportunity Intelligence",
+  "opportunity-intelligence.html",
+  "Turn observable business conditions into a transparent priority map across six operating dimensions."
+ ],
+ [
+  "Automation Value Model",
+  "roi-estimator.html",
+  "Compare low, base and high recovery assumptions, separating capacity value, savings and operating cost."
+ ],
+ [
+  "Automation Workflow Trace",
+  "automation-workflow-trace.html",
+  "Trace a simulated lead through intake, normalization, scoring, failure handling and an explicit human release gate."
+ ]
 ];
 const NAMES={journal:'Field journal',cv:'Typewritten career record',work:'Case files',lab:'Systems terminal',contact:'Correspondence'};
 const limits={journal:JOURNAL.length,cv:CAREER.length,work:CASES.length};
 const legacyHashes=new Set(['#case-studies','#work','#nvidia','#experience','#tools','#contact']);
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const initial=()=>({journal:0,cv:0,work:0,projector:false,powered:false,gate:0,envelope:false});
-function transition(s,action){const n={...s};switch(action){
+function transition(s,action){const n={...s};if(/^work-pick-[0-9]+$/.test(action)){n.work=clamp(Number(action.slice(10)),0,limits.work-1);n.projector=false;return n}switch(action){
  case 'journal-next':case 'journal-prev':case 'cv-next':case 'cv-prev':case 'work-next':case 'work-prev':{const [key,dir]=action.split('-');n[key]=clamp(n[key]+(dir==='next'?1:-1),0,limits[key]-1);break;}
  case 'projector':n.projector=!n.projector;break;
  case 'power':n.powered=!n.powered;n.gate=0;break;
@@ -32,7 +146,7 @@ function transition(s,action){const n={...s};switch(action){
  }return n}
 function legacyTarget(hash){return legacyHashes.has(hash)?'classic.html'+hash:null}
 function stationIndex(scroll,width){return width>0?clamp(Math.round(scroll/width),0,2):1}
-if(typeof module!=='undefined'&&module.exports){module.exports={initial,transition,legacyTarget,stationIndex,limits};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={initial,transition,legacyTarget,stationIndex,limits,JOURNAL,CAREER,CASES,SYSTEMS};return;}
 const $=id=>document.getElementById(id);
 const redirect=legacyTarget(location.hash);if(redirect){location.replace(redirect);return;}
 addEventListener('hashchange',()=>{const target=legacyTarget(location.hash);if(target)location.replace(target)});
@@ -55,16 +169,17 @@ if(name==='contact'&&state.envelope)overlay='<div class="envelope-card"><strong>
 return '<div class="object-view '+name+'"><button type="button" class="object-photo physical-trigger" data-action="'+action+'" aria-label="'+label+'"'+(disabled?' disabled':'')+'><span aria-hidden="true" class="object-square">'+overlay.replaceAll('<div','<span').replaceAll('</div>','</span>')+'</span><span class="object-verb">'+label+'</span></button></div>'}
 function controlsFor(k){return '<div class="paper-controls">'+btn(k+'-prev','← Previous',state[k]===0)+'<span class="meta">'+(state[k]+1)+' / '+limits[k]+'</span>'+btn(k+'-next','Next →',state[k]===limits[k]-1)+'</div>'}
 function paper(k,entry){return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">'+(k==='journal'?'Field journal':'Career record')+'</h2><article class="paper-document '+(k==='journal'?'journal-paper':'type-paper')+'" id="physical-paper"><button class="drag-strip" data-drag="'+k+'" data-action="'+k+'-next" '+(state[k]===limits[k]-1?'aria-label="Drag left or right to change page"':'aria-label="Drag to turn page or tap for next page"')+'>↔ Drag to '+(k==='cv'?'feed the paper':'turn the page')+'</button><h3>'+entry.title+'</h3>'+entry.body+'</article>'+controlsFor(k)+(k==='cv'?'<p><a href="cv.html">Complete CV →</a> · <a href="Hirro-Kuizon-Content-SEO-AI-Ops-CV-2026.pdf" download>PDF</a></p>':'')+'</div>'}
-function caseCard(){const c=CASES[state.work];let metrics=c.metrics.length?'<div class="metric-grid">'+c.metrics.map(m=>'<div><strong>'+m[0]+'</strong><small>'+m[1]+'</small></div>').join('')+'</div>':'';
+function caseCard(){const c=CASES[state.work];const chooser='<label class="record-picker">Choose case <select id="case-picker" aria-label="Choose case">'+CASES.map((item,i)=>'<option value="'+i+'"'+(i===state.work?' selected':'')+'>'+item.short+'</option>').join('')+'</select></label>';let metrics=c.metrics.length?'<div class="metric-grid">'+c.metrics.map(m=>'<div><strong>'+m[0]+'</strong><small>'+m[1]+'</small></div>').join('')+'</div>':'';
 const artifact=c.cover?(state.projector?'<figure class="film-proof"><video controls playsinline muted preload="none" poster="'+c.cover+'" src="'+videoSource(c.video)+'" aria-label="Silent 20-second English-subtitled animation excerpt"></video><figcaption>20-second silent excerpt from the English-subtitled publication master.</figcaption></figure>':'<figure class="film-proof"><img src="'+c.cover+'" alt="Episode 02 publication cover, Ma’am holding a red folder" loading="lazy"><figcaption>Original Episode 02 publication cover.</figcaption></figure>'):'',recordLink=c.link?'<p><a href="'+c.link+'">Full documented record →</a></p>':'';
-return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">'+(state.projector?'Projection / documented work':'Case files')+'</h2><article id="physical-paper" class="'+(state.projector?'projection':'paper-document')+'"><button class="drag-strip" data-drag="work" data-action="work-next">↔ Drag to change record</button><h3>'+c.title+'</h3><p class="meta">'+c.meta+'</p><p>'+c.body+'</p>'+artifact+metrics+'<p class="meta">'+c.note+'</p>'+recordLink+(state.projector&&c.media?'<p><a href="'+c.media+'">Watch related public coverage ↗</a></p><p class="meta">External coverage, not presented as a film authored by Hirro.</p>':'')+'</article>'+controlsFor('work')+'</div>'}
+return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">'+(state.projector?'Projection / documented work':'Case files')+ '</h2>'+chooser+'<article id="physical-paper" class="'+(state.projector?'projection':'paper-document')+'"><button class="drag-strip" data-drag="work" data-action="work-next">↔ Drag to change record</button><h3>'+c.title+'</h3><p class="meta">'+c.meta+ '</p>'+metrics+c.body+artifact+'<p class="meta">'+c.note+'</p>'+recordLink+(state.projector&&c.media?'<p><a href="'+c.media+'">Watch related public coverage ↗</a></p><p class="meta">External coverage, not presented as a film authored by Hirro.</p>':'')+'</article>'+controlsFor('work')+'</div>'}
 const gates=[
  ['STANDBY','Input: fictional campaign draft. No external services connected.','Prepare draft'],
  ['PREPARED','Machine preparation complete. Draft awaits human review.','Approve simulated review'],
  ['APPROVED','Review recorded. Release requires a separate deliberate action.','Simulate release'],
  ['SIMULATED RELEASE','A mock release state is recorded. No real publishing or transmission took place.','Complete']
 ];
-function terminal(){const g=gates[state.gate];return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">Systems terminal</h2>'+(state.powered?'<section class="terminal-sim"><h3>LOCAL CONTROL PANEL</h3><p class="meta">Interactive demonstration / fictional data</p><div class="terminal-status" role="status"><strong>'+g[0]+'</strong><p>'+g[1]+'</p></div><div class="terminal-actions">'+btn('gate-next',g[2],state.gate===3)+btn('gate-reset','Reset')+'</div><h3>Inspect existing systems</h3><a href="growth-operations-command-center.html">Growth Operations Command Center</a><a href="opportunity-intelligence.html">Opportunity Intelligence</a><a href="roi-estimator.html">Automation Value Model</a><a href="automation-workflow-trace.html">Automation Workflow Trace</a></section>':'<div class="closed-envelope"><p>Power off.</p><p>Start the terminal to inspect the local demonstration and existing systems.</p></div>')+'</div>'}
+function systemsList(){return '<div class="systems-list">'+SYSTEMS.map(([title,link,desc])=>'<article><h3><a href="'+link+'">'+title+'</a></h3><p>'+desc+'</p></article>').join('')+'<a href="systems-lab.html">Full systems lab &amp; archived experiments →</a><p class="meta">Earlier experiments are preserved for continuity; not current flagship proof. Lead Qualifier and Content Pillar Architect have live model calls disabled; Business Scorecard remains rule-based.</p></div>'}
+function terminal(){const g=gates[state.gate];return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">Systems terminal</h2>'+ (state.powered?'<section class="terminal-sim"><h3>LOCAL CONTROL PANEL</h3><p class="meta">Interactive demonstration / fictional data</p><div class="terminal-status" role="status"><strong>'+g[0]+'</strong><p>'+g[1]+'</p></div><div class="terminal-actions">'+btn('gate-next',g[2],state.gate===3)+btn('gate-reset','Reset')+'</div></section>':'')+systemsList()+'</div>'}
 function correspondence(){return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">Correspondence</h2>'+(state.envelope?'<article class="contact-card"><h3>Hirro Kuizon</h3><p>Creative and production operations</p><p class="meta">Philippines · Remote · Part-time / contract / fractional</p><p><a href="mailto:hirro.kuizon@gmail.com">hirro.kuizon@gmail.com</a></p><p><a href="https://www.linkedin.com/in/ngirro/">LinkedIn ↗</a> · <a href="cv.html">Read CV →</a></p></article>':'<div class="closed-envelope"><p>A letter waiting to be opened.</p><p>Open the envelope to reveal contact details.</p></div>')+'</div>'}
 function renderObject(focusAction,preferPhoto=false){if(!key)return;content.querySelectorAll('video').forEach(v=>v.pause());let body='';
 if(key==='journal')body=hero('journal',state.journal===limits.journal-1?'journal-prev':'journal-next',state.journal===limits.journal-1?'Turn back ←':'Turn the page →')+paper('journal',JOURNAL[state.journal]);
@@ -85,6 +200,7 @@ function inspect(name,trigger){
 document.querySelectorAll('[data-object]').forEach(b=>b.addEventListener('click',e=>{if(blockedClick){e.preventDefault?.();return;}if(inspect(b.dataset.object,b))e.preventDefault?.();}));
 $('close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{content.querySelectorAll('video').forEach(v=>v.pause());paperDrag=null;key=null;lastFocus?.focus();lastFocus=null});
 dialog.addEventListener('click',e=>{const action=e.target.closest('[data-action]');if(action&&content.contains(action)){if(!suppressActionClick)act(action.dataset.action);return;}if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+content.addEventListener('change',e=>{if(e.target.id==='case-picker'){act('work-pick-'+e.target.value,false);content.querySelector?.('#case-picker')?.focus()}});
 content.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||e.button!==0)return;paperDrag={x:e.clientX,key:h.dataset.drag,id:e.pointerId,handle:h};h.setPointerCapture(e.pointerId)});
 content.addEventListener('pointermove',e=>{if(!paperDrag)return;const dx=e.clientX-paperDrag.x;const paper=$('physical-paper');if(paper&&Math.abs(dx)>5)paper.style.transform='translateX('+clamp(dx,-60,60)+'px) rotate('+clamp(dx/25,-3,3)+'deg)'});
 function finishPaper(e,cancel=false){if(!paperDrag)return;const d=paperDrag;paperDrag=null;const dx=e.clientX-d.x;const paper=$('physical-paper');if(paper)paper.style.transform='';if(!cancel&&Math.abs(dx)>35){suppressActionClick=true;act(d.key+(dx<0?'-next':'-prev'),false);setTimeout(()=>suppressActionClick=false,0)}}

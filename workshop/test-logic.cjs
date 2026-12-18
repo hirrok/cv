@@ -41,10 +41,20 @@ vm.runInNewContext(fs.readFileSync(__dirname+'/workshop.js','utf8'),ctxt);
 assert.equal(ids.viewfinder.scrollLeft,390);ids.left.fire('click');assert.equal(ids.viewfinder.scrollLeft,0);go[2].fire('click');assert.equal(ids.viewfinder.scrollLeft,780);
 const html=()=>ids['object-content'].innerHTML;
 const action=a=>{const b=new E({action:a});b.closest=()=>b;ids.inspector.fire('click',{target:b});}
-const trigger=k=>{const b=objects.find(o=>o.dataset.object===k);b.fire('click');assert.equal(ids.inspector.open,true);assert.equal(focused,ids.close);assert.match(html(),/id="object-title"/);return b}
+const trigger=k=>{const b=objects.find(o=>o.dataset.object===k);let prevented=false;b.fire('click',{preventDefault:()=>prevented=true});assert.equal(prevented,true);assert.equal(ids.inspector.open,true);assert.equal(focused,ids.close);assert.match(html(),/id="object-title"/);return b}
 let b=trigger('journal');action('journal-next');assert.match(html(),/Time is worth protecting/);ids.inspector.close();assert.equal(focused,b);b=trigger('journal');action('journal-next');action('journal-next');assert.match(html(),/Listen on Apple Podcasts/);ids.inspector.close();
 b=trigger('cv');action('cv-next');assert.match(html(),/2023–present/);ids.inspector.close();
 b=trigger('work');assert.match(html(),/kt02-cover.webp/);assert.match(html(),/physical-trigger/);action('projector');assert.match(html(),/Projection \/ documented work/);assert.match(html(),/<video controls playsinline muted preload="none"/);assert.match(html(),/kt02-excerpt.mp4/);action('work-next');assert.match(html(),/Watch related public coverage/);action('work-next');assert.match(html(),/RECON Plumbing NSW/);ids.inspector.close();
 b=trigger('lab');action('power');assert.match(html(),/LOCAL CONTROL PANEL/);action('gate-next');assert.match(html(),/PREPARED/);action('gate-next');assert.match(html(),/APPROVED/);action('gate-next');assert.match(html(),/SIMULATED RELEASE/);ids.inspector.close();
 b=trigger('contact');action('envelope');assert.match(html(),/mailto:hirro.kuizon@gmail.com/);ids.inspector.close();assert.equal(focused,b);assert.equal(ids.progress.textContent,'5 / 5 explored');
 ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'true');ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'false');console.log('PASS: mocked DOM navigation, direct object actions, publication media, podcast link, optional sound state, terminal simulation, contact reveal, focus and progress.');
+
+const testFallback=()=>{let prevented=false;objects[0].fire('click',{preventDefault:()=>prevented=true});assert.equal(prevented,false);assert.equal(ids.inspector.open,false)};
+ids.inspector.showModal=()=>{throw Error('mock unsupported dialog')};testFallback();
+ids.inspector.showModal=undefined;testFallback();
+const markup=fs.readFileSync(__dirname+'/../index.html','utf8');
+for(const name of ['journal','cv','work','lab','contact']){
+ assert.match(markup,new RegExp('<a[^>]+class="hotspot"[^>]+data-object="'+name+'"[^>]+href="#inspect-'+name+'"'));
+ assert.match(markup,new RegExp('id="inspect-'+name+'"'));
+}
+console.log('PASS: native anchors for all five hotspots; failed/missing modal preserves native navigation.');

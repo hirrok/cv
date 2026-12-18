@@ -86,3 +86,14 @@
 .film-proof figcaption{font:11px/1.5 'Courier New',monospace;color:#6c553b;margin-top:6px;text-align:left}
 .projection .film-proof figcaption{color:#e1cfaa}
 @media(max-width:400px){.mark{display:none}.identity strong{font-size:13px}.identity small{font-size:9px}.masthead nav{gap:5px}.cv-link{padding:0 8px;gap:3px;font-size:12px}.sound-toggle{padding:0 6px;font-size:10px}}
+
+/* R04.1: native fragment links as the baseline, enhanced only when JS runs. */
+.hotspot{min-width:64px;min-height:64px;text-decoration:none;pointer-events:auto;cursor:pointer}
+.hotspot>*{pointer-events:none}
+.directory-buttons a{color:inherit;background:#28241b;border:1px solid #64543e;padding:10px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.interaction-status{max-width:1200px;margin:0 auto;padding:4px 12px 10px;font-size:12px;color:var(--muted)}
+.fallback-records{max-width:680px;margin:0 auto;padding:0 12px}
+.fallback-object{scroll-margin-top:12px;padding:18px;margin:12px 0;background:var(--paper);color:var(--ink);border:1px solid #ab9675;border-radius:5px}
+.fallback-object a{color:#704516;text-decoration:underline}
+.fallback-object video{display:block;max-width:100%;max-height:65vh;margin:auto}
+.interactive-ready .fallback-object:not(:target){display:none}

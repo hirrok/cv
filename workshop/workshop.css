@@ -69,3 +69,20 @@
 .envelope-card{position:absolute;left:13%;top:28%;width:74%;padding:12%;background:#f6e9cc;box-shadow:0 7px 15px #3023167a;transform:rotate(-5deg);font:700 clamp(10px,2.5vw,15px)/1.15 'Courier New',monospace;color:#4c3721;text-align:center}
 .projection .page-meta,.projection .drag-strip{color:#dfcba1}
 @media(min-width:780px) and (min-height:500px){.object-view{aspect-ratio:2/1}.object-square{width:50%}}
+
+/* R04: the photograph is the actual control; tiny caption is a cue, not another button. */
+.physical-trigger{border:0;padding:0;text-align:center;color:inherit;cursor:pointer;z-index:1;touch-action:manipulation}
+.physical-trigger:focus-visible{outline:3px solid #ffe19b;outline-offset:-4px}
+.physical-trigger:disabled{opacity:1;cursor:default}
+.physical-trigger .object-verb{pointer-events:none;display:grid;place-items:center;white-space:normal;text-align:center;width:max-content;max-width:90%;line-height:1.2}
+.physical-trigger:hover .object-verb,.physical-trigger:focus-visible .object-verb{background:#4c3822}
+.object-view::after{z-index:1}
+.physical-trigger .object-square{display:block}
+.sound-toggle{color:#d6c5a5;min-height:44px;padding:0 7px;border:1px solid #6f6048;background:#262119;white-space:nowrap;font:11px 'Courier New',monospace}
+.sound-toggle[aria-pressed="true"]{color:#f5d89b;border-color:#c4a26b}
+.masthead nav{gap:7px}.film-proof{margin:12px auto;max-width:360px;text-align:center}
+.film-proof img,.film-proof video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#0a0b09;border:1px solid #b39a6f}
+.film-proof video{max-height:min(62dvh,640px);width:auto;max-width:100%;margin:auto}
+.film-proof figcaption{font:11px/1.5 'Courier New',monospace;color:#6c553b;margin-top:6px;text-align:left}
+.projection .film-proof figcaption{color:#e1cfaa}
+@media(max-width:400px){.mark{display:none}.identity strong{font-size:13px}.identity small{font-size:9px}.masthead nav{gap:5px}.cv-link{padding:0 8px;gap:3px;font-size:12px}.sound-toggle{padding:0 6px;font-size:10px}}

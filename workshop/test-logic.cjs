@@ -1,4 +1,4 @@
-/* R03 deterministic state and navigation tests. No DOM rendering claimed. */
+/* R04 deterministic state and navigation tests. No DOM rendering claimed. */
 const assert=require('node:assert/strict');
 const {initial,transition,legacyTarget,stationIndex,limits}=require('./workshop.js');
 let s=initial();
@@ -33,18 +33,18 @@ class E{
  showModal(){this.open=true}close(){this.open=false;this.fire('close')}
  contains(){return true}querySelectorAll(){return []}closest(){return null}
 }
-const ids=Object.fromEntries(['viewfinder','inspector','object-content','progress','object-type','close','left','right'].map(k=>[k,new E()]));
+const ids=Object.fromEntries(['viewfinder','inspector','object-content','progress','object-type','close','left','right','sound-toggle'].map(k=>[k,new E()]));
 const scenes=[0,1,2].map(i=>new E({station:i})),go=[0,1,2].map(i=>new E({go:i})),objects=['journal','cv','work','lab','contact'].flatMap(object=>[new E({object}),new E({object})]);
 const doc={getElementById:k=>ids[k],querySelectorAll(s){if(s==='[data-station]')return scenes;if(s==='[data-go]')return go;if(s==='[data-object]')return objects;const m=s.match(/data-object="(.*?)"/);return m?objects.filter(o=>o.dataset.object===m[1]):[]}};
-const media={matches:false,addEventListener(){}},ctxt={document:doc,location:{hash:'',replace(){}},addEventListener(){},matchMedia:()=>media,window:{addEventListener(){}},requestAnimationFrame:f=>f(),setTimeout:f=>{f();return 1},clearTimeout(){}};
+const media={matches:false,addEventListener(){}},ctxt={document:doc,location:{hash:'',replace(){}},addEventListener(){},matchMedia:()=>media,window:{addEventListener(){},AudioContext:function(){throw Error('mock audio unavailable')}},requestAnimationFrame:f=>f(),setTimeout:f=>{f();return 1},clearTimeout(){}};
 vm.runInNewContext(fs.readFileSync(__dirname+'/workshop.js','utf8'),ctxt);
 assert.equal(ids.viewfinder.scrollLeft,390);ids.left.fire('click');assert.equal(ids.viewfinder.scrollLeft,0);go[2].fire('click');assert.equal(ids.viewfinder.scrollLeft,780);
 const html=()=>ids['object-content'].innerHTML;
 const action=a=>{const b=new E({action:a});b.closest=()=>b;ids.inspector.fire('click',{target:b});}
 const trigger=k=>{const b=objects.find(o=>o.dataset.object===k);b.fire('click');assert.equal(ids.inspector.open,true);assert.equal(focused,ids.close);assert.match(html(),/id="object-title"/);return b}
-let b=trigger('journal');action('journal-next');assert.match(html(),/Time is worth protecting/);ids.inspector.close();assert.equal(focused,b);
+let b=trigger('journal');action('journal-next');assert.match(html(),/Time is worth protecting/);ids.inspector.close();assert.equal(focused,b);b=trigger('journal');action('journal-next');action('journal-next');assert.match(html(),/Listen on Apple Podcasts/);ids.inspector.close();
 b=trigger('cv');action('cv-next');assert.match(html(),/2023–present/);ids.inspector.close();
-b=trigger('work');action('projector');assert.match(html(),/Projection \/ documented work/);assert.match(html(),/Watch related public coverage/);action('work-next');assert.match(html(),/RECON Plumbing NSW/);ids.inspector.close();
+b=trigger('work');assert.match(html(),/kt02-cover.webp/);assert.match(html(),/physical-trigger/);action('projector');assert.match(html(),/Projection \/ documented work/);assert.match(html(),/<video controls playsinline muted preload="none"/);assert.match(html(),/kt02-excerpt.mp4/);action('work-next');assert.match(html(),/Watch related public coverage/);action('work-next');assert.match(html(),/RECON Plumbing NSW/);ids.inspector.close();
 b=trigger('lab');action('power');assert.match(html(),/LOCAL CONTROL PANEL/);action('gate-next');assert.match(html(),/PREPARED/);action('gate-next');assert.match(html(),/APPROVED/);action('gate-next');assert.match(html(),/SIMULATED RELEASE/);ids.inspector.close();
 b=trigger('contact');action('envelope');assert.match(html(),/mailto:hirro.kuizon@gmail.com/);ids.inspector.close();assert.equal(focused,b);assert.equal(ids.progress.textContent,'5 / 5 explored');
-console.log('PASS: mocked DOM initialization, room navigation, five object actions, evidence modes, terminal simulation, contact reveal, return focus and progress.');
+ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'true');ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'false');console.log('PASS: mocked DOM navigation, direct object actions, publication media, podcast link, optional sound state, terminal simulation, contact reveal, focus and progress.');

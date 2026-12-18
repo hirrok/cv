@@ -46,7 +46,7 @@ let b=trigger('journal');action('journal-next');assert.match(html(),/Time is wor
 b=trigger('cv');action('cv-next');assert.match(html(),/2023–present/);ids.inspector.close();
 b=trigger('work');assert.match(html(),/kt02-cover.webp/);assert.match(html(),/physical-trigger/);action('projector');assert.match(html(),/Projection \/ documented work/);assert.match(html(),/<video controls playsinline muted preload="none"/);assert.match(html(),/kt02-excerpt.mp4/);action('work-next');assert.match(html(),/Watch related public coverage/);action('work-next');assert.match(html(),/RECON Plumbing NSW/);ids.inspector.close();
 b=trigger('lab');action('power');assert.match(html(),/LOCAL CONTROL PANEL/);action('gate-next');assert.match(html(),/PREPARED/);action('gate-next');assert.match(html(),/APPROVED/);action('gate-next');assert.match(html(),/SIMULATED RELEASE/);ids.inspector.close();
-b=trigger('contact');action('envelope');assert.match(html(),/mailto:hirro.kuizon@gmail.com/);ids.inspector.close();assert.equal(focused,b);assert.equal(ids.progress.textContent,'5 / 5 explored');
+b=trigger('contact');action('envelope');assert.match(html(),/mailto:hirro.kuizon@gmail.com/);ids.inspector.close();assert.equal(focused,b);assert.equal(objects.filter(o=>o.classes.has('visited')).length,10);
 ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'true');ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'false');console.log('PASS: mocked DOM navigation, direct object actions, publication media, podcast link, optional sound state, terminal simulation, contact reveal, focus and progress.');
 
 const testFallback=()=>{let prevented=false;objects[0].fire('click',{preventDefault:()=>prevented=true});assert.equal(prevented,false);assert.equal(ids.inspector.open,false)};
@@ -58,3 +58,10 @@ for(const name of ['journal','cv','work','lab','contact']){
  assert.match(markup,new RegExp('id="inspect-'+name+'"'));
 }
 console.log('PASS: native anchors for all five hotspots; failed/missing modal preserves native navigation.');
+
+assert.doesNotMatch(markup,/THE TALYER|class="scene-name"|class="tag"|0 \/ 5 explored|Return to workshop/);
+for(const name of ['journal','cv','work','lab','contact']) assert.match(markup,new RegExp('id="inspect-'+name+'"[^>]*><article class="popup-sheet"><div class="popup-top"><a class="popup-close" href="#station-[012]"'));
+const css=fs.readFileSync(__dirname+'/workshop.css','utf8');
+assert.match(css,/\.fallback-object:target\{display:flex;position:fixed/);
+assert.match(css,/font-family:"Ribbon Impression"/);
+console.log('PASS: native fixed popup and close links, no visible discovery labels, embedded ribbon font.');

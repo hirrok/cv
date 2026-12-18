@@ -1,18 +1,13 @@
-# The Talyer — exploration prototype
+# The Talyer — R02 portrait-first exploration prototype
 
-Review branch only. No deployment or merge authorized. The root entry is an original interactive workshop; classic.html preserves the previous homepage byte-for-byte. Existing cv.html, PDF, case studies and systems demonstrations are unchanged.
+Review branch only. No deployment or merge authorized. R02 starts inside the writing desk; swipe left to the archive and right to the systems bench. Original three-view art is composed for portrait phone screens. Desktop displays all three views. Native scroll snapping, thumb-sized station controls, keyboard arrow navigation, and a bottom-sheet object inspector are implemented. No puzzle or gate blocks access to the CV.
 
-## Review locally
-From this branch's checkout, run `python -m http.server 8000` and open http://localhost:8000/. No build, dependencies or network assets are needed for the workshop.
+## Review
+From a checkout of prototype/the-talyer, run `python -m http.server 8000` and open http://localhost:8000/. On phone, use the local machine's LAN address from the same trusted network, if already configured to allow this. No build or network assets are required. Start from the writing desk; swipe between areas, inspect each object, drag the case-file handle to turn sheets, use arrow controls, and check direct CV mode. The room index offers every object, the classic portfolio and the PDF. Escape or the close button exits an inspection.
 
-- Inspect the five physical objects with click/tap or their keyboard-accessible buttons.
-- On narrow screens, swipe the room horizontally; on desktop, use left/right controls to look closer or drag the viewport. Select the center control to return to overview.
-- Open the case files and drag the top sheet sideways, or use Previous/Next.
-- Direct CV and classic portfolio are available without completing any exploration. The existing CV PDF remains intact.
-- Close a native dialog with Escape or its close button. Follow links to existing evidence and demos.
-
-## Provenance & boundaries
-Original generated fictional setting, not a photograph of Hirro's actual workshop, not artwork or a level from any existing game. All professional claims adapted from the already-published main branch: index.html, cv.html, README.md and existing case-study/demonstration links. No newly disclosed client work or private family information. Career metrics retain their original qualifications. No external tracking, API calls or new dependencies. The root prototype carries noindex/nofollow for review only.
+## Provenance and privacy
+Original generated fictitious room, not an actual photo of Hirro's workplace or an existing game's artwork. Professional evidence remains the already-published CV, case studies and independent demo links. No added private or confidential work. No tracking, remote scripts, API calls or new dependencies. R01 art is retained for continuity; classic.html, cv.html, PDF, case studies and demo files remain intact. noindex/nofollow stays in place for review only.
 
 ## QA
-Static check: valid WebP, five labeled hotspots, unique IDs, links to the direct CV and classic fallback, and JS syntax. Existing case-study and demo paths were inspected in the base repository. Full browser acceptance remains pending: the environment's Chromium executable was missing. Test actual desktop, iOS Safari and Android touch interactions, screen reader, keyboard focus, viewport navigation and all outbound links before deployment. Generated scenery is illustrative; no personal photo or finished film footage newly included.
+Static tests passed: valid 1536x1024 WebP, unique DOM IDs, three stations, five labeled objects, direct CV and classic fallback, JavaScript syntax. Dependency-free logic smoke test: `node workshop/test-logic.cjs` passed station initialization and navigation, scroll synchronization, all inspections, focus restoration, case navigation and drag logic, and exploration counter. This test mocks DOM, not rendering.
+Actual Chrome/iOS Safari/Android device acceptance remains pending; Chromium executable was unavailable in the workspace. Verify real touch gestures, visual layout, portrait short screens and landscape orientation, screen reader, keyboard navigation, dialog focus, and all outbound links before merge/deployment.

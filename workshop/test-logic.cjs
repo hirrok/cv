@@ -45,7 +45,7 @@ const trigger=k=>{const b=objects.find(o=>o.dataset.object===k);let prevented=fa
 let b=trigger('journal');action('journal-next');assert.match(html(),/Time is worth protecting/);ids.inspector.close();assert.equal(focused,b);b=trigger('journal');action('journal-next');action('journal-next');assert.match(html(),/Listen on Apple Podcasts/);ids.inspector.close();
 b=trigger('cv');action('cv-next');assert.match(html(),/2023–present/);ids.inspector.close();
 b=trigger('work');assert.match(html(),/NVIDIA GeForce Philippines/);assert.match(html(),/Vertux, ASUS ROG and MSI/);assert.match(html(),/224.5K/);assert.match(html(),/case-picker/);assert.match(html(),/physical-trigger/);action('work-next');assert.match(html(),/RECON Plumbing NSW/);
-ids['object-content'].fire('change',{target:{id:'case-picker',value:'2'}});assert.match(html(),/kt02-cover.webp/);action('projector');assert.match(html(),/Projection \/ documented work/);assert.match(html(),/<video controls playsinline muted preload="none"/);assert.match(html(),/kt02-excerpt.mp4/);action('work-next');assert.match(html(),/Independent AI systems operations/);action('work-next');assert.match(html(),/Podcast production support/);ids.inspector.close();
+ids['object-content'].fire('change',{target:{id:'case-picker',value:'2'}});assert.match(html(),/pwede-pala-02-cover.webp/);action('projector');assert.match(html(),/Projection \/ documented work/);assert.match(html(),/<video controls playsinline muted preload="none"/);assert.match(html(),/kt02-excerpt.mp4/);action('work-next');assert.match(html(),/Independent AI systems operations/);action('work-next');assert.match(html(),/Podcast production support/);ids.inspector.close();
 b=trigger('lab');assert.match(html(),/Growth Operations Command Center/);assert.match(html(),/Full systems lab/);action('power');assert.match(html(),/LOCAL CONTROL PANEL/);action('gate-next');assert.match(html(),/PREPARED/);action('gate-next');assert.match(html(),/APPROVED/);action('gate-next');assert.match(html(),/SIMULATED RELEASE/);ids.inspector.close();
 b=trigger('contact');action('envelope');assert.match(html(),/mailto:hirro.kuizon@gmail.com/);ids.inspector.close();assert.equal(focused,b);assert.equal(objects.filter(o=>o.classes.has('visited')).length,10);
 ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'true');ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'false');console.log('PASS: mocked DOM navigation, direct object actions, publication media, podcast link, optional sound state, terminal simulation, contact reveal, focus and progress.');
@@ -78,3 +78,9 @@ assert.match(markup,/class="fast-link" href="cv.html">CV/);
 assert.match(markup,/class="fast-link" href="classic.html#contact">Contact/);
 assert.match(markup,/name="robots" content="noindex,nofollow"/);
 console.log('PASS: seven career pages, five cases, four systems, identical native-popup evidence, bounded case selection, direct routes, publication guard.');
+
+assert.doesNotMatch(markup,/Living Komiks|K-TALYER Episode 02/);
+assert.match(markup,/Kuizonimations · Pwede Pala · Episode 02/);
+assert.equal(CASES[2].short,"Pwede Pala");
+assert.match(CASES[2].note,/original footage unchanged/);
+console.log("PASS: public branding, reissued cover disclosure, original excerpt reference.");

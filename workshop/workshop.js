@@ -82,12 +82,12 @@ const CASES=[
  },
  {
   "title": "Ang Huling Araw ni Ma’am",
-  "short": "Living Komiks",
-  "meta": "Living Komiks · K-TALYER Episode 02",
-  "body": "<p>An independent narrated comic about preserving institutional knowledge when an experienced employee retires.</p>",
+  "short": "Pwede Pala",
+  "meta": "Kuizonimations · Pwede Pala · Episode 02",
+  "body": "<p>An independent animated story about preserving institutional knowledge when an experienced employee retires.</p>",
   "metrics": [],
-  "note": "English-subtitled publication-package excerpt, intentionally silent for this portfolio. Original social publication URL not independently confirmed.",
-  "cover": "workshop/kt02-cover.webp",
+  "note": "English-subtitled publication-package excerpt, intentionally silent for this portfolio. Presentation cover reissued under Kuizonimations; original footage unchanged. Original social publication URL not independently confirmed.",
+  "cover": "workshop/pwede-pala-02-cover.webp",
   "video": "workshop/kt02-excerpt.mp4"
  },
  {
@@ -170,7 +170,7 @@ return '<div class="object-view '+name+'"><button type="button" class="object-ph
 function controlsFor(k){return '<div class="paper-controls">'+btn(k+'-prev','← Previous',state[k]===0)+'<span class="meta">'+(state[k]+1)+' / '+limits[k]+'</span>'+btn(k+'-next','Next →',state[k]===limits[k]-1)+'</div>'}
 function paper(k,entry){return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">'+(k==='journal'?'Field journal':'Career record')+'</h2><article class="paper-document '+(k==='journal'?'journal-paper':'type-paper')+'" id="physical-paper"><button class="drag-strip" data-drag="'+k+'" data-action="'+k+'-next" '+(state[k]===limits[k]-1?'aria-label="Drag left or right to change page"':'aria-label="Drag to turn page or tap for next page"')+'>↔ Drag to '+(k==='cv'?'feed the paper':'turn the page')+'</button><h3>'+entry.title+'</h3>'+entry.body+'</article>'+controlsFor(k)+(k==='cv'?'<p><a href="cv.html">Complete CV →</a> · <a href="Hirro-Kuizon-Content-SEO-AI-Ops-CV-2026.pdf" download>PDF</a></p>':'')+'</div>'}
 function caseCard(){const c=CASES[state.work];const chooser='<label class="record-picker">Choose case <select id="case-picker" aria-label="Choose case">'+CASES.map((item,i)=>'<option value="'+i+'"'+(i===state.work?' selected':'')+'>'+item.short+'</option>').join('')+'</select></label>';let metrics=c.metrics.length?'<div class="metric-grid">'+c.metrics.map(m=>'<div><strong>'+m[0]+'</strong><small>'+m[1]+'</small></div>').join('')+'</div>':'';
-const artifact=c.cover?(state.projector?'<figure class="film-proof"><video controls playsinline muted preload="none" poster="'+c.cover+'" src="'+videoSource(c.video)+'" aria-label="Silent 20-second English-subtitled animation excerpt"></video><figcaption>20-second silent excerpt from the English-subtitled publication master.</figcaption></figure>':'<figure class="film-proof"><img src="'+c.cover+'" alt="Episode 02 publication cover, Ma’am holding a red folder" loading="lazy"><figcaption>Original Episode 02 publication cover.</figcaption></figure>'):'',recordLink=c.link?'<p><a href="'+c.link+'">Full documented record →</a></p>':'';
+const artifact=c.cover?(state.projector?'<figure class="film-proof"><video controls playsinline muted preload="none" poster="'+c.cover+'" src="'+videoSource(c.video)+'" aria-label="Silent 20-second English-subtitled animation excerpt"></video><figcaption>20-second silent excerpt from the English-subtitled publication master.</figcaption></figure>':'<figure class="film-proof"><img src="'+c.cover+'" alt="Pwede Pala episode 02 presentation cover, Ma’am holding a red folder" loading="lazy"><figcaption>Portfolio presentation cover, reissued under Kuizonimations.</figcaption></figure>'):'',recordLink=c.link?'<p><a href="'+c.link+'">Full documented record →</a></p>':'';
 return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">'+(state.projector?'Projection / documented work':'Case files')+ '</h2>'+chooser+'<article id="physical-paper" class="'+(state.projector?'projection':'paper-document')+'"><button class="drag-strip" data-drag="work" data-action="work-next">↔ Drag to change record</button><h3>'+c.title+'</h3><p class="meta">'+c.meta+ '</p>'+metrics+c.body+artifact+'<p class="meta">'+c.note+'</p>'+recordLink+(state.projector&&c.media?'<p><a href="'+c.media+'">Watch related public coverage ↗</a></p><p class="meta">External coverage, not presented as a film authored by Hirro.</p>':'')+'</article>'+controlsFor('work')+'</div>'}
 const gates=[
  ['STANDBY','Input: fictional campaign draft. No external services connected.','Prepare draft'],

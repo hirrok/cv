@@ -1,25 +1,50 @@
-/* Logic-only smoke test, no browser or dependencies. */
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-class El{
- constructor(dataset={}){this.dataset=dataset;this.handlers={};this.attrs={};this.classes=new Set();this.classList={add:k=>this.classes.add(k),toggle:(k,v)=>v?this.classes.add(k):this.classes.delete(k),remove:k=>this.classes.delete(k)};this.style={};this.clientWidth=390;this.scrollLeft=0;this.disabled=false;this.open=false;}
- addEventListener(k,f){(this.handlers[k]??=[]).push(f)}
- fire(k,e={}){for(const f of this.handlers[k]??[])f({target:this,preventDefault(){},...e});if(k==='click'&&this.onclick)this.onclick(e)}
- setAttribute(k,v){this.attrs[k]=v} removeAttribute(k){delete this.attrs[k]}
- scrollTo({left}){this.scrollLeft=left} focus(){focus=this} setPointerCapture(){}
- showModal(){this.open=true} close(){this.open=false;this.fire('close')}
- closest(){return null}
+/* R03 deterministic state and navigation tests. No DOM rendering claimed. */
+const assert=require('node:assert/strict');
+const {initial,transition,legacyTarget,stationIndex,limits}=require('./workshop.js');
+let s=initial();
+assert.equal(s.powered,false);assert.equal(s.envelope,false);
+for(const k of ['journal','cv','work']){
+ s=transition(s,k+'-prev');assert.equal(s[k],0);
+ for(let i=0;i<limits[k]+2;i++)s=transition(s,k+'-next');
+ assert.equal(s[k],limits[k]-1);
+ for(let i=0;i<limits[k]+2;i++)s=transition(s,k+'-prev');
+ assert.equal(s[k],0);
 }
-let focus;const ids=Object.fromEntries(['viewfinder','inspector','object-content','progress','object-type','close','left','right','case-body','sheet-count','prev-case','next-case','sheet-handle','sheet'].map(k=>[k,new El()]));
-const scenes=[0,1,2].map(i=>new El({station:i})),go=[0,1,2].map(i=>new El({go:i}));
-const objects=['journal','cv','work','lab','contact'].flatMap(object=>[new El({object}),new El({object})]);
-const doc={getElementById:k=>ids[k],querySelectorAll(s){if(s==='[data-station]')return scenes;if(s==='[data-go]')return go;if(s==='[data-object]')return objects;let m=s.match(/data-object="(.*?)"/);return m?objects.filter(o=>o.dataset.object===m[1]):[]}};
-const media={matches:false,addEventListener(){}};const context={document:doc,matchMedia:()=>media,window:{addEventListener(){}},requestAnimationFrame:f=>f(),setTimeout:f=>{f();return 1},clearTimeout(){}};
-vm.runInNewContext(fs.readFileSync(__dirname+'/workshop.js','utf8'),context);
-assert.equal(ids.viewfinder.scrollLeft,390);assert.equal(go[1].attrs['aria-current'],'location');
-ids.left.fire('click');assert.equal(ids.viewfinder.scrollLeft,0);assert.equal(ids.left.disabled,true);assert.equal(go[0].attrs['aria-current'],'location');
-ids.right.fire('click');ids.right.fire('click');assert.equal(ids.viewfinder.scrollLeft,780);assert.equal(ids.right.disabled,true);
-go[1].fire('click');assert.equal(ids.viewfinder.scrollLeft,390);
-ids.viewfinder.scrollLeft=0;ids.viewfinder.fire('scroll');assert.equal(go[0].attrs['aria-current'],'location');
-for(const key of ['journal','cv','work','lab','contact']){const trigger=objects.find(o=>o.dataset.object===key);trigger.fire('click');assert.equal(ids.inspector.open,true);assert.equal(focus,ids.close);assert.match(ids['object-content'].innerHTML,/id="object-title"/);if(key==='work'){assert.match(ids['case-body'].innerHTML,/NVIDIA/);ids['next-case'].fire('click');assert.match(ids['case-body'].innerHTML,/RECON/);ids['sheet-handle'].fire('pointerdown',{button:0,clientX:120,pointerId:1});ids['sheet-handle'].fire('pointermove',{clientX:40});ids['sheet-handle'].fire('pointerup',{clientX:40});assert.match(ids['case-body'].innerHTML,/Podcast/);}ids.inspector.close();assert.equal(focus,trigger)}
-assert.equal(ids.progress.textContent,'5 / 5 explored');
-console.log('PASS: initial desk, station nav, scroll synchronization, all five inspections, focus restoration, case navigation and drag, exploration counter.');
+s=transition(s,'projector');assert.equal(s.projector,true);s=transition(s,'projector');assert.equal(s.projector,false);
+s=transition(s,'gate-next');assert.equal(s.gate,0);
+s=transition(s,'power');assert.equal(s.powered,true);
+for(let i=1;i<=3;i++){s=transition(s,'gate-next');assert.equal(s.gate,i)}
+s=transition(s,'gate-next');assert.equal(s.gate,3);
+s=transition(s,'gate-reset');assert.equal(s.gate,0);s=transition(s,'gate-next');
+s=transition(s,'power');assert.equal(s.powered,false);assert.equal(s.gate,0);
+s=transition(s,'envelope');assert.equal(s.envelope,true);s=transition(s,'envelope');assert.equal(s.envelope,false);
+for(const h of ['#case-studies','#work','#nvidia','#experience','#tools','#contact'])assert.equal(legacyTarget(h),'classic.html'+h);
+assert.equal(legacyTarget('#main'),null);assert.equal(legacyTarget('#unrecognized'),null);
+assert.equal(stationIndex(0,390),0);assert.equal(stationIndex(390,390),1);assert.equal(stationIndex(780,390),2);assert.equal(stationIndex(10000,390),2);
+console.log('PASS: 3 bounded page decks; reversible projector, power and envelope; sequential simulated gate; station math and six legacy hash routes.');
+/* Integration smoke with mocked DOM events; still not browser QA. */
+const vm=require('node:vm'),fs=require('node:fs');let focused;
+class E{
+ constructor(dataset={}){this.dataset=dataset;this.attrs={};this.events={};this.classes=new Set();this.classList={add:x=>this.classes.add(x),toggle:(x,v)=>v?this.classes.add(x):this.classes.delete(x)};this.clientWidth=390;this.scrollLeft=0;this.style={};this.open=false;this.disabled=false;this.innerHTML=''}
+ addEventListener(k,f){(this.events[k]??=[]).push(f)}
+ fire(k,e={}){const event={target:this,...e};for(const f of this.events[k]??[])f(event);if(k==='click'&&this.onclick)this.onclick(event)}
+ setAttribute(k,v){this.attrs[k]=v}removeAttribute(k){delete this.attrs[k]}
+ focus(){focused=this}scrollTo(o){this.scrollLeft=o.left}
+ showModal(){this.open=true}close(){this.open=false;this.fire('close')}
+ contains(){return true}querySelectorAll(){return []}closest(){return null}
+}
+const ids=Object.fromEntries(['viewfinder','inspector','object-content','progress','object-type','close','left','right'].map(k=>[k,new E()]));
+const scenes=[0,1,2].map(i=>new E({station:i})),go=[0,1,2].map(i=>new E({go:i})),objects=['journal','cv','work','lab','contact'].flatMap(object=>[new E({object}),new E({object})]);
+const doc={getElementById:k=>ids[k],querySelectorAll(s){if(s==='[data-station]')return scenes;if(s==='[data-go]')return go;if(s==='[data-object]')return objects;const m=s.match(/data-object="(.*?)"/);return m?objects.filter(o=>o.dataset.object===m[1]):[]}};
+const media={matches:false,addEventListener(){}},ctxt={document:doc,location:{hash:'',replace(){}},addEventListener(){},matchMedia:()=>media,window:{addEventListener(){}},requestAnimationFrame:f=>f(),setTimeout:f=>{f();return 1},clearTimeout(){}};
+vm.runInNewContext(fs.readFileSync(__dirname+'/workshop.js','utf8'),ctxt);
+assert.equal(ids.viewfinder.scrollLeft,390);ids.left.fire('click');assert.equal(ids.viewfinder.scrollLeft,0);go[2].fire('click');assert.equal(ids.viewfinder.scrollLeft,780);
+const html=()=>ids['object-content'].innerHTML;
+const action=a=>{const b=new E({action:a});b.closest=()=>b;ids.inspector.fire('click',{target:b});}
+const trigger=k=>{const b=objects.find(o=>o.dataset.object===k);b.fire('click');assert.equal(ids.inspector.open,true);assert.equal(focused,ids.close);assert.match(html(),/id="object-title"/);return b}
+let b=trigger('journal');action('journal-next');assert.match(html(),/Time is worth protecting/);ids.inspector.close();assert.equal(focused,b);
+b=trigger('cv');action('cv-next');assert.match(html(),/2023–present/);ids.inspector.close();
+b=trigger('work');action('projector');assert.match(html(),/Projection \/ documented work/);assert.match(html(),/Watch related public coverage/);action('work-next');assert.match(html(),/RECON Plumbing NSW/);ids.inspector.close();
+b=trigger('lab');action('power');assert.match(html(),/LOCAL CONTROL PANEL/);action('gate-next');assert.match(html(),/PREPARED/);action('gate-next');assert.match(html(),/APPROVED/);action('gate-next');assert.match(html(),/SIMULATED RELEASE/);ids.inspector.close();
+b=trigger('contact');action('envelope');assert.match(html(),/mailto:hirro.kuizon@gmail.com/);ids.inspector.close();assert.equal(focused,b);assert.equal(ids.progress.textContent,'5 / 5 explored');
+console.log('PASS: mocked DOM initialization, room navigation, five object actions, evidence modes, terminal simulation, contact reveal, return focus and progress.');

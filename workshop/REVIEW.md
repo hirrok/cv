@@ -1,13 +1,19 @@
-# The Talyer — R02 portrait-first exploration prototype
+# The Talyer — R03 environmental storytelling
 
-Review branch only. No deployment or merge authorized. R02 starts inside the writing desk; swipe left to the archive and right to the systems bench. Original three-view art is composed for portrait phone screens. Desktop displays all three views. Native scroll snapping, thumb-sized station controls, keyboard arrow navigation, and a bottom-sheet object inspector are implemented. No puzzle or gate blocks access to the CV.
+Review branch only; R02 remains its parent checkpoint. No merge or deployment authorized.
 
-## Review
-From a checkout of prototype/the-talyer, run `python -m http.server 8000` and open http://localhost:8000/. On phone, use the local machine's LAN address from the same trusted network, if already configured to allow this. No build or network assets are required. Start from the writing desk; swipe between areas, inspect each object, drag the case-file handle to turn sheets, use arrow controls, and check direct CV mode. The room index offers every object, the classic portfolio and the PDF. Escape or the close button exits an inspection.
+## Review sequence
+Run `python -m http.server 8000` from a checkout of prototype/the-talyer. On a phone, use the server's trusted LAN address if already configured. Start at the writing desk; swipe right to reveal the archive on the left or swipe left to reveal the systems bench on the right. Thumb controls and keyboard alternatives remain. Tap a lit object or use the room index.
+- Journal: turn three physical notes; drag the page sideways or use controls.
+- Typewriter: feed the four-page career record; the typed heading changes on the photographed sheet.
+- Case files: flip three documented records; switch on the projector for visual evidence mode. A related public coverage link is not claimed as Hirro's original production. No confidential or unapproved films are embedded.
+- Terminal: switch on; prepare, approve and simulate release of a fictional draft, then reset or open existing independent systems demonstrations.
+- Correspondence: open/close the envelope and reveal the contact card.
+- Direct CV, classic portfolio and PDF remain accessible without completing exploration.
 
-## Provenance and privacy
-Original generated fictitious room, not an actual photo of Hirro's workplace or an existing game's artwork. Professional evidence remains the already-published CV, case studies and independent demo links. No added private or confidential work. No tracking, remote scripts, API calls or new dependencies. R01 art is retained for continuity; classic.html, cv.html, PDF, case studies and demo files remain intact. noindex/nofollow stays in place for review only.
+## Design and safeguards
+Original room and close-up images, illustrative rather than an actual photo of Hirro's workshop. Fixed 1:2 room image proportions using bounded art inside the viewport rather than scaling the photograph to arbitrary width and height. Narrow landscape shows three areas and shorter viewport; side/backfill is blurred and decorative. Legacy root hash links route to their existing sections on classic.html. Existing CV, classic homepage, case studies, PDF and demos unchanged. Publicly documented claims retain qualifications. No new client identities, unreleased work, tracking, external API calls or dependencies. The working-principles page is an interpretive paraphrase, not direct quotation or a new credential. noindex/nofollow is retained during review; remove only as part of approved deployment.
 
 ## QA
-Static tests passed: valid 1536x1024 WebP, unique DOM IDs, three stations, five labeled objects, direct CV and classic fallback, JavaScript syntax. Dependency-free logic smoke test: `node workshop/test-logic.cjs` passed station initialization and navigation, scroll synchronization, all inspections, focus restoration, case navigation and drag logic, and exploration counter. This test mocks DOM, not rendering.
-Actual Chrome/iOS Safari/Android device acceptance remains pending; Chromium executable was unavailable in the workspace. Verify real touch gestures, visual layout, portrait short screens and landscape orientation, screen reader, keyboard navigation, dialog focus, and all outbound links before merge/deployment.
+Passed JS syntax, deterministic transition/navigation tests, mocked DOM integration for five interactions and focus restoration, static structure and image validation. Run `node workshop/test-logic.cjs`.
+No browser or physical device acceptance claimed; Chromium executable unavailable in this environment. Verify true touch swipes and drag, keyboard, modal focus, reduced-motion, actual aspect/visual layout, landscape, links, accessibility and iOS Safari before release. Projector is an evidence presentation, not yet a finished-film player; shareable approved footage is required for that.

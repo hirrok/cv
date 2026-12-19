@@ -275,3 +275,21 @@ dialog::backdrop{backdrop-filter:none;background:#100e0ce8}
 @media(min-width:780px) and (min-height:500px),(min-width:600px) and (orientation:landscape){.viewfinder{--view-h:clamp(200px,68vh,740px)}}
 
 .fast-link{min-width:44px}
+
+/* R08 — editorial typography and narrow-screen readability. */
+.artifact,.popup-paper{overflow-wrap:break-word;word-break:normal}
+.artifact a,.popup-paper a{overflow-wrap:anywhere;text-underline-offset:.18em}
+.artifact h3,.popup-paper h2,.popup-paper h3{font-weight:700;text-shadow:none;line-height:1.35}
+.artifact h3{font-size:1.3em;margin-bottom:16px}
+.artifact h4{font:700 1em/1.4 var(--ribbon);margin:22px 0 8px}
+.artifact strong,.popup-paper strong{font-weight:700;text-shadow:none}
+.artifact .meta,.popup-paper .meta{line-height:1.55}
+.metric-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr))}
+.metric-grid strong{font-size:17px;white-space:nowrap;font-weight:700}
+.metric-grid small{font-size:12px;line-height:1.4;margin-top:4px}
+.typed-metrics dt{min-width:0}
+.paper-controls button{font-size:13px;padding:9px 8px}
+.paper-controls .meta{white-space:nowrap}
+.professional-line{font-size:12px;line-height:1.4}
+.projection h3{color:#fff1d5}
+@media(max-width:500px){.object-content{padding-inline:12px}.paper-document,.paper-document.journal-paper,.paper-document.type-paper,.contact-card,.projection{padding-inline:14px}.metric-grid{grid-template-columns:1fr}.metric-grid div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;justify-content:space-between}.metric-grid small{margin:0}.typed-metrics div{flex-wrap:wrap}.paper-controls{gap:4px}.paper-controls button{padding-inline:6px}.masthead-line{flex-wrap:wrap}.masthead nav{gap:6px}.professional-line{font-size:11px}}

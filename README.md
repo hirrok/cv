@@ -4,6 +4,12 @@ Static portfolio published through GitHub Pages. Open `index.html` for the homep
 
 Serve locally with `python -m http.server 8000`. There is no build step.
 
+## Workshop
+
+The homepage uses illustrated links to the CV, case studies, Media Lab, Field Journal, Systems Lab, contact and Classic. The nameplate opens the index. The archive, desk and bench support touch scrolling and keyboard movement. Direct links remain usable without a dialog. The project brief stays on the visitor’s device.
+
+Keep the in-room templates and standalone routes in sync. The film tins open [Media Lab](media-lab.html). The notebook opens [Field Journal](journal.html) and the [animation brief](journal/animation-brief.html) links to the watch page. Add public HTML pages to [sitemap.xml](sitemap.xml) and exclude pages marked noindex.
+
 ## Systems Lab
 
 Current featured artifacts:

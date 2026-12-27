@@ -1,3 +1,5 @@
+import json
+import xml.etree.ElementTree as ET
 """Offline release checks for a complete checkout. Run with python3 scripts/check_site.py."""
 import re
 import subprocess
@@ -59,9 +61,22 @@ print(f"PASS: full web CV text, two pages, {len(actual)} unique public links and
 
 # Keep public shortcuts and service choices aligned with the actual brief.
 home = pages["index.html"]
-assert home.xpath("//nav[@class='routes']/a/@href") == [
-    "production.html", "work.html", "work.html#brief"
-]
+assert not home.xpath("//nav | //div[@class='wayfinding']")
+routes = {
+    "index": "classic.html", "cv": "cv.html", "media": "media-lab.html",
+    "work": "work.html", "contact": "classic.html#contact", "journal": "journal.html",
+    "lab": "systems-lab.html"
+}
+assert set(home.xpath("//main//a/@data-open")) == set(routes)
+for page, url in routes.items():
+    assert home.xpath(f"//main//a[@data-open='{page}' and @href='{url}' and @aria-label]"), page
+    assert len(home.xpath(f"//template[@id='sheet-{page}']//h2")) == 1
+index_links = home.xpath("//template[@id='sheet-index']//a/@href")
+assert set(routes.values()) | {"work.html#brief"} <= set(index_links)
+assert len(home.xpath("//template[@id='sheet-brief']//*[@id='draft']")) == 1
+assert all(home.xpath(f"//template[@id='sheet-{page}']") for page in home.xpath("//@data-open"))
+for name in ('index.html', 'work.html', 'classic.html'):
+    assert {'journal.html', 'media-lab.html'} <= set(pages[name].xpath('//a/@href'))
 services = set(pages["work.html"].xpath("//select[@id='service']/option/@value"))
 for service in ("production", "operations", "fractional"):
     assert service in services
@@ -69,7 +84,41 @@ for service in ("production", "operations", "fractional"):
     assert "work.html?service=" + service + "#brief" in pages[name].xpath("//a/@href")
     assert pages[name].xpath("//link[@rel='canonical']/@href") == [base + name]
 film = pages["production.html"].find(".//video")
-assert film.get("src") == home.find(".//video").get("src")
+assert film.get("src") == "workshop/kt02-excerpt.mp4"
+assert film.get("poster") == "workshop/office-scene.jpg"
+for player in home.xpath("//video"):
+    assert player.get("src") == film.get("src") and player.get("poster") == film.get("poster")
+    assert "controls" in player.attrib and "autoplay" not in player.attrib
 assert film.get("poster") == home.find(".//video").get("poster")
 assert "controls" in film.attrib and "autoplay" not in film.attrib
-print("PASS: homepage shortcuts, service routing and original film assets.")
+print("PASS: workshop objects, service routing and original film assets.")
+
+# Check discovery independently of the enhanced room.
+public = set()
+for name, doc in pages.items():
+    if any("noindex" in value for value in doc.xpath('//meta[@name="robots"]/@content')):
+        continue
+    preferred = base if name == "index.html" else base + name
+    public.add(preferred)
+    canonicals = doc.xpath("//link[@rel='canonical']/@href")
+    if canonicals or name in ("journal.html", "journal/animation-brief.html", "media-lab.html", "production.html"):
+        assert canonicals == [preferred], name
+sitemap = ET.parse(root / "sitemap.xml")
+locations = [el.text for el in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+assert sorted(locations) == sorted(public)
+article_path = 'journal/animation-brief.html'
+assert article_path in pages['journal.html'].xpath('//a/@href')
+assert article_path in pages['production.html'].xpath('//a/@href')
+assert '../production.html' in pages[article_path].xpath('//a/@href')
+assert 'production.html' in pages['media-lab.html'].xpath('//a/@href')
+for name, kind in [('production.html','VideoObject'),(article_path,'Article')]:
+    doc = pages[name]
+    item = json.loads(doc.xpath('//script[@type="application/ld+json"]/text()')[0])
+    assert item['@type'] == kind and item['@context'] == 'https://schema.org'
+    if kind == 'VideoObject':
+        assert item['contentUrl'] == base + film.get('src')
+        assert item['thumbnailUrl'] == base + film.get('poster')
+    else:
+        assert item['headline'] == doc.xpath('//h1/text()')[0]
+        assert item['datePublished'] == doc.xpath('//time/@datetime')[0]
+print(f"PASS: journal, film metadata and {len(public)} public pages in the sitemap.")

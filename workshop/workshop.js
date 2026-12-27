@@ -81,14 +81,14 @@ const CASES=[
   "link": "case-studies/recon-plumbing.html"
  },
  {
-  "title": "Ang Huling Araw ni Ma’am",
-  "short": "Pwede Pala",
-  "meta": "Kuizonimations · Pwede Pala · Episode 02",
+  "title": "Silent office animation",
+  "short": "Media Lab",
+  "meta": "Media Lab · Independent short",
   "body": "<p>An independent animated story about preserving institutional knowledge when an experienced employee retires.</p>",
   "metrics": [],
   "note": "The original footage is unchanged.",
   "link": "production.html",
-  "cover": "workshop/pwede-pala-02-cover.webp",
+  "cover": "workshop/office-scene.jpg",
   "video": "workshop/kt02-excerpt.mp4"
  },
  {
@@ -151,11 +151,8 @@ if(typeof module!=='undefined'&&module.exports){module.exports={initial,transiti
 const $=id=>document.getElementById(id);
 const redirect=legacyTarget(location.hash);if(redirect){location.replace(redirect);return;}
 addEventListener('hashchange',()=>{const target=legacyTarget(location.hash);if(target)location.replace(target)});
-const view=$('viewfinder'),dialog=$('inspector'),content=$('object-content'),visited=new Set();
-const reduce=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width:780px) and (min-height:500px),(min-width:600px) and (orientation:landscape)');
-const scenes=[...document.querySelectorAll('[data-station]')],controls=[...document.querySelectorAll('[data-go]')];
-let state=initial(),key=null,lastFocus=null,active=1,drag=null,blockedClick=false,settle=null,paperDrag=null,suppressActionClick=false,soundEnabled=false,audioContext=null,portableVideoUrl=null;
-function videoSource(src){const inline=$('fallback-film')?.getAttribute?.('src');if(inline?.startsWith('data:video/'))src=inline;if(!src.startsWith('data:video/'))return src;if(portableVideoUrl)return portableVideoUrl;try{const encoded=src.slice(src.indexOf(',')+1),decoded=atob(encoded),bytes=Uint8Array.from(decoded,c=>c.charCodeAt(0));portableVideoUrl=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));return portableVideoUrl}catch{return src}}
+const dialog=$('inspector'),content=$('object-content');
+let state=initial(),key=null,lastFocus=null,paperDrag=null,suppressActionClick=false,soundEnabled=false,audioContext=null;
 // Procedural, non-musical sound effects. No asset or network requests. Only user opt-in starts audio.
 function sfx(action){if(!soundEnabled)return;try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audioContext=audioContext||new Audio();const ctx=audioContext;if(ctx.state==='suspended')ctx.resume().catch(()=>{});const t=ctx.currentTime;const g=ctx.createGain();g.connect(ctx.destination);const paper=/journal|work-|envelope/.test(action);const type=/cv-/.test(action);const dur=paper?.13:type?.045:.17;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(paper?.055:.075,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);if(paper||type){const b=ctx.createBuffer(1,Math.max(1,Math.floor(ctx.sampleRate*dur)),ctx.sampleRate),samples=b.getChannelData(0);for(let i=0;i<samples.length;i++)samples[i]=(Math.random()*2-1)*Math.pow(1-i/samples.length,2);const src=ctx.createBufferSource();src.buffer=b;const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=type?1300:650;filter.Q.value=.65;src.connect(filter);filter.connect(g);src.start(t);src.stop(t+dur)}else{const o=ctx.createOscillator();o.type='triangle';o.frequency.setValueAtTime(action==='projector'?75:180,t);o.frequency.exponentialRampToValueAtTime(action==='projector'?62:92,t+dur);o.connect(g);o.start(t);o.stop(t+dur)}}catch{/* unsupported audio does not block interaction */}}
 const soundButton=$('sound-toggle');soundButton.onclick=()=>{if(!window.AudioContext&&!window.webkitAudioContext){soundButton.textContent='Sound unavailable';soundButton.disabled=true;return}soundEnabled=!soundEnabled;soundButton.setAttribute('aria-pressed',String(soundEnabled));soundButton.setAttribute('aria-label',soundEnabled?'Mute workshop sounds':'Enable optional workshop sounds');soundButton.textContent=soundEnabled?'Sound on':'Sound off';if(soundEnabled)sfx('power');else if(audioContext)audioContext.suspend().catch(()=>{});};
@@ -171,7 +168,7 @@ return '<div class="object-view '+name+'"><button type="button" class="object-ph
 function controlsFor(k){return '<div class="paper-controls">'+btn(k+'-prev','← Previous',state[k]===0)+'<span class="meta">'+(state[k]+1)+' / '+limits[k]+'</span>'+btn(k+'-next','Next →',state[k]===limits[k]-1)+'</div>'}
 function paper(k,entry){return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">'+(k==='journal'?'Field journal':'Career record')+'</h2><article class="paper-document '+(k==='journal'?'journal-paper':'type-paper')+'" id="physical-paper"><button class="drag-strip" data-drag="'+k+'" data-action="'+k+'-next" '+(state[k]===limits[k]-1?'aria-label="Drag left or right to change page"':'aria-label="Drag to turn page or tap for next page"')+'>↔ Drag to '+(k==='cv'?'feed the paper':'turn the page')+'</button><h3>'+entry.title+'</h3>'+entry.body+'</article>'+controlsFor(k)+(k==='cv'?'<p><a href="cv.html">Complete CV →</a> · <a href="Hirro-Kuizon-Content-SEO-AI-Ops-CV-2026.pdf" download>PDF</a></p>':'')+'</div>'}
 function caseCard(){const c=CASES[state.work];const chooser='<label class="record-picker">Choose case <select id="case-picker" aria-label="Choose case">'+CASES.map((item,i)=>'<option value="'+i+'"'+(i===state.work?' selected':'')+'>'+item.short+'</option>').join('')+'</select></label>';let metrics=c.metrics.length?'<div class="metric-grid">'+c.metrics.map(m=>'<div><strong>'+m[0]+'</strong><small>'+m[1]+'</small></div>').join('')+'</div>':'';
-const artifact=c.cover?(state.projector?'<figure class="film-proof"><video controls playsinline muted preload="none" poster="'+c.cover+'" src="'+videoSource(c.video)+'" aria-label="Silent 20-second English-subtitled animation excerpt"></video><figcaption>20-second silent excerpt with English subtitles.</figcaption></figure>':'<figure class="film-proof"><img src="'+c.cover+'" alt="Pwede Pala episode 02 presentation cover, Ma’am holding a red folder" loading="lazy"><figcaption>Portfolio cover adapted from the original artwork.</figcaption></figure>'):'',recordLink=c.link?'<p><a href="'+c.link+'">'+({'case-studies/nvidia-geforce-ph.html':'Read the NVIDIA case study →','case-studies/recon-plumbing.html':'Read the RECON case study →','production.html':'Open the film page →','systems-lab.html':'Explore systems demonstrations →','cv.html':'Read the full CV →'}[c.link]||'Read more →')+'</a></p>':'';
+const artifact=c.cover?(state.projector?'<figure class="film-proof"><video controls playsinline muted preload="none" poster="'+c.cover+'" src="'+c.video+'" aria-label="Silent 20-second English-subtitled animation excerpt"></video><figcaption>20-second silent excerpt with English subtitles.</figcaption></figure>':'<figure class="film-proof"><img src="'+c.cover+'" alt="A colleague brings a question to the woman behind the desk" loading="lazy"><figcaption>Still from the independent animation.</figcaption></figure>'):'',recordLink=c.link?'<p><a href="'+c.link+'">'+({'case-studies/nvidia-geforce-ph.html':'Read the NVIDIA case study →','case-studies/recon-plumbing.html':'Read the RECON case study →','production.html':'Open the film page →','systems-lab.html':'Explore systems demonstrations →','cv.html':'Read the full CV →'}[c.link]||'Read more →')+'</a></p>':'';
 return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">'+(state.projector?'Projection / documented work':'Case files')+ '</h2>'+chooser+'<article id="physical-paper" class="'+(state.projector?'projection':'paper-document')+'"><button class="drag-strip" data-drag="work" data-action="work-next">↔ Drag to change record</button><h3>'+c.title+'</h3><p class="meta">'+c.meta+ '</p>'+metrics+c.body+artifact+'<p class="meta">'+c.note+'</p>'+recordLink+(state.projector&&c.media?'<p><a href="'+c.media+'">Watch related public coverage ↗</a></p><p class="meta">External coverage, not presented as a film authored by Hirro.</p>':'')+'</article>'+controlsFor('work')+'</div>'}
 const gates=[
  ['STANDBY','Input: fictional campaign draft. No external services connected.','Prepare draft'],
@@ -196,9 +193,13 @@ function inspect(name,trigger){
  if(!NAMES[name]||typeof dialog.showModal!=='function')return false;
  try{key=name;lastFocus=trigger;$('object-type').textContent=NAMES[name];renderObject();if(!dialog.open)dialog.showModal();}
  catch{key=null;lastFocus=null;return false;}
- visited.add(name);document.querySelectorAll('[data-object="'+name+'"]').forEach(b=>b.classList.add('visited'));dialog.scrollTop=0;$('close').focus();return true;
+ dialog.scrollTop=0;$('close').focus();return true;
 }
-document.querySelectorAll('[data-object]').forEach(b=>b.addEventListener('click',e=>{if(blockedClick){e.preventDefault?.();return;}if(inspect(b.dataset.object,b))e.preventDefault?.();}));
+// The close-ups are inserted from the room templates. Keep the native document as a fallback.
+$('inspect').addEventListener('click',e=>{
+ const link=e.target.closest('[data-object]');
+ if(link && inspect(link.dataset.object,link))e.preventDefault();
+});
 $('close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{content.querySelectorAll('video').forEach(v=>v.pause());paperDrag=null;key=null;lastFocus?.focus();lastFocus=null});
 dialog.addEventListener('click',e=>{const action=e.target.closest('[data-action]');if(action&&content.contains(action)){if(!suppressActionClick)act(action.dataset.action);return;}if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 content.addEventListener('change',e=>{if(e.target.id==='case-picker'){act('work-pick-'+e.target.value,false);content.querySelector?.('#case-picker')?.focus()}});
@@ -206,17 +207,5 @@ content.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]
 content.addEventListener('pointermove',e=>{if(!paperDrag)return;const dx=e.clientX-paperDrag.x;const paper=$('physical-paper');if(paper&&Math.abs(dx)>5)paper.style.transform='translateX('+clamp(dx,-60,60)+'px) rotate('+clamp(dx/25,-3,3)+'deg)'});
 function finishPaper(e,cancel=false){if(!paperDrag)return;const d=paperDrag;paperDrag=null;const dx=e.clientX-d.x;const paper=$('physical-paper');if(paper)paper.style.transform='';if(!cancel&&Math.abs(dx)>35){suppressActionClick=true;act(d.key+(dx<0?'-next':'-prev'),false);setTimeout(()=>suppressActionClick=false,0)}}
 content.addEventListener('pointerup',e=>finishPaper(e));content.addEventListener('pointercancel',e=>finishPaper(e,true));content.addEventListener('lostpointercapture',e=>finishPaper(e,true));
-function renderStation(index){active=clamp(index,0,scenes.length-1);controls.forEach((button,i)=>{if(i===active)button.setAttribute('aria-current','location');else button.removeAttribute('aria-current')});scenes.forEach((scene,i)=>scene.classList.toggle('active',i===active));$('left').disabled=active===0;$('right').disabled=active===scenes.length-1;}
-function go(index,instant=false){renderStation(index);if(!wide.matches)view.scrollTo({left:active*view.clientWidth,behavior:instant||reduce.matches?'auto':'smooth'});}
-function readPosition(){if(!wide.matches)renderStation(stationIndex(view.scrollLeft,view.clientWidth));}
-$('left').onclick=()=>go(active-1);$('right').onclick=()=>go(active+1);controls.forEach((b,i)=>b.onclick=e=>{e.preventDefault?.();go(i)});view.addEventListener('scroll',()=>{clearTimeout(settle);settle=setTimeout(readPosition,90)},{passive:true});view.addEventListener('keydown',e=>{if(e.target===view&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();go(active+(e.key==='ArrowLeft'?-1:1))}});
-view.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0||e.target.closest('button,a'))return;drag={x:e.clientX,id:e.pointerId};view.setPointerCapture(e.pointerId)});
-view.addEventListener('pointermove',e=>{if(drag&&Math.abs(e.clientX-drag.x)>10)blockedClick=true});
-function endDrag(e,cancel=false){if(!drag)return;const delta=e.clientX-drag.x;drag=null;if(!cancel&&Math.abs(delta)>50)go(active+(delta<0?1:-1));if(blockedClick)setTimeout(()=>blockedClick=false,0);}
-view.addEventListener('pointerup',e=>endDrag(e));view.addEventListener('pointercancel',e=>endDrag(e,true));view.addEventListener('lostpointercapture',e=>endDrag(e,true));
-wide.addEventListener('change',()=>go(active,true));let lastWidth=view.clientWidth;window.addEventListener('resize',()=>{if(view.clientWidth!==lastWidth){lastWidth=view.clientWidth;go(active,true)}});if(typeof dialog.showModal==='function'){
- document.documentElement?.classList.add('interactive-ready');
- 
-}
-requestAnimationFrame(()=>go(1,true));
+if(typeof dialog.showModal==='function') document.documentElement?.classList.add('interactive-ready');
 })();

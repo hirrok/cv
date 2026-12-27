@@ -32,6 +32,10 @@ Pause halfway through each swipe with room motion on and off. Check the bookcase
 
 Pause a swipe about 43% of the way from the shelf to the desk. The wall should remain visible between the bookcase and the table, with floor visible beside the front leg. Check that the coaster rests completely on the table, steam starts inside the rim, and the dots sit on the green notebook, wall photographs and storyboard. Check both the moving and still room. Keep the panorama URL identical in the stylesheet and animation script when replacing the artwork.
 
+## R13.8 · SLR camera
+
+On the archive shelf, tap the brass play button on the old camera to open @orrihirro on YouTube. Keep the workshop available when returning. Check the button on the lens in portrait and the visible part of the camera in short landscape. Confirm the notebook still opens Field Journal and the photographs still open Media Lab.
+
 ## Publication
 
 The existing independent 20-second silent excerpt has English subtitles. Its descriptive label is “Silent office animation”. The still is a frame from the same file. Keep the film distinct from confidential client work. Use only approved project names and credits.

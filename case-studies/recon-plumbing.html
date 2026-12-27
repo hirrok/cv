@@ -7,6 +7,7 @@
 <meta name="description" content="A Growth Operating System case study: how a commercial plumbing business in Sydney NSW moved from invisible to in-contention through systems, not spend.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://hirrok.github.io/cv/case-studies/recon-plumbing.html">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -104,9 +105,6 @@
     display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer;
   }
   .scroll-cue:hover { color: var(--off-white); border-color: var(--off-white); }
-  .scroll-cue-arrow { display: inline-block; animation: bobArrow 1.6s ease-in-out infinite; }
-  @media (prefers-reduced-motion: reduce) { .scroll-cue-arrow { animation: none; } }
-  @keyframes bobArrow { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(4px);} }
 
   .hero-layer-two { padding-top: 5rem; }
   .directed-by { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--mid); margin-bottom: 0.6rem; }
@@ -370,6 +368,7 @@
 
   footer { padding: 3rem 2.5rem; text-align: center; color: var(--mid); font-size: 0.82rem; border-top: 1px solid var(--border); }
 </style>
+<link rel="stylesheet" href="overview.css?v=R10">
 </head>
 <body>
 
@@ -384,16 +383,17 @@
 
 <!-- 1. HERO — LAYER ONE -->
 <header class="hero hero-layer-one">
-  <div class="case-study-kicker">Case Study 02</div>
-  <h1 class="hero-title">Designing a Growth<br>Operating System<br><span class="hl">for a Commercial Plumbing Business.</span></h1>
-  <p class="hero-sub">The client becomes the proof. The thinking is the product.</p>
-  <button class="scroll-cue" id="scroll-cue" aria-label="Scroll to reveal the client and mission status">
-    <span>Reveal the client</span>
-    <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
-  </button>
+  <div class="case-study-kicker">RECON Plumbing NSW</div>
+  <h1 class="hero-title">From field jobs to search results</h1>
+  <p class="hero-sub">Content and growth operations · March 2025 to June 2026</p>
+  <p class="case-result"><strong>639 clicks</strong>47,814 search impressions at 1.34% CTR. Historical Search Console data compiled in June 2026. These figures measure search activity. Revenue attribution was outside the analysis.</p>
+  <div class="case-links">
+    <a class="scroll-cue" href="#layer-two">Read the case study ↓</a>
+    <a href="../work.html?service=operations#brief">Discuss a workflow →</a>
+  </div>
 </header>
 
-<!-- 1B. HERO — LAYER TWO: CLIENT REVEAL + MISSION CONTROL -->
+<!-- 1B. HERO — LAYER TWO: CLIENT RECORD -->
 <header class="hero hero-layer-two" id="layer-two">
   <div class="hero-coords">
     Theater: <span>Sydney, NSW</span> &nbsp;·&nbsp; Duration: <span>Mar 2025 &ndash; Jun 2026</span> &nbsp;·&nbsp; Operated remotely from <span>PH HQ</span>
@@ -820,7 +820,7 @@
   <div class="section-label">Transferable Thinking</div>
   <h2 id="transfer-h" style="font-size:2rem; max-width:760px;">This was never about plumbing.</h2>
   <p class="body-text" style="font-size:1.02rem; max-width:720px;">This was about diagnosing a business with no digital memory, building the loop that gives it one, and reporting on it with enough discipline that the owner never had to wonder what was happening. I'd run the same diagnosis on any service business with a field layer and an under-used trust asset sitting idle. If that's the problem in front of you, that's the conversation worth having.</p>
-  <a href="../classic.html#contact" class="closer-cta">Work With Me &rarr;</a>
+  <a href="../work.html?service=operations#brief" class="closer-cta">Work With Me &rarr;</a>
 </section>
 
 </main>
@@ -839,13 +839,6 @@
 
   /* ---- HERO: scroll cue + mission board sequenced activation ---- */
   (function(){
-    var cue = document.getElementById('scroll-cue');
-    var layerTwo = document.getElementById('layer-two');
-    if (cue && layerTwo) {
-      cue.addEventListener('click', function(){
-        layerTwo.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' });
-      });
-    }
     var lights = document.querySelectorAll('.mission-light');
     if ('IntersectionObserver' in window && lights.length) {
       var lit = false;

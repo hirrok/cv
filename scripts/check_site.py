@@ -55,3 +55,21 @@ assert len(role) == 1 and "Client confidential." in role[0].text_content()
 for name in ["classic.html", "index.html"]:
     assert words(role[0].text_content()) in words(pages[name].find("body").text_content()), name
 print(f"PASS: full web CV text, two pages, {len(actual)} unique public links and role parity.")
+
+
+# Keep public shortcuts and service choices aligned with the actual brief.
+home = pages["index.html"]
+assert home.xpath("//nav[@class='routes']/a/@href") == [
+    "production.html", "work.html", "work.html#brief"
+]
+services = set(pages["work.html"].xpath("//select[@id='service']/option/@value"))
+for service in ("production", "operations", "fractional"):
+    assert service in services
+    name = service + ".html"
+    assert "work.html?service=" + service + "#brief" in pages[name].xpath("//a/@href")
+    assert pages[name].xpath("//link[@rel='canonical']/@href") == [base + name]
+film = pages["production.html"].find(".//video")
+assert film.get("src") == home.find(".//video").get("src")
+assert film.get("poster") == home.find(".//video").get("poster")
+assert "controls" in film.attrib and "autoplay" not in film.attrib
+print("PASS: homepage shortcuts, service routing and original film assets.")

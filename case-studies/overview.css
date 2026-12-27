@@ -1,0 +1,19 @@
+/* Introduction and project links for the RECON case study. */
+.hero-layer-one { min-height: min(90svh, 770px); padding: 7rem 2.5rem 3rem; justify-content:center; align-items:flex-start }
+.hero-layer-one .hero-title { font-size: clamp(2rem, 4.3vw, 3.45rem); text-wrap: balance; margin-bottom: 1rem; overflow-wrap:anywhere }
+.hero-layer-one .hero-sub { max-width: none; font-size: 1rem; color:#c4c3be }
+.hero-layer-one .case-study-kicker { margin-bottom: 1rem; letter-spacing:.12em }
+.case-result { margin: 1.7rem 0; max-width: 640px; color: #c1c4bd; font-size:.93rem; }
+.case-result strong { display:block; color:var(--accent); font-size:clamp(1.75rem,3vw,2.6rem); line-height:1.2; margin-bottom: .45rem; }
+.case-links { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem 1.6rem; font-size:.94rem }
+.case-links a { display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.3em }
+.case-links .scroll-cue { margin:0; background:var(--accent); color:var(--black); font-weight:600; text-decoration:none; }
+.case-links .scroll-cue:hover { background:#dcff70; color:var(--black) }
+.hero-layer-two { min-height: auto; border-top:1px solid var(--border); }
+@media(max-width:720px) {
+  nav { padding: .8rem 1.25rem }
+  .hero { padding: 4.6rem 1.25rem 2rem; overflow-wrap:anywhere }
+  .hero-layer-one { min-height: auto }
+  .mission-row { flex-wrap:wrap }
+  .mission-label { min-width: 8rem }
+}

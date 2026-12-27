@@ -3,3 +3,11 @@
 
 .tools-grid>a.workflow-trace{grid-column:1/-1}
 .tools-grid>a.flagship{grid-column:1/-1;padding-block:2.5rem;border-top:3px solid var(--accent)}.tools-grid>a.flagship h3{font-size:1.8rem;max-width:34rem}.tools-grid>a.flagship p{max-width:48rem}.legacy-tools{margin-top:1rem;border:1px solid var(--line);padding:1rem 1.2rem;color:var(--muted)}.legacy-tools summary{cursor:pointer;color:var(--ink);font-weight:700;font-size:.875rem}.legacy-tools p{margin:.8rem 0 0;font-size:.8125rem;max-width:54rem}.legacy-tools a:hover{color:var(--accent)}@media(max-width:700px){.tools-grid>a.flagship{grid-column:auto}.tools-grid>a.flagship h3{font-size:1.4rem}}
+
+@media(max-width:760px) {
+  .header nav { flex-wrap:wrap }
+  .header nav a { display:inline-flex; align-items:center; min-height:44px }
+  .hero-copy,.hero-proof,.work-body,.tools-grid>a { min-width:0; overflow-wrap:anywhere }
+  .work-title h3 br { display:initial }
+  .actions { gap:1rem }
+}

@@ -159,5 +159,24 @@ wide.matches = true;
 window.fire('pageshow');
 assert.equal(room.scrollLeft, 0);
 assert.ok(get('prev').hidden && get('next').hidden);
+// The step between station centers differs from the viewport on tall phones
+// and tablets. A single swipe must still land on the correct object group.
+wide.matches = false;
+for (const [width, step, center, end] of [[375,406,406,812], [768,620,546,1092]]) {
+  const target = Math.min(width, step);
+  room.clientWidth = width;
+  room.scrollWidth = 2*step + target;
+  stations.forEach((el, i) => { el.offsetWidth = target; el.offsetLeft = i*step; });
+  location.hash = '#station-1';
+  window.fire('hashchange');
+  assert.equal(room.scrollLeft, center);
+  get('next').click();
+  assert.equal(room.scrollLeft, end);
+  get('prev').click();
+  assert.equal(room.scrollLeft, center);
+  get('prev').click();
+  assert.equal(room.scrollLeft, 0);
+}
+console.log('PASS: shared panorama snap points on tall phones and portrait tablets.');
 console.log('PASS: room controls, object discovery, media pause, Back, focus, brief drafts, native links and wide layout.');
 require('./test-ambience.cjs');

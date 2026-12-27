@@ -148,8 +148,9 @@
      if(trail.length&&trail.at(-1).n===a.dataset.open){e.preventDefault();byId('back').click();return}
      trail.push({n:inspector.dataset.view,top:inspector.scrollTop,link:a.dataset.open});
    } else {
-     const origin=a.closest('.place');
-     if(origin&&areas.includes(origin))locate(areas.indexOf(origin));
+     // A wider portrait view can show a neighboring hotspot. Keep the arrows
+     // anchored to the actual camera position when its document closes.
+     if(a.closest('.place'))rest();
      src=a;trail=[];
    }
    try{display(a.dataset.open);e.preventDefault()}

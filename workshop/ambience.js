@@ -1,4 +1,4 @@
-// Workshop ambience · R13.5
+// Workshop ambience · R13.6
 (() => {
 'use strict';
 
@@ -45,10 +45,11 @@ function WorkshopAir({plate,make,stage,P,seed=1729}){
  const mote=dot(32,'255,229,168',[[0,1],[.19,.94],[.39,.41],[.66,.14],[1,0]])
  const vapor=dot(48,'255,241,216',[[0,.64],[.23,.51],[.53,.17],[.8,.031],[1,0]])
  const softShadow=dot(48,'17,7,2',[[0,.85],[.4,.52],[1,0]])
+ // Shared window. The transoms continue across the desk and the computer.
  const sky=[
   null,
-  new P('M315 39 L364 25 364 162 315 166Z M377 25 L499 4 498 153 377 162Z M316 180 L364 177 364 257 343 248 315 265Z M378 173 L498 165 498 329 469 313 441 302 414 278 378 257Z M239 111 L251 108 251 164 239 163Z M263 112 L304 46 304 170 263 169Z'),
-  new P('M118 0L230 0 230 49 118 56Z M250 0L378 0 378 32 250 44Z M398 0L512 0 512 18 398 29Z M117 73L230 63 230 179 117 183Z M250 59L378 48 378 171 250 178Z M398 46L512 36 512 165 398 170Z M117 198L230 193 230 301 176 268 117 232Z M250 193L378 186 378 331 356 306 336 302 250 302Z M398 185L512 179 512 290 494 304 458 302 447 280 434 292 398 311Z')
+  new P('M316 36L365 29 365 80 316 84Z M378 28L498 13 498 70 378 79Z M256 102L304 95 304 184 256 184Z M316 95L365 90 365 183 316 184Z M378 89L498 82 498 182 378 182Z M316 197L365 196 365 258 343 247 316 265Z M378 196L498 194 498 331 469 312 441 302 414 278 378 257Z'),
+  new P('M116 0L230 0 230 48 116 58Z M250 0L378 0 378 32 250 45Z M398 0L512 0 512 17 398 29Z M116 74L230 64 230 176 116 180Z M250 62L378 49 378 171 250 176Z M398 47L512 36 512 165 398 170Z M117 195L230 191 230 298 176 268 117 232Z M251 191L378 186 378 331 357 306 337 301 251 301Z M398 185L512 181 512 290 494 304 458 302 447 280 434 292 398 311Z')
  ]
  const sea=[
   null,
@@ -119,7 +120,7 @@ function WorkshopAir({plate,make,stage,P,seed=1729}){
      // An occasional, distant group. They keep crossing even when hidden by the sash.
      let e=((t+1.18)%22.3)
      if(e<20.5)for(let j=0;j<5;j++){
-       const x=(s===1?1069:557)-55.2*e+j*18.8,y=212-9.8*sin(.71*e+.1*j)+sin(1.3*j)*11+2.8*j-(s===1?15:0)
+       const x=(s===1?1069:557)-55.2*e+j*18.8,y=212-9.8*sin(.71*e+.1*j)+sin(1.3*j)*11+2.8*j
        let flap=sin(t*6.13+.91*j)*(.48+.52*sin(1.12*t+2*j)),r=2.7+1.7*sin(j*1.9+1),b=r*(flap*.88-.34)
        if(x<100||x>525)continue
        g.beginPath();g.moveTo(x-r,y+b);g.quadraticCurveTo(x-.7,y-1.7,x,y);g.quadraticCurveTo(x+.54,y-1.7,x+r,y+b*.96);stroke(g,'#6e4a30ae',.94)
@@ -185,10 +186,7 @@ function WorkshopAir({plate,make,stage,P,seed=1729}){
    g.fillStyle=p;g.fillRect(0,0,512,1024)
   })
  }
- function sun(g,s,t,a){
-   const b=.54+.25*sin(.5*t+.34)+.16*sin(.71*t+1.9)+.18*(a.branch-.5)
-   let opacity=sat(.22-.2*b)
-   g.fillStyle=rgba(28,11,9,opacity*(s?.64:.48));g.fillRect(0,0,512,1024)
+ function sun(g,s,t,a,b){
    shadows(g,s,t,b)
    if(s==0){
      light(g,254,197,223,.052+b*.085,'255,205,129')
@@ -310,14 +308,41 @@ function WorkshopAir({plate,make,stage,P,seed=1729}){
     }
     g.restore()
  }
+ // Ease local effects into the same exposure at both sides of a join. The image
+ // underneath is always continuous, including when a canvas first enters view.
+ const edgeMasks=[null,null,null]
+ function finish(g,s,brightness){
+    if(!edgeMasks[s]){
+      const masks=edgeMasks[s]=[]
+      for(const [edge,inside] of [[0,36],[512,456]]){
+        if((s===0 && edge===0)||(s===2 && edge===512))continue
+        const mask=ramp(g.createLinearGradient(edge,0,inside,0),[
+          [0,'#000'],[.23,'rgba(0,0,0,.85)'],[.76,'rgba(0,0,0,.14)'],[1,'rgba(0,0,0,0)']
+        ])
+        masks.push([mask,min(edge,inside),Math.abs(inside-edge)])
+      }
+    }
+    g.save()
+    g.globalCompositeOperation='destination-out'
+    for(const [mask,x,width] of edgeMasks[s]){
+      g.fillStyle=mask
+      g.fillRect(x,0,width,1024)
+    }
+    g.globalCompositeOperation='destination-over'
+    g.fillStyle=rgba(28,11,9,sat(.22-.2*brightness)*.64)
+    g.fillRect(0,0,512,1024)
+    g.restore()
+ }
  function frame(g,s,t){
     const a=weather(t)
+    const brightness=.54+.25*sin(.5*t+.34)+.16*sin(.71*t+1.9)+.18*(a.branch-.5)
     g.clearRect(0,0,512,1024)
     if(s!==0)outside(g,s,t,a)
     if(s===0)ivy(g,t,chain(t,a))
-    sun(g,s,t,a)
+    sun(g,s,t,a,brightness)
     if(s===1)steam(g,t)
     dust(g,s,t,a.ornament-.52)
+    finish(g,s,brightness)
  }
  return {frame}
 }
@@ -503,7 +528,7 @@ function mount() {
     update();
   };
   // Same URL as room.css, including when served beneath /cv/.
-  plate.src = new URL('stations.webp', document.currentScript.src).href;
+  plate.src = new URL('panorama.webp', document.currentScript.src).href;
 }
 mount();
 })();

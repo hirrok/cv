@@ -28,6 +28,10 @@ The homepage draws `panorama.webp` once across the full room. The three transpar
 
 Pause halfway through each swipe with room motion on and off. Check the bookcase edge, coffee cup, window rails, film tray, paper corners and table edge. Look for a sudden shift in height or light while the browser bars move. Check that the desk opens first, all seven markers still work and both arrows lead back to the desk.
 
+## R13.7 · bookcase clearance
+
+Pause a swipe about 43% of the way from the shelf to the desk. The wall should remain visible between the bookcase and the table, with floor visible beside the front leg. Check that the coaster rests completely on the table, steam starts inside the rim, and the dots sit on the green notebook, wall photographs and storyboard. Check both the moving and still room. Keep the panorama URL identical in the stylesheet and animation script when replacing the artwork.
+
 ## Publication
 
 The existing independent 20-second silent excerpt has English subtitles. Its descriptive label is “Silent office animation”. The still is a frame from the same file. Keep the film distinct from confidential client work. Use only approved project names and credits.

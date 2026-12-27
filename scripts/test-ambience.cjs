@@ -11,7 +11,8 @@ const styles = read('workshop/room.css');
 assert.match(styles, /\.room-air\{[^}]*pointer-events:none/);
 // Painting a separate background per station or bringing the divider back
 // would split the desk in the middle of a swipe.
-assert.match(styles, /\.set\s*\{[^}]*url\('panorama\.webp'\)/);
+const panorama = styles.match(/\.set\s*\{[^}]*url\('(panorama\.webp\?v=[\w.-]+)'\)/)?.[1];
+assert.ok(panorama, 'A single versioned background must cover the room');
 assert.equal(styles.match(/panorama\.webp/g)?.length, 1);
 assert.doesNotMatch(styles, /stations\.webp|\.place\s*\+\s*\.place::?after|--slice\s*:/);
 assert.ok(fs.existsSync(__dirname+'/../workshop/panorama.webp'));
@@ -34,7 +35,9 @@ const art = [0,1,2].map(() => ({prepend(c) { this.canvas = c; }}));
 const room = {querySelectorAll:() => art};
 const control = {}, sheet = {...events(), showModal:noop, querySelector:() => control, close(){this.open=false;}};
 const ids = {room, inspect:sheet, inspector:{}, 'sheet-index':{content:{querySelector:() => control}}};
-const document = {...events(), currentScript:{src:'https://example.org/cv/workshop/ambience.js?v=R13.6'},
+const base = 'https://example.org/cv/';
+const script = home.match(/<script src="(workshop\/ambience\.js[^"]*)"/)[1];
+const document = {...events(), currentScript:{src:new URL(script, base).href},
   getElementById:id => ids[id], createElement:makeCanvas};
 const motion = {...events(), matches:true};
 let plate, visible, dialogs, frame;
@@ -56,7 +59,8 @@ const view = (...indices) => visible(art.map((target,i) => ({target,
 const step = ms => {const cb = frame; frame = null; cb(ms);};
 const idle = () => assert.ok(!frame, 'Unexpected animation while hidden or paused');
 const toggle = () => sheet.click({target:{closest:s => s === '[data-air-toggle]'}});
-assert.equal(plate.src, 'https://example.org/cv/workshop/panorama.webp');
+assert.equal(plate.src, new URL('workshop/' + panorama, base).href,
+  'The moving layer must use the exact same image as the still background');
 Object.assign(plate, {naturalWidth:1536, naturalHeight:1024}).onload();
 view(1);
 idle();

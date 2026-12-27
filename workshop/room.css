@@ -21,7 +21,7 @@ a{color:inherit;text-underline-offset:5px}
  --step:clamp(50vh,100vw,68vh);--level:65%;
  position:relative;display:grid;grid-template-columns:repeat(3,var(--step));justify-content:center;
  height:100%;width:calc(var(--step)*2 + min(100vw,var(--step)));margin-inline:auto;overflow:clip;
- background:#352212 url('panorama.webp') center var(--level)/calc(var(--step)*3) auto no-repeat
+ background:#352212 url('panorama.webp?v=R13.7') center var(--level)/calc(var(--step)*3) auto no-repeat
 }
 @supports(height:100svh){.set{--step:clamp(50lvh,100vw,68svh)}}
 .place{

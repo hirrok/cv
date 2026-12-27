@@ -1,4 +1,4 @@
-// Workshop ambience · R13.6
+// Workshop ambience · R13.7
 (() => {
 'use strict';
 
@@ -130,8 +130,9 @@ function WorkshopAir({plate,make,stage,P,seed=1729}){
  }
  // Soft radiance sprites. Light and shadows are clipped to their own receiving surfaces.
  const blockers=[
-   new P('M102 46 L512 74 512 311 124 342Z M3 384L501 348 512 628 1 716Z M4 705L512 643 512 850 0 943Z'),
-   new P('M0 362L512 315 512 912 0 889Z'),
+   // The shelf ends at the upright. Leave the recessed wall and floor clear.
+   new P('M102 46L425 78 425 355 124 342Z M3 384L425 367 420 619 1 716Z M4 705L418 629 414 845 0 943Z'),
+   new P('M102 361L512 340 512 895 0 876 0 614 87 475Z'),
    new P('M0 387L119 377 112 496 126 525 353 530 393 500 410 399 512 423 512 878 0 893Z M128 308L337 309 384 357 385 493 353 518 124 510 Z M5 887L512 900 512 1024 0 1024Z')
  ]
  // Bake soft masks from individual sun occluders once on the client.
@@ -273,9 +274,10 @@ function WorkshopAir({plate,make,stage,P,seed=1729}){
         const lag=t-lifetime
         const drive=follow(t,lifetime*.63+.065,.15)-.5
         const eddy=sin(lag*2.4+b*.62)+.42*sin(lag*4.5+b+5*u)
-        const start=44+off+2.46*sin(lag*1.93+b)
+        // The cup rim is at (570, 579) in the panorama, 58 px into the desk.
+        const start=58+off+2.46*sin(lag*1.93+b)
         let x=start+(-8-84*drive)*u+9*sin(t*.87+u*5)*u+35*eddy*u+5.7*u*sin(3*t+b+u*19)
-        let y=567-782*up*(.92+j*.034)-u*6*cos(lag*2.2+b)
+        let y=579-782*up*(.92+j*.034)-u*6*cos(lag*2.2+b)
         const wide=(2.65*radius+3.15)*(1+.17*sin(b+1.38*t-u*6)+.36*u)
         const w=wide*(1+.25*eddy),l=wide*(1.29+.33*sin(b+t*1.26-u*9.2))
         g.globalAlpha=alpha*(.092+.054*sin(lag*2.78+b*.52)+.015*sin(t*2.1-i*.19))*(.9+.66*u)
@@ -528,7 +530,7 @@ function mount() {
     update();
   };
   // Same URL as room.css, including when served beneath /cv/.
-  plate.src = new URL('panorama.webp', document.currentScript.src).href;
+  plate.src = new URL('panorama.webp?v=R13.7', document.currentScript.src).href;
 }
 mount();
 })();

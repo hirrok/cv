@@ -1,4 +1,5 @@
 import json
+import sys
 import xml.etree.ElementTree as ET
 """Offline release checks for a complete checkout. Run with python3 scripts/check_site.py."""
 import re
@@ -106,30 +107,76 @@ for name, doc in pages.items():
     preferred = base if name == "index.html" else base + name
     public.add(preferred)
     canonicals = doc.xpath("//link[@rel='canonical']/@href")
-    if canonicals or name in ("journal.html", "journal/ibig-sabihin.html", "media-lab.html", "production.html"):
+    if canonicals or name.startswith(("journal/", "media-lab/")) or name in ("journal.html", "media-lab.html", "production.html"):
         assert canonicals == [preferred], name
 sitemap = ET.parse(root / "sitemap.xml")
 locations = [el.text for el in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
 assert sorted(locations) == sorted(public)
-article_path = 'journal/ibig-sabihin.html'
-for name in ['journal.html','index.html','work.html','media-lab.html']:
+# The notebook and the public journal share one set of AI Core articles.
+subprocess.run([sys.executable, str(root / "scripts/sync_journal.py"), "--check"], check=True)
+hub = pages["journal.html"]
+entries = hub.xpath("//article//h2/a/@href")
+assert len(entries) >= 3 and len(set(entries)) == len(entries)
+assert set(entries) == {name for name in pages if name.startswith("journal/") and base+name in public}
+assert home.xpath('//template[@id="sheet-journal"]//h2/text()') == ['Field Journal']
+assert home.xpath('//*[@id="journal-questions"]/a/@href') == entries
+assert home.xpath('//*[@id="inspect-journal"]//div[@class="popup-paper"]//a/@href') == entries
+collection = json.loads(hub.xpath('//script[@type="application/ld+json"]/text()')[0])
+assert collection['@type'] == 'CollectionPage'
+assert [v['url'] for v in collection['mainEntity']['itemListElement']] == [base+n for n in entries]
+for doc in [hub.getroot(), *(pages[n].getroot() for n in entries),
+            *home.xpath('//*[@id="inspect-journal" or @id="sheet-journal"]')]:
+    assert not re.search(r'ibig[ -]sabihin|podcasts[.]apple', html.tostring(doc, encoding="unicode"), re.I)
+    assert 'AI Core' in doc.text_content() or doc.get('id') == 'inspect-journal'
+terms, descriptions = set(), set()
+for name in entries:
+    doc = pages[name]
+    question, = doc.xpath('//article/h1/text()')
+    answer, = doc.xpath('//p[@class="standfirst"]/text()')
+    assert question.endswith('?') and doc.xpath('//title/text()')[0].startswith(question)
+    assert doc.xpath('//meta[@name="description"]/@content') == [answer] and answer not in descriptions
+    descriptions.add(answer)
+    assert doc.xpath('//meta[@property="og:url"]/@content') == [base + name]
+    article = json.loads(doc.xpath('//script[@type="application/ld+json"]/text()')[0])
+    assert article['@type'] == 'Article' and article['articleSection'] == 'AI Core'
+    assert article['headline'] == question and article['description'] == answer
+    assert article['mainEntityOfPage'] == base + name and article['isPartOf']['url'] == base+'journal.html'
+    assert article['author']['name'] == doc.xpath('//a[@rel="author"]/text()')[0]
+    topics = doc.xpath('//p[@class="topics"]/span/text()')
+    assert topics == article["keywords"] and len(set(topics)) >= 2
+    primary = topics[0].casefold()
+    assert primary in question.casefold() and primary not in terms
+    terms.add(primary)
+    assert '../journal.html' in doc.xpath('//article//a/@href')
+    related = doc.xpath('//aside[@class="next-note"]/a/@href')[0]
+    assert urljoin(base + name, related) in {base+n for n in entries if name != n}
+print(f"PASS: {len(entries)} AI Core entries, unique primary terms, answers and matching article metadata.")
+
+article_path = 'media-lab/ibig-sabihin.html'
+for name in ['index.html','work.html','media-lab.html']:
     assert article_path in pages[name].xpath('//a/@href'), name
-old_url = 'journal/animation-brief.html'
-for name, page in pages.items():
-    assert not any(old_url in url for url in page.xpath('//@href | //@content')), name
-    assert '20-second animation brief' not in page.getroot().text_content().lower(), name
-redirect = pages[old_url]
-assert redirect.xpath('//meta[@http-equiv="refresh"]/@content') == ['0;url=../journal.html']
-assert redirect.xpath('//meta[@name="robots" and contains(@content, "noindex")]')
-assert not redirect.xpath('//article | //script')
-assert base+old_url not in locations
-assert home.xpath('//template[@id="sheet-journal"]//h2/text()') == ['Ibig Sabihin']
-assert len(pages['journal.html'].xpath('//article')) == 1
+assert home.xpath('//template[@id="sheet-media"]//a[@href="media-lab/ibig-sabihin.html"]')
+assert not home.xpath('//template[@id="sheet-media"]//a[@data-open="journal"]')
+assert '../media-lab.html' in pages[article_path].xpath('//article//a/@href')
+assert 'Field Journal' not in pages[article_path].getroot().text_content()
+for old, target in [('journal/animation-brief.html','journal.html'),
+                    ('journal/ibig-sabihin.html',article_path)]:
+    for name, page in pages.items():
+        for value in page.xpath("//@href | //@content"):
+            assert urljoin(base + name, value) != base + old, name
+        assert '20-second animation brief' not in page.getroot().text_content().lower(), name
+    redirect = pages[old]
+    assert redirect.xpath('//meta[@http-equiv="refresh"]/@content') == ['0;url=../'+target]
+    assert redirect.xpath('//meta[@name="robots" and contains(@content, "noindex")]')
+    assert redirect.xpath('//link[@rel="canonical"]/@href') == [base+target]
+    assert redirect.xpath('//a/@href') == ['../'+target]
+    assert not redirect.xpath('//article | //script') and base+old not in locations
 apple = 'https://podcasts.apple.com/ph/podcast/'
 listen_urls = pages[article_path].xpath('//article//a[starts-with(@href,"'+apple+'")]/@href')
 assert len(set(listen_urls)) == 3
 assert {urlsplit(url).query for url in listen_urls} == {'i=1000687277584','i=1000637603661',''}
-assert listen_urls == home.xpath('//section[@id="inspect-journal"]//a[starts-with(@href,"'+apple+'")]/@href')
+assert listen_urls[-1] in home.xpath('//template[@id="sheet-media"]//a/@href')
+assert listen_urls[-1] in pages['media-lab.html'].xpath('//a/@href')
 assert 'production.html' in pages['media-lab.html'].xpath('//a/@href')
 for name, kind in [('production.html','VideoObject'),(article_path,'Article')]:
     doc = pages[name]

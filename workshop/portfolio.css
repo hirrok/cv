@@ -136,23 +136,30 @@
 .preview-link span { position:absolute; inset:auto 0 0; display:grid; align-items:center; height:26%; padding-top:8%; font-size:1rem; background:linear-gradient(transparent,#160f08 29%) }
 .preview-link:hover span { color:var(--gold); text-decoration:underline }
 .archive-links { margin-bottom:60px }
-.portfolio .journal-entry { width:min(100%,715px); margin:clamp(36px,6vw,70px) auto; color:#efe3c9 }
-.portfolio .journal-entry h1 { font-size:clamp(2.35rem,5vw,4.1rem) }
-.journal-entry h2 { margin-top:1.45em }
-.journal-entry :is(p,li) { margin-block:.85em }
-.journal-entry a:not(.primary) { color:var(--gold) }
-.journal-entry ol { padding-left:1.65rem }
-.journal-entry blockquote { margin:24px 0; padding:18px 24px; color:#332418; background:var(--paper-grain),#f4efe2; font:1.22rem/1.5 Georgia,serif }
+.portfolio :is(.journal-entry,.listening-guide) { width:min(100%,715px); margin:clamp(36px,6vw,70px) auto; color:#efe3c9 }
+.portfolio :is(.journal-entry,.listening-guide) h1 { font-size:clamp(2.35rem,5vw,4.1rem) }
+:is(.journal-entry,.listening-guide) h2 { margin-top:1.45em }
+:is(.journal-entry,.listening-guide) :is(p,li) { margin-block:.85em }
+:is(.journal-entry,.listening-guide) a:not(.primary) { color:var(--gold) }
+:is(.journal-entry,.listening-guide) ol { padding-left:1.65rem }
+:is(.journal-entry,.listening-guide) blockquote { margin:24px 0; padding:18px 24px; color:#332418; background:var(--paper-grain),#f4efe2; font:1.22rem/1.5 Georgia,serif }
 .catalog .journal-lead { grid-template-columns:minmax(200px,.75fr) minmax(0,1fr); gap:clamp(25px,4.8vw,58px); align-items:center }
-.notebook { width:100%; aspect-ratio:1.24; background:#3a2b18 url('stations.webp') left 52%/300% auto no-repeat; box-shadow:inset 0 0 16px #1d0f0573,0 0 0 1px var(--rule) }
-.catalog .journal-lead .standfirst { color:var(--gold); font-size:clamp(21px,2.3vw,29px); margin-bottom:14px }
-.journal-lead h2 { font-size:clamp(2.2rem,4vw,3.45rem) }
-.desk-notes { margin:0 0 32px; max-width:670px }
-.desk-notes summary { cursor:pointer; color:var(--gold); padding-block:10px }
-.desk-notes p { margin:14px 0 }
-.journal-entry blockquote p { margin:.23em 0 }
-.journal-entry p:has(> a:only-child) a { display:inline-block; padding-block:10px; min-height:44px }
+.notebook { width:100%; aspect-ratio:1.6; background:#3a2b18 url('stations.webp') left 52%/300% auto no-repeat; box-shadow:inset 0 0 16px #1d0f0573,0 0 0 1px var(--rule) }
+:is(.journal-entry,.listening-guide) blockquote p { margin:.23em 0 }
+.listening-guide p > a[href^="https://podcasts.apple.com/"] { display:inline-block; padding-block:10px; min-height:44px }
+
+/* Field notes keep the workshop's type and paper, with room for long questions. */
+.catalog > .standfirst { max-width: 55ch; margin-bottom: 1.35em }
+.catalog .journal-lead h2 { font-size: clamp(1.85rem,3.4vw,2.75rem) }
+.journal-entry li + li { margin-top: 1.1em }
+.journal-entry .topics { font-size: .83rem; color: var(--muted); margin-top: 2rem }
+.journal-entry .topics span { display: inline-block; max-width: 100% }
+.journal-entry .next-note { border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 1rem }
+.journal-entry .next-note a { display: block; font: 1.45rem/1.3 Georgia,serif }
+.journal-entry .next-note a:hover { color: var(--cream) }
+.journal-entry .standfirst { text-wrap: pretty }
 @media(max-width:760px) {
-  .catalog .journal-lead { grid-template-columns:minmax(0,1fr) }
-  .journal-lead .notebook { aspect-ratio:2.25; background-position:left 51% }
+  .catalog .journal-lead { grid-template-columns: minmax(0,1fr) }
+  .journal-lead .notebook { aspect-ratio: 3.1; background-position: left 51% }
+  .journal-entry .folio-actions { gap: 6px 18px }
 }

@@ -129,3 +129,17 @@
   .player,.film .player { width: min(82%,300px) }
   .player video { max-height: 80svh }
 }
+
+/* The collection uses a still. Playback lives on the dedicated watch page. */
+.preview-link { display:block; position:relative; color:var(--cream); text-decoration:none; box-shadow:0 0 0 4px #17120c,0 0 0 5px #836d4a }
+.preview-link img { display:block; width:100%; height:auto }
+.preview-link span { position:absolute; inset:auto 0 0; display:grid; align-items:center; height:26%; padding-top:8%; font-size:1rem; background:linear-gradient(transparent,#160f08 29%) }
+.preview-link:hover span { color:var(--gold); text-decoration:underline }
+.archive-links { margin-bottom:60px }
+.portfolio .journal-entry { width:min(100%,715px); margin:clamp(36px,6vw,70px) auto; color:#efe3c9 }
+.portfolio .journal-entry h1 { font-size:clamp(2.35rem,5vw,4.1rem) }
+.journal-entry h2 { margin-top:1.45em }
+.journal-entry :is(p,li) { margin-block:.85em }
+.journal-entry a:not(.primary) { color:var(--gold) }
+.journal-entry ol { padding-left:1.65rem }
+.journal-entry blockquote { margin:24px 0; padding:18px 24px; color:#332418; background:var(--paper-grain),#f4efe2; font:1.22rem/1.5 Georgia,serif }

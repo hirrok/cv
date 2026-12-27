@@ -53,17 +53,23 @@ def sync(check=False):
         title = plain("h1")
         answer = plain('p[@class="standfirst"]')
         observation = plain('p[@class="observation"]')
+        welcome = article.get("data-kind") == "welcome"
         topics = [s.text.strip() for s in article.findall('p[@class="topics"]/span')]
-        if not title.endswith("?") or len(topics) < 2 or not answer or not observation:
-            raise ValueError(f"Expected a question, answer, observation and topics in {path}")
+        if not title or not answer or not observation:
+            raise ValueError(f"Expected a title, introduction and observation in {path}")
+        if not welcome and (not title.endswith("?") or len(topics) < 2):
+            raise ValueError(f"Expected a question and topics in {path}")
         url = BASE + path
         schema = {
             "@context": "https://schema.org", "@type": "Article",
-            "headline": title, "description": answer, "keywords": topics,
-            "articleSection": "AI Core", "inLanguage": "en", "author": AUTHOR,
+            "headline": title, "description": answer,
+            "articleSection": "Field Journal" if welcome else "AI Core",
+            "inLanguage": "en", "author": AUTHOR,
             "isPartOf": {"@type": "CollectionPage", "name": "Field Journal", "url": JOURNAL},
             "mainEntityOfPage": url,
         }
+        if topics:
+            schema["keywords"] = topics
         h, lead, scene = map(escape, (title, answer, observation))
         metadata = f'''{h} | Hirro Kuizon</title>
   <meta name="description" content="{lead}">
@@ -81,14 +87,19 @@ def sync(check=False):
         listing.append({"@type": "ListItem", "position": position, "name": title, "url": url})
         urls.append(f'  <url>\n    <loc>{url}</loc>\n  </url>\n')
         questions.append(f'<a href="{path}">{h}</a>')
-        summary = f'<p>{lead}</p><p>{scene}</p><p><a href="{path}">Read the full note →</a></p>'
+        summary = f'<p>{lead}</p><p>{scene}</p>'
+        if welcome:
+            closing = escape(plain('p[@class="closing"]'))
+            summary += f'<p>{closing}</p><p><a href="{path}">Open as a page →</a></p>'
+        else:
+            summary += f'<p><a href="{path}">Read the full note →</a></p>'
         deck.append({"label": escape(article.get("data-label")), "title": h, "body": summary})
         tag = 'h2' if position == 1 else 'h3'
         records.append(f'<{tag}>{h}</{tag}>' + summary)
         card = f'''<div>
-        <p class="kicker">{number:02} / {escape(topics[0])}</p>
+        <p class="kicker">{number:02} / {escape(article.get("data-label") if welcome else topics[0])}</p>
         <h2><a href="{path}">{h}</a></h2>
-        <p>{scene}</p>
+        <p>{lead if welcome else scene}</p>
       </div>'''
         action = f'<a href="{path}" aria-label="Read the note · {h}">Read the note →</a>'
         if position == 1:
@@ -109,6 +120,8 @@ def sync(check=False):
     update('journal.html', hub)
 
     home = (ROOT / 'index.html').read_text()
+    opening = escape(entries[0][2].findtext('p[@class="standfirst"]')) if len(entries) == 1 else 'Notes from the workshop.'
+    home = between(home, '<p class="opening" id="journal-opening">', '</p>', opening)
     home = between(home, '<div class="rows" id="journal-questions">', '</div>', '\n'+'\n'.join(questions)+'\n')
     start = home.index('id="inspect-journal"')
     home = home[:start] + between(home[start:], '<div class="popup-paper">', '</div></article></section>',
@@ -121,7 +134,7 @@ def sync(check=False):
     update('sitemap.xml', between(sitemap, '<!-- Field Journal -->\n', '  <!-- End Field Journal -->', ''.join(urls)))
     if changed and check:
         raise SystemExit('Run python3 scripts/sync_journal.py to refresh ' + ', '.join(changed))
-    print(f"Field Journal: {len(entries)} notes, {len(changed)} files updated.")
+    print(f"Field Journal: {len(entries)} published, {len(changed)} files updated.")
 
 
 if __name__ == '__main__':

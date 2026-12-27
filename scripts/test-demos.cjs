@@ -63,7 +63,7 @@ for (const [name,n,total] of [['baseline',5,4589], ['campaign',7,7133], ['risk',
 }
 console.log('PASS: lead counts, pipeline sums, content counts and review state in all scenarios.');
 
-// The Field Journal walks through this exact scenario and its failure path.
+// Check the workflow demo’s default inquiry and its failure path.
 const trace = demo('automation-workflow-trace.html');
 const traceHTML = fs.readFileSync(path.join(__dirname,'../automation-workflow-trace.html'),'utf8');
 trace.get('source').value = traceHTML.match(/id="source"><option>([^<]+)/)[1];
@@ -81,4 +81,4 @@ const rejected = JSON.parse(trace.get('json').textContent);
 assert.equal(rejected.reason,'validation_error');
 assert.equal(rejected.status,'rejected');
 assert.ok(!('followup_draft' in rejected));
-console.log('PASS: the journal’s example scores 90 and holds the reply. Incomplete intake is rejected.');
+console.log('PASS: the sample inquiry scores 90 and holds the reply. Incomplete intake is rejected.');

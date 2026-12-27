@@ -1,19 +1,9 @@
 (()=>{'use strict';
 const JOURNAL=[
   {
-    "label": "The cup",
-    "title": "How do you check a grip in AI video previsualization?",
-    "body": "<p>Pause on the first frame where the cup clears the table. Check which fingers support it, then follow those contact points through the lift from a second camera angle.</p><p>My favorite frame in a coffee test is the one where a sliver of daylight appears under the cup. A frame earlier, the table could still be doing all the work.</p><p><a href=\"journal/ai-video-previsualization.html\">Read the full note →</a></p>"
-  },
-  {
-    "label": "The reply",
-    "title": "Where does human review fit in AI workflow automation?",
-    "body": "<p>Put human review between the draft and the send button. Give the reviewer the original request, the proposed reply and a clear way to hold it for changes.</p><p>Maya’s request scores 90 out of 100 in my workflow demo. I’d still pause before writing back. Her message leaves out a date.</p><p><a href=\"journal/ai-workflow-automation.html\">Read the full note →</a></p>"
-  },
-  {
-    "label": "Two dots",
-    "title": "How do you test AI-generated navigation on an iPhone?",
-    "body": "<p>Tap every control on the phone and record where it leads. Then count how many controls reach each destination. A list of working links alone can hide a duplicate.</p><p>In an early version of this workshop, two glowing dots opened Media Lab. One was on the wall photographs. The other looked like it belonged to the coffee cup.</p><p><a href=\"journal/ai-generated-navigation.html\">Read the full note →</a></p>"
+    "label": "Welcome",
+    "title": "Welcome to my workshop",
+    "body": "<p>Kumusta! I’m Hirro. Thanks for stopping by my CV site.</p><p>I’ve left my CV in the typewriter and my case studies among the sketches on the desk. If you’ve got a minute, follow whichever glowing dot catches your eye.</p><p>If you’d like to say hello, open the envelope beside the computer. I’d love to hear what you’re working on.</p><p><a href=\"journal/welcome.html\">Open as a page →</a></p>"
   }
 ];
 const CAREER=[
@@ -185,8 +175,12 @@ if(name==='lab'&&state.powered)overlay='<div class="screen-glow"><strong>LOCAL S
 if(name==='projector')overlay='<div class="projector-screen"><strong>'+CASES[state.work].title+'</strong></div>';
 if(name==='contact'&&state.envelope)overlay='<div class="envelope-card"><strong>HIRRO KUIZON</strong><small>Content &amp; creative production</small></div>';
 return '<div class="object-view '+name+'"><button type="button" class="object-photo physical-trigger" data-action="'+action+'" aria-label="'+label+'"'+(disabled?' disabled':'')+'><span aria-hidden="true" class="object-square">'+overlay.replaceAll('<div','<span').replaceAll('</div>','</span>')+'</span><span class="object-verb">'+label+'</span></button></div>'}
-function controlsFor(k){return '<div class="paper-controls">'+btn(k+'-prev','← Previous',state[k]===0)+'<span class="meta">'+(state[k]+1)+' / '+limits[k]+'</span>'+btn(k+'-next','Next →',state[k]===limits[k]-1)+'</div>'}
+function controlsFor(k){
+ if(limits[k]<2)return '';
+ return '<div class="paper-controls">'+btn(k+'-prev','← Previous',state[k]===0)+'<span class="meta">'+(state[k]+1)+' / '+limits[k]+'</span>'+btn(k+'-next','Next →',state[k]===limits[k]-1)+'</div>';
+}
 function turnControl(k){
+ if(limits[k]<2)return '';
  const last=state[k]===limits[k]-1;
  const action=last?'prev':'next';
  const noun=k==='work'?'record':'page';
@@ -216,7 +210,11 @@ function systemsList(){return '<div class="systems-list">'+SYSTEMS.map(([title,l
 function terminal(){const g=gates[state.gate];return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">Systems terminal</h2>'+ (state.powered?'<section class="terminal-sim"><h3>LOCAL CONTROL PANEL</h3><p class="meta">Interactive demonstration / fictional data</p><div class="terminal-status" role="status"><strong>'+g[0]+'</strong><p>'+g[1]+'</p></div><div class="terminal-actions">'+btn('gate-next',g[2],state.gate===3)+btn('gate-reset','Reset')+'</div></section>':'')+systemsList()+'</div>'}
 function correspondence(){return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">Correspondence</h2>'+(state.envelope?'<article class="contact-card"><h3>Hirro Kuizon</h3><p>Content, growth &amp; AI-assisted creative production</p><p class="meta">Philippines · Remote · Part-time, contract and fractional engagements</p><p><a href="mailto:hirro.kuizon@gmail.com">hirro.kuizon@gmail.com</a></p><p><a href="https://www.linkedin.com/in/ngirro/">LinkedIn ↗</a> · <a href="cv.html">Read CV →</a></p></article>':'<div class="closed-envelope"><p>A letter waiting to be opened.</p><p>Open the envelope to reveal contact details.</p></div>')+'</div>'}
 function renderObject(focusAction,preferPhoto=false){if(!key)return;content.querySelectorAll('video').forEach(v=>v.pause());let body='';
-if(key==='journal')body=hero('journal',state.journal===limits.journal-1?'journal-prev':'journal-next',state.journal===limits.journal-1?'Turn back ←':'Turn the page →')+paper('journal',JOURNAL[state.journal]);
+if(key==='journal'){
+ const last=state.journal===limits.journal-1;
+ if(limits.journal>1)body=hero('journal',last?'journal-prev':'journal-next',last?'Turn back ←':'Turn the page →');
+ body+=paper('journal',JOURNAL[state.journal]);
+}
 if(key==='cv')body=hero('cv',state.cv===limits.cv-1?'cv-prev':'cv-next',state.cv===limits.cv-1?'Roll paper back ←':'Feed the paper →')+paper('cv',CAREER[state.cv]);
 if(key==='work')body=hero(state.projector?'projector':'work','projector',state.projector?'Switch projector off':'Switch projector on')+caseCard();
 if(key==='lab')body=hero('lab','power',state.powered?'Power off':'Power on')+terminal();

@@ -12,9 +12,11 @@ The wall photographs open [Media Lab](media-lab.html) for films, podcasts and cr
 
 ## Field Journal
 
-The notebook opens [AI Core field notes](journal.html). Each public article answers one question from hands-on work. Show the method, a worked example and what needs human review. Keep confidential details out of the examples. Point to a demo, an approved sample or a public test when readers can try it themselves.
+The [Field Journal](journal.html) opens with a [welcome note](journal/welcome.html). Its full greeting appears in the notebook with no page turns when it is the only entry. Retired AI Core posts redirect to the journal, carry a `noindex` tag and stay out of the sitemap.
 
-To add a note, copy an active HTML article in `journal/`. Give it a permanent filename, unique `data-note` number for ordering and a short `data-label` for the notebook. Write the question, direct answer and observation as plain text in the H1, `standfirst` and `observation`. Put the main search phrase in the question and first topic span. Add relevant supporting phrases as topic spans. Update the article, related link and next-note links.
+Future AI Core entries answer one question from hands-on work. Show the method, a worked example and what needs human review. Keep confidential details out of the examples. Point to a demo, an approved sample or a public test when readers can try it themselves.
+
+To add an AI Core note, copy the welcome page in `journal/`, remove `data-kind="welcome"` and change the section label to AI Core. Give it a permanent filename, unique `data-note` number for ordering and a short `data-label` for the notebook. Write the question, direct answer and observation as plain text in the H1, `standfirst` and `observation`. Put the main search phrase in the question and first topic span. Add relevant supporting phrases as topic spans. Use `<p class="topics"><span>…</span> · <span>…</span></p>` for the phrases. For multiple entries, add a link to the next post in `<aside class="next-note">` on each page.
 
 Run `python3 scripts/sync_journal.py` to refresh the HTML metadata, structured data, index cards, workshop links, fallback text, page turns and sitemap. Keep the generated changes with the article. Refresh the workshop script version in `index.html` when the deck changes. The release checks use `--check` to catch stale copies. Pages remain static and work without JavaScript.
 

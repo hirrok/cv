@@ -141,11 +141,14 @@ for name, doc in pages.items():
 sitemap = ET.parse(root / "sitemap.xml")
 locations = [el.text for el in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
 assert sorted(locations) == sorted(public)
-# The notebook and the public journal share one set of AI Core articles.
+# The notebook, the journal and the sitemap share one set of published posts.
 subprocess.run([sys.executable, str(root / "scripts/sync_journal.py"), "--check"], check=True)
 hub = pages["journal.html"]
 entries = hub.xpath("//article//h2/a/@href")
-assert len(entries) >= 3 and len(set(entries)) == len(entries)
+assert entries and len(set(entries)) == len(entries)
+assert len(hub.xpath("//article")) == len(entries)
+assert entries[0] == 'journal/welcome.html'
+assert entries[0] in pages['work.html'].xpath('//a/@href')
 assert set(entries) == {name for name in pages if name.startswith("journal/") and base+name in public}
 assert home.xpath('//template[@id="sheet-journal"]//h2/text()') == ['Field Journal']
 assert home.xpath('//*[@id="journal-questions"]/a/@href') == entries
@@ -156,30 +159,43 @@ assert [v['url'] for v in collection['mainEntity']['itemListElement']] == [base+
 for doc in [hub.getroot(), *(pages[n].getroot() for n in entries),
             *home.xpath('//*[@id="inspect-journal" or @id="sheet-journal"]')]:
     assert not re.search(r'ibig[ -]sabihin|podcasts[.]apple', html.tostring(doc, encoding="unicode"), re.I)
-    assert 'AI Core' in doc.text_content() or doc.get('id') == 'inspect-journal'
 terms, descriptions = set(), set()
 for name in entries:
     doc = pages[name]
-    question, = doc.xpath('//article/h1/text()')
+    welcome = name == "journal/welcome.html"
+    title, = doc.xpath('//article/h1/text()')
     answer, = doc.xpath('//p[@class="standfirst"]/text()')
-    assert question.endswith('?') and doc.xpath('//title/text()')[0].startswith(question)
+    assert doc.xpath('//title/text()')[0].startswith(title)
     assert doc.xpath('//meta[@name="description"]/@content') == [answer] and answer not in descriptions
     descriptions.add(answer)
     assert doc.xpath('//meta[@property="og:url"]/@content') == [base + name]
     article = json.loads(doc.xpath('//script[@type="application/ld+json"]/text()')[0])
-    assert article['@type'] == 'Article' and article['articleSection'] == 'AI Core'
-    assert article['headline'] == question and article['description'] == answer
+    assert article['@type'] == 'Article'
+    assert article['articleSection'] == ('Field Journal' if welcome else 'AI Core')
+    assert article['headline'] == title and article['description'] == answer
     assert article['mainEntityOfPage'] == base + name and article['isPartOf']['url'] == base+'journal.html'
     assert article['author']['name'] == doc.xpath('//a[@rel="author"]/text()')[0]
-    topics = doc.xpath('//p[@class="topics"]/span/text()')
-    assert topics == article["keywords"] and len(set(topics)) >= 2
-    primary = topics[0].casefold()
-    assert primary in question.casefold() and primary not in terms
-    terms.add(primary)
-    assert '../journal.html' in doc.xpath('//article//a/@href')
-    related = doc.xpath('//aside[@class="next-note"]/a/@href')[0]
-    assert urljoin(base + name, related) in {base+n for n in entries if name != n}
-print(f"PASS: {len(entries)} AI Core entries, unique primary terms, answers and matching article metadata.")
+    if welcome:
+        assert doc.xpath('//article[@data-kind="welcome"]/p[@class="closing"]')
+        assert 'welcome' in title.lower() and 'CV' in answer
+        assert '../cv.html' in doc.xpath('//article//a/@href')
+        if len(entries) == 1:
+            assert home.xpath('//*[@id="journal-opening"]/text()') == [answer]
+            assert 'Turn the pages' not in home.xpath('//*[@id="sheet-journal"]')[0].text_content()
+    else:
+        assert title.endswith('?') and 'AI Core' in doc.getroot().text_content()
+        topics = doc.xpath('//p[@class="topics"]/span/text()')
+        assert topics == article["keywords"] and len(set(topics)) >= 2
+        primary = topics[0].casefold()
+        assert primary in title.casefold() and primary not in terms
+        terms.add(primary)
+    assert '../journal.html' in doc.xpath('//a/@href')
+    related = doc.xpath('//aside[@class="next-note"]/a/@href')
+    if len(entries) == 1:
+        assert not doc.xpath('//aside[@class="next-note"]')
+    else:
+        assert len(related) == 1 and urljoin(base + name, related[0]) in {base+n for n in entries if name != n}
+print(f"PASS: {len(entries)} published, matching notebook, journal and article metadata.")
 
 article_path = 'media-lab/ibig-sabihin.html'
 for name in ['index.html','work.html','media-lab.html']:
@@ -188,7 +204,10 @@ assert home.xpath('//template[@id="sheet-media"]//a[@href="media-lab/ibig-sabihi
 assert not home.xpath('//template[@id="sheet-media"]//a[@data-open="journal"]')
 assert '../media-lab.html' in pages[article_path].xpath('//article//a/@href')
 assert 'Field Journal' not in pages[article_path].getroot().text_content()
-for old, target in [('journal/animation-brief.html','journal.html'),
+for old, target in [('journal/ai-generated-navigation.html','journal.html'),
+                    ('journal/ai-video-previsualization.html','journal.html'),
+                    ('journal/ai-workflow-automation.html','journal.html'),
+                    ('journal/animation-brief.html','journal.html'),
                     ('journal/ibig-sabihin.html',article_path)]:
     for name, page in pages.items():
         for value in page.xpath("//@href | //@content"):

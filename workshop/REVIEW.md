@@ -12,9 +12,9 @@ Each scene occupies exactly one phone viewport. The artwork and controls are cro
 
 The paperweight sits across the lower edge of the storyboard paper. Keep the engraved name and index on the desk, clear of the case-study marker and the edge of the screen. Check both narrow portrait and short landscape views.
 
-## R13 · journal and media
+## R13.4 · journal and media
 
-The green notebook opens the AI Core Field Journal. Turn the pages to read the short answers or open the full notes. Check that the questions and their order match the standalone journal. The photographs open Media Lab for the short film and Ibig Sabihin. Test the listening guide and both episode links. The previous podcast address should go straight to that guide. The retired animation article still leads to the journal index. Both redirects stay out of the sitemap.
+The green notebook opens the Field Journal. Check that the welcome note is the only post, with no page-turn controls or next-note link. Compare the notebook text with the standalone welcome. Old AI Core bookmarks should land on the journal. The photographs open Media Lab for the short film and Ibig Sabihin. Test the listening guide and both episode links. The previous podcast address should go straight to that guide. The retired animation article still leads to the journal index. Keep all redirects out of the sitemap.
 
 ## Publication
 

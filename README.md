@@ -22,6 +22,20 @@ Earlier experiments remain available for URL continuity:
 
 The two earlier LLM-wrapper experiments are explicitly archived, marked `noindex`, and have live external model calls disabled. They are preserved as historical prototypes and are not current recruiter proof.
 
-Existing case-study URLs remain unchanged. The downloadable PDF remains at `Hirro-Kuizon-Content-SEO-AI-Ops-CV-2026.pdf` for URL compatibility and is synchronized with the September 2026 positioning release; `cv.html` remains the browser-readable and printable version.
+## Updating the CV
 
-The September 2026 positioning release updates the hiring surface to reflect verified growth from AI-assisted drafting into AI-assisted systems operations: research, production, QA, publishing and monitoring with authority-aware release control. It preserves existing case-study URLs, demos, visual identity and project boundaries; independent systems work is described as capability evidence rather than client engagement.
+Edit the text and links in `cv.html`. The PDF generator resolves links against the homepage canonical URL and preserves the existing download filename. Keep the commercial video engagement anonymous and distinguish it from independent work. Update the Classic page and the native and interactive career records when changing that role.
+
+To rebuild the PDF, install ReportLab, lxml and Liberation Sans. Set `CV_FONT_DIR` to the directory with `LiberationSans-Regular.ttf` and `LiberationSans-Bold.ttf` if the fonts are outside `/usr/share/fonts/truetype/liberation`. Run `python3 scripts/build_cv.py`, inspect both pages and commit the new PDF alongside the HTML.
+
+## Release checks
+
+From the repo root, use Node 20+ and Python 3 with lxml and Poppler utilities on the path.
+
+```sh
+node workshop/test-logic.cjs
+node scripts/test-demos.cjs
+python3 scripts/check_site.py
+```
+
+These checks cover the workshop controls, native content, public indexing, demo calculations, local destinations, and PDF text and links. Check the live download, touch and keyboard navigation, film playback, and narrow screens in a browser after deployment.

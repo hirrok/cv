@@ -44,7 +44,23 @@ vm.runInNewContext(fs.readFileSync(__dirname+'/workshop.js','utf8'),ctxt);
 const html=()=>ids['object-content'].innerHTML;
 const action=a=>{const b=new E({action:a});b.closest=()=>b;ids.inspector.fire('click',{target:b});}
 const trigger=k=>{const b=objects.find(o=>o.dataset.object===k);let prevented=false;ids.inspect.fire('click',{target:b,preventDefault:()=>prevented=true});assert.equal(prevented,true);assert.equal(ids.inspector.open,true);assert.equal(focused,ids.close);assert.match(html(),/id="object-title"/);return b}
-let b=trigger('journal');assert.match(html(),/Ibig Sabihin/);action('journal-next');assert.match(html(),/Around the fire/);ids.inspector.close();assert.equal(focused,b);b=trigger('journal');action('journal-next');action('journal-next');assert.match(html(),/Listen on Apple Podcasts/);assert.match(html(),/data-drag="journal" data-action="journal-prev"/);ids.inspector.close();
+let b=trigger('journal');
+assert.ok(limits.journal >= 3);
+assert.ok(html().includes(JOURNAL[0].title));
+action('journal-next');
+assert.ok(html().includes(JOURNAL[1].title));
+ids.inspector.close();
+assert.equal(focused,b);
+b=trigger('journal');
+for(let i=1;i<limits.journal;i++) {
+  if (i>1) action('journal-next');
+  assert.ok(html().includes(JOURNAL[i].title));
+  assert.ok(html().includes(JOURNAL[i].body));
+}
+assert.match(html(),/data-drag="journal" data-action="journal-prev"/);
+action('journal-prev');
+assert.ok(html().includes(JOURNAL.at(-2).title));
+ids.inspector.close();
 b=trigger('cv');action('cv-next');assert.match(html(),/2023\s*–\s*present/);
 for(let i=1;i<limits.cv-1;i++)action('cv-next');
 assert.match(html(),/data-drag="cv" data-action="cv-prev"/);
@@ -57,7 +73,7 @@ assert.match(html(),/data-drag="work" data-action="work-prev"/);
 action('work-prev');assert.match(html(),/Independent AI systems operations/);ids.inspector.close();
 b=trigger('lab');assert.match(html(),/Growth Operations Command Center/);assert.match(html(),/Full systems lab/);action('power');assert.match(html(),/LOCAL CONTROL PANEL/);action('gate-next');assert.match(html(),/PREPARED/);action('gate-next');assert.match(html(),/APPROVED/);action('gate-next');assert.match(html(),/SIMULATED RELEASE/);ids.inspector.close();
 b=trigger('contact');action('envelope');assert.match(html(),/mailto:hirro.kuizon@gmail.com/);ids.inspector.close();assert.equal(focused,b);
-ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'true');ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'false');console.log('PASS: mocked DOM navigation, direct object actions, publication media, podcast link, optional sound state, terminal simulation, contact reveal, nested dialog focus restoration.');
+ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'true');ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'false');console.log('PASS: mocked DOM navigation, direct object actions, publication media, AI Core page turns, optional sound state, terminal simulation, contact reveal, nested dialog focus restoration.');
 
 const testFallback=()=>{let prevented=false;ids.inspect.fire('click',{target:objects[0],preventDefault:()=>prevented=true});assert.equal(prevented,false);assert.equal(ids.inspector.open,false)};
 ids.inspector.showModal=()=>{throw Error('mock unsupported dialog')};testFallback();
@@ -87,11 +103,13 @@ function record(name) {
   const section = markup.split('id="inspect-'+name+'"')[1].split('</section>')[0];
   return prose(section);
 }
-const essay = prose(fs.readFileSync(__dirname+'/../journal/ibig-sabihin.html','utf8'));
-for(const {title,body} of JOURNAL) {
-  for(const field of [title,body]) {
+assert.doesNotMatch(record('journal'),/Ibig Sabihin|Apple Podcasts/i);
+for (const {title,body} of JOURNAL) {
+  const path = body.match(/href="(journal\/[a-z0-9-]+\.html)"/)[1];
+  const article = prose(fs.readFileSync(__dirname+'/../'+path,'utf8'));
+  for (const field of [title,body]) {
     assert.ok(record('journal').includes(prose(field)), 'Notebook mismatch for '+title);
-    assert.ok(essay.includes(prose(field)), 'Article mismatch for '+title);
+    assert.ok(article.includes(prose(field).replace('Read the full note →','').trim()), 'Article mismatch for '+title);
   }
 }
 const career = record('cv');

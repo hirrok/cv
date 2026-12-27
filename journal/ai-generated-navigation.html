@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171713">
+  <title>How do you test AI-generated navigation on an iPhone? | Hirro Kuizon</title>
+  <meta name="description" content="Tap every control on the phone and record where it leads. Then count how many controls reach each destination. A list of working links alone can hide a duplicate.">
+  <link rel="canonical" href="https://hirrok.github.io/cv/journal/ai-generated-navigation.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hirrok.github.io/cv/journal/ai-generated-navigation.html">
+  <meta property="og:title" content="How do you test AI-generated navigation on an iPhone? | Hirro Kuizon">
+  <meta property="og:description" content="Tap every control on the phone and record where it leads. Then count how many controls reach each destination. A list of working links alone can hide a duplicate.">
+  <meta property="og:image" content="https://hirrok.github.io/cv/workshop/stations.webp">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How do you test AI-generated navigation on an iPhone?",
+  "description": "Tap every control on the phone and record where it leads. Then count how many controls reach each destination. A list of working links alone can hide a duplicate.",
+  "keywords": [
+    "AI-generated navigation",
+    "Mobile usability testing",
+    "Regression testing"
+  ],
+  "articleSection": "AI Core",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Hirro Kuizon",
+    "url": "https://hirrok.github.io/cv/cv.html"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Field Journal",
+    "url": "https://hirrok.github.io/cv/journal.html"
+  },
+  "mainEntityOfPage": "https://hirrok.github.io/cv/journal/ai-generated-navigation.html"
+}
+  </script>
+  <link rel="stylesheet" href="../workshop/workshop.css?v=R11">
+  <link rel="stylesheet" href="../workshop/portfolio.css?v=R13">
+</head>
+<body class="portfolio">
+<a class="skip" href="#main">Skip to content</a>
+<header class="folio-nav"><a class="signature" href="../index.html">Hirro Kuizon</a><a href="../journal.html">All field notes</a></header>
+<main id="main">
+  <article class="journal-entry" data-note="3" data-label="Two dots">
+    <p class="kicker"><a href="../journal.html">Field Journal</a> / AI Core</p>
+    <h1>How do you test AI-generated navigation on an iPhone?</h1>
+    <p class="note">By <a href="../cv.html" rel="author">Hirro Kuizon</a></p>
+    <p class="standfirst">Tap every control on the phone and record where it leads. Then count how many controls reach each destination. A list of working links alone can hide a duplicate.</p>
+    <p class="observation">In an early version of this workshop, two glowing dots opened Media Lab. One was on the wall photographs. The other looked like it belonged to the coffee cup.</p>
+    <h2>Why did the link check pass?</h2>
+    <p>Both links worked. The second dot was meant for the film tins beside the cup. On a phone, it looked close enough to the cup to suggest a different discovery. A visitor could tap two different objects and get the same film twice.</p>
+    <p>I wanted each object in the room to reward a different guess. The photographs kept Media Lab. I removed the dot over the tins.</p>
+    <blockquote><p>Write “Field Journal, Media Lab, Media Lab” on one line. Cross out the repeated name. Now the list looks exactly right, and the evidence of the extra link is gone.</p></blockquote>
+    <h2>How do you keep it from coming back?</h2>
+    <p>For regression testing, I compare the full list of room destinations with the seven expected ones, keeping duplicates. I also check which objects belong in each scene. The portfolio index is a separate shortcut, so it can still take visitors to the same work.</p>
+    <p>For mobile usability testing, open the workshop in Chrome on an iPhone. Go left from the typewriter. The notebook should open this journal, the photographs should open Media Lab and the cup should do nothing. Swipe back and check that the controls stay on their objects as the browser bars move.</p>
+    <p>The <a href="https://github.com/hirrok/cv/blob/e48c93c8fd39a54c7a1d799c9fd9caf1e077b53f/scripts/check_site.py">automated check for the approved build</a> can count the destinations. It took a person with a phone to point out the cup.</p>
+    <p class="topics" aria-label="Topics"><span>AI-generated navigation</span> · <span>Mobile usability testing</span> · <span>Regression testing</span></p>
+    <div class="folio-actions"><a class="primary" href="../index.html#station-0">Try the archive shelf</a><a href="../journal.html">Back to Field Journal</a></div>
+    <aside class="next-note"><p class="kicker">Next field note</p><a href="ai-video-previsualization.html">How do you check a grip in AI video previsualization?</a></aside>
+  </article>
+</main>
+<footer class="folio-foot"><a href="../work.html">Selected work</a><a href="mailto:hirro.kuizon@gmail.com">hirro.kuizon@gmail.com</a></footer>
+</body>
+</html>

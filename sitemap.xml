@@ -28,13 +28,24 @@
     <loc>https://hirrok.github.io/cv/</loc>
   </url>
   <url>
-    <loc>https://hirrok.github.io/cv/journal/ibig-sabihin.html</loc>
-  </url>
-  <url>
     <loc>https://hirrok.github.io/cv/journal.html</loc>
   </url>
+  <!-- Field Journal -->
+  <url>
+    <loc>https://hirrok.github.io/cv/journal/ai-video-previsualization.html</loc>
+  </url>
+  <url>
+    <loc>https://hirrok.github.io/cv/journal/ai-workflow-automation.html</loc>
+  </url>
+  <url>
+    <loc>https://hirrok.github.io/cv/journal/ai-generated-navigation.html</loc>
+  </url>
+  <!-- End Field Journal -->
   <url>
     <loc>https://hirrok.github.io/cv/media-lab.html</loc>
+  </url>
+  <url>
+    <loc>https://hirrok.github.io/cv/media-lab/ibig-sabihin.html</loc>
   </url>
   <url>
     <loc>https://hirrok.github.io/cv/operations.html</loc>

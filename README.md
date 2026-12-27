@@ -6,9 +6,17 @@ Serve locally with `python -m http.server 8000`. There is no build step.
 
 ## Workshop
 
-The homepage uses illustrated links to the CV, case studies, Media Lab, Field Journal, Systems Lab, contact and Classic. The nameplate opens the index. The archive, desk and bench support touch scrolling and keyboard movement. Direct links remain usable without a dialog. The project brief stays on the visitor’s device.
+The homepage uses illustrated links to the CV, case studies, Media Lab, Field Journal, Systems Lab, contact and Classic. The brass paperweight on the drawing opens the index. The archive, desk and bench support touch scrolling and keyboard movement. Direct links remain usable without a dialog. The project brief stays on the visitor’s device.
 
-Keep the in-room templates and standalone routes in sync. The wall photographs open [Media Lab](media-lab.html). The notebook opens [Field Journal](journal.html) and the [Ibig Sabihin essay](journal/ibig-sabihin.html) links to the featured podcast episodes. Add public HTML pages to [sitemap.xml](sitemap.xml) and exclude pages marked noindex.
+The wall photographs open [Media Lab](media-lab.html) for films, podcasts and creative experiments. The [Ibig Sabihin listening guide](media-lab/ibig-sabihin.html) links to both podcast episodes. The former journal address redirects old bookmarks. Keep redirects out of the sitemap.
+
+## Field Journal
+
+The notebook opens [AI Core field notes](journal.html). Each public article answers one question from hands-on work. Show the method, a worked example and what needs human review. Keep confidential details out of the examples. Point to a demo, an approved sample or a public test when readers can try it themselves.
+
+To add a note, copy an active HTML article in `journal/`. Give it a permanent filename, unique `data-note` number for ordering and a short `data-label` for the notebook. Write the question, direct answer and observation as plain text in the H1, `standfirst` and `observation`. Put the main search phrase in the question and first topic span. Add relevant supporting phrases as topic spans. Update the article, related link and next-note links.
+
+Run `python3 scripts/sync_journal.py` to refresh the HTML metadata, structured data, index cards, workshop links, fallback text, page turns and sitemap. Keep the generated changes with the article. Refresh the workshop script version in `index.html` when the deck changes. The release checks use `--check` to catch stale copies. Pages remain static and work without JavaScript.
 
 ## Systems Lab
 

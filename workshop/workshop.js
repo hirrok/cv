@@ -1,20 +1,19 @@
 (()=>{'use strict';
 const JOURNAL=[
   {
-    "title": "Ibig Sabihin",
-    "body": "<p><em>How much of a story fits in <span lang=\"fil\">“wala”</span>?</em></p>\n<p>Picture this. A friend is halfway through a story when your phone lights up. You glance down. By the time you look up, your friend has stopped talking.</p>\n<p lang=\"fil\">“Teka, ano nga ulit ’yung sinasabi mo?”</p>\n<p lang=\"fil\">“Wala. Mamaya na lang.”</p>\n<p><i>Nothing. Maybe later.</i> A second ago, there was a whole story.</p>"
+    "label": "The cup",
+    "title": "How do you check a grip in AI video previsualization?",
+    "body": "<p>Pause on the first frame where the cup clears the table. Check which fingers support it, then follow those contact points through the lift from a second camera angle.</p><p>My favorite frame in a coffee test is the one where a sliver of daylight appears under the cup. A frame earlier, the table could still be doing all the work.</p><p><a href=\"journal/ai-video-previsualization.html\">Read the full note →</a></p>"
   },
   {
-    "title": "Around the fire",
-    "body": "<p>I host <i lang=\"fil\">Ibig Sabihin</i>, a podcast of personal essays and conversations in Filipino and English. Two episodes come to mind when I think about that unfinished story.</p>\n<p>In <cite>We Have Traded The Campfire For The Phone Screen</cite>, I ask what changes when we each have a little fire of our own. We can sit shoulder to shoulder and spend the evening looking at entirely different things.</p>\n<p>Listen at <strong>15:23</strong> for the pull of the feed. At <strong>24:25</strong>, the question changes. What can a shared ritual do for a group of people?</p>\n<p><a href=\"https://podcasts.apple.com/ph/podcast/we-have-traded-the-campfire-for-the-phone-screen/id1696273985?i=1000687277584\">Listen to the campfire episode ↗</a></p>"
+    "label": "The reply",
+    "title": "Where does human review fit in AI workflow automation?",
+    "body": "<p>Put human review between the draft and the send button. Give the reviewer the original request, the proposed reply and a clear way to hold it for changes.</p><p>Maya’s request scores 90 out of 100 in my workflow demo. I’d still pause before writing back. Her message leaves out a date.</p><p><a href=\"journal/ai-workflow-automation.html\">Read the full note →</a></p>"
   },
   {
-    "title": "An old LAN party",
-    "body": "<p>I met Andy Valero at a League of Legends LAN party. Years later, we sat down for a conversation about his journey from Tondo to the U.S. Army.</p>\n<p>That first detail complicates my little campfire story. Andy and I met because of a screen. Put a few computers in the same room and suddenly you have a reason to pull up a chair beside someone you’ve never met.</p>\n<p><a href=\"https://podcasts.apple.com/ph/podcast/ibig-sabihin-podcast-kasama-si-andy-valero-us-army/id1696273985?i=1000637603661\">Listen to the conversation with Andy ↗</a></p>"
-  },
-  {
-    "title": "Where were we?",
-    "body": "<p>There’s a difference between asking someone to repeat a story and giving them a place to pick it back up.</p>\n<p lang=\"fil\">“Sabi mo, pagdating mo sa bahay, bukas na ’yung pinto. Tapos?”</p>\n<p><i>You said the door was already open when you got home. What happened next?</i></p>\n<p>That’s the part I’d like to get right behind a microphone, too. Remember the last detail. Give it back. Leave a little room for the answer.</p>\n<p><a href=\"https://podcasts.apple.com/ph/podcast/ibig-sabihin/id1696273985\">Listen on Apple Podcasts ↗</a></p>"
+    "label": "Two dots",
+    "title": "How do you test AI-generated navigation on an iPhone?",
+    "body": "<p>Tap every control on the phone and record where it leads. Then count how many controls reach each destination. A list of working links alone can hide a duplicate.</p><p>In an early version of this workshop, two glowing dots opened Media Lab. One was on the wall photographs. The other looked like it belonged to the coffee cup.</p><p><a href=\"journal/ai-generated-navigation.html\">Read the full note →</a></p>"
   }
 ];
 const CAREER=[
@@ -172,7 +171,7 @@ const soundButton=$('sound-toggle');soundButton.onclick=()=>{if(!window.AudioCon
 const btn=(action,label,disabled=false,cls='')=>'<button type="button" class="'+cls+'" data-action="'+action+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
 function hero(name,action,label,disabled=false){
 let overlay='';
-if(name==='journal')overlay='<div class="photo-ink journal-ink"><strong>'+JOURNAL[state.journal].title+'</strong></div>';
+if(name==='journal')overlay='<div class="photo-ink journal-ink"><strong>'+JOURNAL[state.journal].label+'</strong></div>';
 if(name==='cv')overlay='<div class="photo-ink typed-ink"><strong>'+CAREER[state.cv].title+'</strong></div>';
 if(name==='lab'&&state.powered)overlay='<div class="screen-glow"><strong>LOCAL SYSTEMS</strong><small>'+gates[state.gate][0]+'</small><span class="cursor">▌</span></div>';
 if(name==='projector')overlay='<div class="projector-screen"><strong>'+CASES[state.work].title+'</strong></div>';

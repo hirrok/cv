@@ -46,13 +46,55 @@ a{color:inherit;text-underline-offset:5px}
 .pin:focus-visible i,.pin:focus-visible:before{opacity:1;transform:none}
 .pin:focus-visible:before{box-shadow:0 0 0 5px #f8c78644,0 0 20px 5px #ffd99888}
 @media(hover:hover) and (pointer:fine){.pin:hover{z-index:5}.pin:hover:before{transform:scale(1.22);box-shadow:0 0 0 5px #f8c78644,0 0 24px 5px #ffd998a8}.pin:hover i{opacity:1;transform:none}}
-.plate{display:grid;position:absolute;top:min(87.25%,calc(70% + var(--vh)*.3 - 34px - env(safe-area-inset-bottom,0px)));left:50%;transform:translate(-50%,-50%) rotate(-1deg);width:clamp(158px,calc(var(--vh)*.23),213px);min-height:51px;place-content:center;gap:1px;border-radius:4px;text-align:center;font:500 clamp(17px,2.5vh,24px)/1.06 var(--ft);letter-spacing:.015em;color:#342412;background:repeating-linear-gradient(#2b180700 0 1px,#4029070e 1px 2px),linear-gradient(112deg,#9e6c35,#f1d196 20%,#d1ad6d 30%,#f3d593 57%,#ba884d 90%,#8e5b2c);border:1px solid #41250b;box-shadow:inset 0 0 0 1px #eacc86,inset 0 0 0 3px #875626,0 2px 7px 2px #150901c9,0 0 0 3px #35210fcc;text-shadow:0 1px #fee6b188;text-decoration:none;transition:filter .3s;z-index:3;filter:brightness(.94)}
-.plate small{font:11px/1.25 var(--ty);text-transform:uppercase;letter-spacing:.065em}
-.plate:before,.plate:after{content:"";width:7px;aspect-ratio:1;border-radius:50%;box-shadow:0 1px 1px #ffde9a,0 0 2px #251402;position:absolute;top:44%;left:7%;background:linear-gradient(124deg,#e9c784,#815530 38%,#2c1706 41% 58%,#ab7939 61%,#634018)}
-.plate:after{left:auto;right:7%;transform:rotate(61deg)}
-@media(hover:hover) and (pointer:fine){.plate:hover{filter:brightness(1.13)}}
-.plate:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.workshop[data-input="pointer"] :is(.plate,.pin,.turn):focus{outline:none}
+/* A cast paperweight straddles the near edge of the storyboard sheet.
+   Anchor it to the photograph, keeping the full tap target inside tall screens. */
+.paperweight{
+ --width:clamp(120px,min(36%,40vw),226px);
+ position:absolute;z-index:3;top:79.5%;width:var(--width);aspect-ratio:2.85;min-height:44px;
+ left:min(72%,calc(93% - var(--width)/2),calc(50% + 50vw - var(--width)/2 - 15px));
+ transform:translate(-50%,-50%) rotate(4deg);
+ display:grid;place-items:center;container-type:inline-size;
+ border-radius:7px;text-align:center;text-decoration:none;color:#352009;
+ transition:filter .22s
+}
+.paperweight::before,.paperweight::after{content:"";position:absolute;pointer-events:none}
+/* Window light falls from the right. The short contact shadow meets the base. */
+.paperweight::before{
+ width:97%;height:74%;top:21%;left:2%;border-radius:7px;
+ transform:skewX(8deg);background:#331905;
+ box-shadow:0 2px 2px #160902c4,-3px 3px 4px #250f01a6,-10px 6px 9px #2810056b
+}
+/* Dark polished front edge below the sloping engraved face. */
+.paperweight::after{
+ left:1.2%;width:100%;top:69%;bottom:3%;border-radius:1px 2px 5px 5px;
+ background:linear-gradient(#60371055 0%,#1f0e0477 76%,#d79d5755 88%,#331a07 100%),
+  linear-gradient(95deg,#271104,#906130 2%,#4c2a0e 6%,#321905 14%,#855023 43%,#4d280f 68%,#a66931 88%,#784015 96%,#edb967 99%,#593311);
+ box-shadow:inset 0 -1px 1px #210f04,0 1px 1px #210d04ab
+}
+.paperweight span{
+ position:relative;z-index:1;display:grid;place-content:center;gap:1px;
+ width:95%;height:94%;border:1px solid #6e431c;border-radius:6px;
+ transform:translate(-1%,-10%) perspective(340px) rotateX(37deg) skewX(7deg);
+ transform:translate(-1%,-10%) perspective(210cqw) rotateX(37deg) skewX(7deg);
+ font:500 18px/1 Georgia,serif;font-size:14.2cqw;white-space:nowrap;
+ background:
+  repeating-linear-gradient(178deg,#8a480612 0 1px,#ffe0a809 1px 2px,transparent 2px 3px),
+  linear-gradient(173deg,#ffffce45,transparent 43%,#6b350826 91%,#e9b25c77),
+  linear-gradient(107deg,#8f5822,#d7a95f 12%,#f9d995 32%,#d8a965 57%,#edc584 84%,#ffe8b2 97%,#dc9b46);
+ box-shadow:inset 0 1px 1px #fff4c1,inset 0 -1px .5px #f6c676,inset 0 0 0 3px #b9804033,
+  inset 0 0 0 4px #63340480,inset 0 0 0 5px #fff6c14d,0 1px #e0a459;
+ text-shadow:0 1px #ffebae90
+}
+.paperweight small{font:10px/1.1 var(--ty);font-size:max(9px,8cqw);letter-spacing:.075em;text-transform:uppercase}
+@media(hover:hover) and (pointer:fine){.paperweight:hover{filter:brightness(1.12)}}
+.paperweight:active{filter:brightness(.94)}
+.paperweight:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+/* Keep both 44px touch areas separate when the photo shrinks in landscape. */
+@media(max-height:540px){
+ .paperweight{top:78.75%;--width:clamp(106px,39%,120px)}
+ .pin[data-open="work"]{top:min(var(--y),calc(78.75% - 51px))}
+}
+.workshop[data-input="pointer"] :is(.paperweight,.pin,.turn):focus{outline:none}
 .workshop[data-input="pointer"] .pin:focus-visible i{opacity:0}
 .turn{position:absolute;top:61.7%;transform:translateY(-50%);left:0;width:46px;height:78px;display:flex;align-items:center;justify-content:flex-start;z-index:3}
 .turn:before{content:"";width:19px;height:57px;border-radius:0 9px 9px 0;background:linear-gradient(90deg,#1f1308,#604227 17%,#352417 67%,#291706);border:1px solid #cfa365;border-left:0;box-shadow:inset -2px 0 #8b6035,0 2px 5px #16090088}
@@ -62,7 +104,7 @@ a{color:inherit;text-underline-offset:5px}
 .turn:focus-visible{outline-offset:-4px}
 .turn[hidden]{display:none}
 @media(min-aspect-ratio:13/10){.turn{display:none}}
-@media(max-height:540px){.plate{top:min(86%,calc(70% + var(--vh)*.3 - 27px - env(safe-area-inset-bottom,0px)));min-height:44px;font-size:16px;width:146px}.pin{width:44px;height:44px}.pin:before{width:18px;height:18px}.plate small{font-size:10px}.turn{top:44%}}
+@media(max-height:540px){.pin{width:44px;height:44px}.pin:before{width:18px;height:18px}.turn{top:44%}}
 @media(max-height:590px){.pin[data-open="media"] i{bottom:auto;top:calc(50% + 19px)}}
 @media(min-aspect-ratio:13/10){.pin[data-open="media"] i{right:0}}
 @media(max-width:360px){.pin[data-open="media"] i{right:0}}

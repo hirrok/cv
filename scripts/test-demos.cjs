@@ -8,14 +8,14 @@ function demo(filename) {
   const html = fs.readFileSync(path.join(__dirname, '..', filename), 'utf8');
   const fields = new Map();
   for (const [, id, attrs] of html.matchAll(/<\w+[^>]*\bid="([^"]+)"([^>]*)>/g)) {
-    fields.set(id, { value: attrs.match(/\bvalue="([^"]+)"/)?.[1] ?? '', style: {} });
+    fields.set(id, { value: attrs.match(/\bvalue="([^"]+)"/)?.[1] ?? '', style: {}, appendChild() {}, prepend() {} });
   }
   const get = id => {
     assert.ok(fields.has(id), 'Missing control ' + id);
     return fields.get(id);
   };
   const errors = [];
-  const api = { document: {getElementById: get}, alert: message => errors.push(message) };
+  const api = { document: {getElementById: get, createElement: () => ({})}, alert: message => errors.push(message) };
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(script, api, {filename});
   return {api, get, errors};
@@ -62,3 +62,23 @@ for (const [name,n,total] of [['baseline',5,4589], ['campaign',7,7133], ['risk',
   assert.equal(ops.get('approve').disabled,false);
 }
 console.log('PASS: lead counts, pipeline sums, content counts and review state in all scenarios.');
+
+// The Field Journal walks through this exact scenario and its failure path.
+const trace = demo('automation-workflow-trace.html');
+const traceHTML = fs.readFileSync(path.join(__dirname,'../automation-workflow-trace.html'),'utf8');
+trace.get('source').value = traceHTML.match(/id="source"><option>([^<]+)/)[1];
+trace.get('intent').value = traceHTML.match(/id="intent"><option value="(\d+)"/)[1];
+trace.get('message').value = traceHTML.match(/id="message"[^>]*>([^<]+)/)[1];
+trace.api.runFlow(false);
+const lead = JSON.parse(trace.get('json').textContent);
+assert.equal(lead.score,90);
+assert.equal(lead.contact.name,'Maya Chen');
+assert.equal(lead.estimated_value,4200);
+assert.equal(lead.status,'qualified');
+assert.equal(lead.next_action,'review_followup');
+trace.api.runFlow(true);
+const rejected = JSON.parse(trace.get('json').textContent);
+assert.equal(rejected.reason,'validation_error');
+assert.equal(rejected.status,'rejected');
+assert.ok(!('followup_draft' in rejected));
+console.log('PASS: the journal’s example scores 90 and holds the reply. Incomplete intake is rejected.');

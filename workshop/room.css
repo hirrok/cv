@@ -27,6 +27,9 @@ a{color:inherit;text-underline-offset:5px}
  background:#352212 url('stations.webp') var(--slice) center/300% 100% no-repeat;
  box-shadow:0 0 30px #100904b8
 }
+/* The photo, light and pins share a crop. Touch and focus stay with the original links. */
+.room-air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.room-air[hidden],.rows button[data-air-toggle][hidden]{display:none}
 /* Fill tablet margins using only the active panel. */
 @media(min-aspect-ratio:67/100) and (max-aspect-ratio:13/10){
  .place:before{content:"";position:absolute;inset:-40px;filter:blur(22px) brightness(.43);background:url('stations.webp') var(--slice) center/300% 100% no-repeat}

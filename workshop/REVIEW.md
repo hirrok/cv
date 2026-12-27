@@ -16,6 +16,12 @@ The paperweight sits across the lower edge of the storyboard paper. Keep the eng
 
 The green notebook opens the Field Journal. Check that the welcome note is the only post, with no page-turn controls or next-note link. Compare the notebook text with the standalone welcome. Old AI Core bookmarks should land on the journal. The photographs open Media Lab for the short film and Ibig Sabihin. Test the listening guide and both episode links. The previous podcast address should go straight to that guide. The retired animation article still leads to the journal index. Keep all redirects out of the sitemap.
 
+## R13.5 · continuous room motion (locked)
+
+Keep the approved sea breeze and the three stationary views. The shelf vine, palm shadows, harbor glints, birds, dust, reflections and cup steam share a continuous clock. The 7-second GIF and 16-second video were review samples only. Keep the original artwork and all seven markers in place.
+
+Use the brass portfolio index to pause or play motion. Pausing restores the original still. Reduced motion starts with the still. Check that swiping, opening and closing a record, switching tabs and rotating the phone retain the scene. The cup stays decorative.
+
 ## Publication
 
 The existing independent 20-second silent excerpt has English subtitles. Its descriptive label is “Silent office animation”. The still is a frame from the same file. Keep the film distinct from confidential client work. Use only approved project names and credits.

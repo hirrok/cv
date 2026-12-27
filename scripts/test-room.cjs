@@ -160,3 +160,4 @@ window.fire('pageshow');
 assert.equal(room.scrollLeft, 0);
 assert.ok(get('prev').hidden && get('next').hidden);
 console.log('PASS: room controls, object discovery, media pause, Back, focus, brief drafts, native links and wide layout.');
+require('./test-ambience.cjs');

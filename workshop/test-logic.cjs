@@ -34,6 +34,8 @@ class E{
  contains(){return true}querySelectorAll(){return []}closest(){return null}
 }
 const ids=Object.fromEntries(['inspect','inspector','object-content','object-type','close','sound-toggle'].map(k=>[k,new E()]));
+const scrollModes=[];
+ids['object-content'].querySelector=selector=>selector==='video'?{scrollIntoView(o){scrollModes.push(o.behavior)}}:null;
 const objects=['journal','cv','work','lab','contact'].map(object=>new E({object}));
 for(const o of objects)o.closest=s=>s==='[data-object]'?o:null;
 const doc={getElementById:k=>ids[k]};
@@ -42,10 +44,17 @@ vm.runInNewContext(fs.readFileSync(__dirname+'/workshop.js','utf8'),ctxt);
 const html=()=>ids['object-content'].innerHTML;
 const action=a=>{const b=new E({action:a});b.closest=()=>b;ids.inspector.fire('click',{target:b});}
 const trigger=k=>{const b=objects.find(o=>o.dataset.object===k);let prevented=false;ids.inspect.fire('click',{target:b,preventDefault:()=>prevented=true});assert.equal(prevented,true);assert.equal(ids.inspector.open,true);assert.equal(focused,ids.close);assert.match(html(),/id="object-title"/);return b}
-let b=trigger('journal');action('journal-next');assert.match(html(),/Time is worth protecting/);ids.inspector.close();assert.equal(focused,b);b=trigger('journal');action('journal-next');action('journal-next');assert.match(html(),/Listen on Apple Podcasts/);ids.inspector.close();
-b=trigger('cv');action('cv-next');assert.match(html(),/2023\s*–\s*present/);ids.inspector.close();
+let b=trigger('journal');assert.match(html(),/Ibig Sabihin/);action('journal-next');assert.match(html(),/Around the fire/);ids.inspector.close();assert.equal(focused,b);b=trigger('journal');action('journal-next');action('journal-next');assert.match(html(),/Listen on Apple Podcasts/);assert.match(html(),/data-drag="journal" data-action="journal-prev"/);ids.inspector.close();
+b=trigger('cv');action('cv-next');assert.match(html(),/2023\s*–\s*present/);
+for(let i=1;i<limits.cv-1;i++)action('cv-next');
+assert.match(html(),/data-drag="cv" data-action="cv-prev"/);
+ids.inspector.close();
 b=trigger('work');assert.match(html(),/NVIDIA GeForce Philippines/);assert.match(html(),/Vertux, ASUS ROG and MSI/);assert.match(html(),/224.5K/);assert.match(html(),/case-picker/);assert.match(html(),/physical-trigger/);action('work-next');assert.match(html(),/RECON Plumbing NSW/);
-ids['object-content'].fire('change',{target:{id:'case-picker',value:'2'}});assert.match(html(),/office-scene\.jpg/);assert.match(html(),/href="production.html"/);action('projector');assert.match(html(),/Projection \/ documented work/);assert.match(html(),/<video controls playsinline muted preload="none"/);assert.match(html(),/kt02-excerpt.mp4/);action('work-next');assert.match(html(),/Independent AI systems operations/);action('work-next');assert.match(html(),/Podcast production support/);ids.inspector.close();
+ids['object-content'].fire('change',{target:{id:'case-picker',value:'2'}});assert.match(html(),/office-scene\.jpg/);assert.match(html(),/href="production.html"/);action('projector');assert.deepEqual(scrollModes,['smooth']);
+media.matches=true;action('projector');action('projector');assert.deepEqual(scrollModes,['smooth','auto']);media.matches=false;
+assert.match(html(),/Projection \/ documented work/);assert.match(html(),/<video controls playsinline muted preload="none"/);assert.match(html(),/kt02-excerpt.mp4/);action('work-next');assert.match(html(),/Independent AI systems operations/);action('work-next');assert.match(html(),/Podcast production support/);
+assert.match(html(),/data-drag="work" data-action="work-prev"/);
+action('work-prev');assert.match(html(),/Independent AI systems operations/);ids.inspector.close();
 b=trigger('lab');assert.match(html(),/Growth Operations Command Center/);assert.match(html(),/Full systems lab/);action('power');assert.match(html(),/LOCAL CONTROL PANEL/);action('gate-next');assert.match(html(),/PREPARED/);action('gate-next');assert.match(html(),/APPROVED/);action('gate-next');assert.match(html(),/SIMULATED RELEASE/);ids.inspector.close();
 b=trigger('contact');action('envelope');assert.match(html(),/mailto:hirro.kuizon@gmail.com/);ids.inspector.close();assert.equal(focused,b);
 ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'true');ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'false');console.log('PASS: mocked DOM navigation, direct object actions, publication media, podcast link, optional sound state, terminal simulation, contact reveal, nested dialog focus restoration.');
@@ -77,6 +86,13 @@ const prose = raw => raw.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 function record(name) {
   const section = markup.split('id="inspect-'+name+'"')[1].split('</section>')[0];
   return prose(section);
+}
+const essay = prose(fs.readFileSync(__dirname+'/../journal/ibig-sabihin.html','utf8'));
+for(const {title,body} of JOURNAL) {
+  for(const field of [title,body]) {
+    assert.ok(record('journal').includes(prose(field)), 'Notebook mismatch for '+title);
+    assert.ok(essay.includes(prose(field)), 'Article mismatch for '+title);
+  }
 }
 const career = record('cv');
 const cases = record('work');

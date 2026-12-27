@@ -3,6 +3,10 @@
  const byId=id=>document.getElementById(id);
  const room=byId('room'), areas=[...room.querySelectorAll('.place')], wide=matchMedia('(min-aspect-ratio:13/10)');
  const quiet=matchMedia('(prefers-reduced-motion:reduce)'), inspector=byId('inspect'), content=byId('object');
+ const main=byId('main');
+ // Distinguish a tap returning from a sheet from a keyboard focus ring.
+ document.addEventListener('pointerdown',()=>{main.dataset.input='pointer'},true);
+ document.addEventListener('keydown',()=>{main.dataset.input='keyboard'},true);
  let place=1,src=null,trail=[],drafts={},raf=0,topic='other';
  const fieldsFor={
    production:['Animation and video production','Story, target runtime and format'],
@@ -12,7 +16,7 @@
  };
  const position=i=>Math.max(0,Math.min(room.scrollWidth-room.clientWidth,areas[i].offsetLeft+(areas[i].offsetWidth-room.clientWidth)/2));
  function locate(i){
-   const next=wide.matches ? 1 : Math.max(0,Math.min(2,i));
+   const next=Math.max(0,Math.min(areas.length-1,i));
    byId('prev').hidden=wide.matches||next===0;
    byId('next').hidden=wide.matches||next===2;
    byId('prev').setAttribute('aria-label',next===2?'Return to the writing desk':'Look toward the archive shelf');
@@ -22,7 +26,7 @@
  }
  function move(i,instant=false){
    locate(i);
-   room.scrollTo({left:wide.matches?0:position(place),behavior:instant||quiet.matches?'instant':'smooth'});
+   room.scrollTo({left:wide.matches?0:position(place),behavior:instant||quiet.matches?'auto':'smooth'});
  }
  function rest(){
    if(wide.matches)return;
@@ -47,20 +51,34 @@
  room.addEventListener('lostpointercapture',()=>{drag=null});
  room.addEventListener('focusin',e=>{
    const block=e.target.closest('.place');
-   if(block&&!wide.matches&&e.target.matches(':focus-visible'))move(areas.indexOf(block),true);
+   if(!block||main.dataset.input==='pointer')return;
+   const i=areas.indexOf(block);
+   if(i!==place)move(i,true);
  });
- window.addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>move(place,true))});
+ // The mobile address bar changes the height during a gesture. Leave the
+ // horizontal snap alone unless the panel width or layout actually changes.
+ let lastWidth=room.clientWidth, overview=wide.matches;
+ window.addEventListener('resize',()=>{
+   cancelAnimationFrame(raf);
+   raf=requestAnimationFrame(()=>{
+     if(lastWidth===room.clientWidth&&overview===wide.matches)return;
+     lastWidth=room.clientWidth;
+     overview=wide.matches;
+     move(place,true);
+   });
+ });
  function start(){
    const hash=location.hash;
-   const idx=['#station-0','#station-1','#station-2'].indexOf(hash);
+   const idx=areas.findIndex(area=>'#'+area.id===hash);
    move(idx<0?place:idx,true);
  }
- window.addEventListener('pageshow',start);
+ window.addEventListener('pageshow',e=>e.persisted?move(place,true):start());
  window.addEventListener('hashchange',start);
  document.addEventListener('keydown',e=>{
    if(inspector.open||byId('inspector').open||e.altKey||e.ctrlKey||e.metaKey||wide.matches)return;
    if(['ArrowLeft','ArrowRight'].includes(e.key)){
      e.preventDefault();move(place+(e.key==='ArrowLeft'?-1:1));
+     areas[place].querySelector('a').focus({preventScroll:true});
    }
  });
  function brief(){
@@ -106,7 +124,11 @@
      video.controls=false;
      function nativeControls(){play.hidden=true;video.controls=true}
      play.onclick=()=>{
-       nativeControls();video.play().catch(()=>{video.controls=true});video.focus({preventScroll:true});
+       nativeControls();
+       video.play().catch(()=>{
+         if(content.contains(video)){play.hidden=false;play.focus({preventScroll:true})}
+       });
+       video.focus({preventScroll:true});
      };
      video.addEventListener('play',nativeControls,{once:true});
      video.addEventListener('ended',()=>{play.hidden=false;video.controls=false});
@@ -125,7 +147,11 @@
    if(inspector.open){
      if(trail.length&&trail.at(-1).n===a.dataset.open){e.preventDefault();byId('back').click();return}
      trail.push({n:inspector.dataset.view,top:inspector.scrollTop,link:a.dataset.open});
-   } else {src=a;trail=[]}
+   } else {
+     const origin=a.closest('.place');
+     if(origin&&areas.includes(origin))locate(areas.indexOf(origin));
+     src=a;trail=[];
+   }
    try{display(a.dataset.open);e.preventDefault()}
    catch{if(inspector.open)inspector.close()} // Follow the anchor normally if enhancement failed.
  });

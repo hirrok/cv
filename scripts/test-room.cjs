@@ -39,27 +39,63 @@ const get = id => ids[id] ??= new Element();
 const document = new Element({getElementById: get}), window = new Element(), location = {hash: ''};
 const room = get('room'), inspector = get('inspect'), wide = {matches: false};
 room.clientWidth = 390;
-room.scrollWidth = 1080;
-const stations = [0, 1, 2].map(i => new Element({offsetLeft: i * 360, offsetWidth: 360}));
+room.scrollWidth = room.clientWidth * 3;
+const stations = [0, 1, 2].map(i => new Element({id: 'station-' + i, offsetLeft: i * room.clientWidth, offsetWidth: room.clientWidth}));
 room.querySelectorAll = s => s === '.place' ? stations : [];
 vm.runInNewContext(fs.readFileSync(__dirname + '/../workshop/room.js', 'utf8'), {
   document, window, location, URL, setTimeout, clearTimeout,
+  requestAnimationFrame: fn => fn(), cancelAnimationFrame() {},
   matchMedia: q => q.includes('aspect-ratio') ? wide : {matches: false}
 });
-assert.equal(room.scrollLeft, 345);
+assert.equal(room.scrollLeft, 390);
 get('prev').click();
 assert.equal(room.scrollLeft, 0);
 assert.equal(get('prev').hidden, true);
 get('next').click();
 assert.equal(document.fire('keydown', {key: 'ArrowRight'}), true);
-assert.equal(room.scrollLeft, 690);
+assert.equal(room.scrollLeft, 780);
 assert.equal(get('next').hidden, true);
-room.scrollLeft = 360;
+assert.equal(focused, stations[2].querySelector('a'));
+assert.equal(get('main').dataset.input, 'keyboard');
+document.fire('pointerdown');
+assert.equal(get('main').dataset.input, 'pointer');
+room.scrollLeft = 390;
 room.fire('scrollend');
 assert.equal(get('next').hidden, false);
 location.hash = '#station-0';
 window.fire('hashchange');
 assert.equal(room.scrollLeft, 0);
+window.fire('pageshow');
+get('next').click();
+assert.equal(room.scrollLeft, 390);
+wide.matches = true;
+location.hash = '';
+window.fire('pageshow');
+assert.equal(room.scrollLeft, 0);
+wide.matches = false;
+window.fire('pageshow');
+assert.equal(room.scrollLeft, 390);
+get('next').click();
+wide.matches = true;
+window.fire('pageshow');
+wide.matches = false;
+window.fire('pageshow');
+assert.equal(room.scrollLeft, 780);
+get('prev').click();
+assert.equal(room.scrollLeft, 390);
+// Height-only resize should not cancel an in-progress swipe.
+room.scrollLeft = 475;
+window.fire('resize');
+assert.equal(room.scrollLeft, 475);
+room.clientWidth = 428;
+room.scrollWidth = 1284;
+stations.forEach((area, i) => { area.offsetLeft = i * 428; area.offsetWidth = 428; });
+window.fire('resize');
+assert.equal(room.scrollLeft, 428);
+location.hash = '#station-0';
+window.fire('pageshow', {persisted: true});
+assert.equal(room.scrollLeft, 428);
+location.hash = '';
 
 function follow(page, path = 'work.html', shouldOpen = true, extra = {}) {
   const target = new Element({dataset: {open: page}, href: 'https://hirrok.github.io/cv/' + path});

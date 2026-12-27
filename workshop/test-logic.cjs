@@ -18,8 +18,14 @@ s=transition(s,'gate-next');assert.equal(s.gate,3);
 s=transition(s,'gate-reset');assert.equal(s.gate,0);s=transition(s,'gate-next');
 s=transition(s,'power');assert.equal(s.powered,false);assert.equal(s.gate,0);
 s=transition(s,'envelope');assert.equal(s.envelope,true);s=transition(s,'envelope');assert.equal(s.envelope,false);
-for(const h of ['#case-studies','#work','#nvidia','#experience','#tools','#contact'])assert.equal(legacyTarget(h),'classic.html'+h);
-assert.equal(legacyTarget('#main'),null);assert.equal(legacyTarget('#unrecognized'),null);
+const bookmarks = {
+ '#case-studies':'work.html#case-studies', '#work':'work.html',
+ '#nvidia':'case-studies/nvidia-geforce-ph.html', '#experience':'cv.html#experience',
+ '#tools':'systems-lab.html', '#contact':'work.html#brief'
+};
+for(const [hash,path] of Object.entries(bookmarks)) assert.equal(legacyTarget(hash),path);
+for(const hash of ['#main','#station-0','#inspect-index','#inspect-contact','#unrecognized'])
+ assert.equal(legacyTarget(hash),null);
 assert.equal(stationIndex(0,390),0);assert.equal(stationIndex(390,390),1);assert.equal(stationIndex(780,390),2);assert.equal(stationIndex(10000,390),2);
 console.log('PASS: 3 bounded page decks; reversible projector, power and envelope; sequential simulated gate; station math and six legacy hash routes.');
 /* Integration smoke with mocked DOM events; still not browser QA. */
@@ -86,8 +92,8 @@ for(const name of ['journal','cv','work','lab','contact']){
 console.log('PASS: native anchors for all five close-ups; failed/missing modal preserves native navigation.');
 
 assert.doesNotMatch(markup,/<nav\b|class="(?:masthead|wayfinding|routes|directory)"/);
-assert.match(markup,/data-open="index" aria-label="Hirro Kuizon · Portfolio index and Classic portfolio"/);
-for(const name of ['journal','cv','work','lab','contact']) assert.match(markup,new RegExp('id="inspect-'+name+'"[^>]*><article class="popup-sheet"><div class="popup-top"><a class="popup-close" href="#station-[012]"'));
+assert.match(markup,/data-open="index" aria-label="Hirro Kuizon · Portfolio index"/);
+for(const name of ['journal','cv','work','lab','contact','index']) assert.match(markup,new RegExp('id="inspect-'+name+'"[^>]*>\\s*<article class="popup-sheet">\\s*<div class="popup-top"><a class="popup-close" href="#station-[012]"'));
 const css=fs.readFileSync(__dirname+'/workshop.css','utf8');
 assert.match(css,/\.fallback-object:target\{display:flex;position:fixed/);
 assert.match(css,/font-family:"Ribbon Impression"/);
@@ -123,7 +129,7 @@ for (const entry of CASES) {
     assert.ok(cases.includes(prose(field)), 'Case mismatch for ' + entry.title + ' / ' + field);
 }
 for(const [title,url,desc] of SYSTEMS){assert.ok(markup.includes(title));assert.ok(markup.includes(url));assert.ok(markup.includes(desc));}
-for(const route of ['classic.html','cv.html','classic.html#contact','media-lab.html','work.html','work.html#brief'])
+for(const route of ['classic.html','cv.html','#inspect-index','#inspect-contact','media-lab.html','work.html','work.html#brief'])
   assert.ok(markup.includes('href="'+route+'"'),route);
 assert.match(markup,/name="robots" content="index,follow"/);
 console.log('PASS: seven career pages, five cases, four systems, matching native record text, bounded case selection, direct routes, public indexing.');

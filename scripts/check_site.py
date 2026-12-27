@@ -18,6 +18,15 @@ count = 0
 for name, page in pages.items():
     ids = page.xpath("//@id")
     assert len(ids) == len(set(ids)), f"Duplicate id in {name}"
+    # An existing file can still be the wrong destination. Only the two
+    # explicit index choices should take visitors into the Classic site.
+    if name != "classic.html":
+        for a in page.xpath("//a[@href]"):
+            dest = urlsplit(urljoin(base + name, a.get("href")))
+            if dest.path == urlsplit(base + "classic.html").path:
+                assert name == "index.html" and a.get("href") == "classic.html", (name, a.get("href"))
+                assert a.text_content().strip() == "Classic portfolio" and not a.get("data-open")
+                assert a.xpath("ancestor::*[@id='sheet-index' or @id='inspect-index']")
     for value in page.xpath("//@href | //@src | //@poster"):
         target = urljoin(base + name, value)
         assert not target.startswith("file:"), (name, target)
@@ -34,6 +43,18 @@ for name in ("growth-operations-command-center", "opportunity-intelligence", "ro
              "automation-workflow-trace"):
     assert "systems-lab.html" in pages[name + ".html"].xpath("//a/@href"), name
 print(f"PASS: {count} references in {len(pages)} pages and Systems Lab return links.")
+
+lab = pages["systems-lab.html"]
+for label, href in [("Selected work", "work.html"), ("Experience", "cv.html#experience"),
+                    ("Contact", "work.html#brief")]:
+    assert lab.xpath(f"//nav/a[normalize-space(.)='{label}']/@href") == [href]
+assert pages["cv.html"].xpath("//*[@id='experience']/h2/text()") == ["Professional experience"]
+assert pages["work.html"].xpath("//*[@id='case-studies']//h2/a/@href") == ["case-studies/nvidia-geforce-ph.html"]
+for slug, service in [("nvidia-geforce-ph", "fractional"), ("recon-plumbing", "operations")]:
+    case = pages[f"case-studies/{slug}.html"]
+    assert case.xpath("//*[@id='transfer']//a/@href") == [f"../work.html?service={service}#brief"]
+assert pages["classic.html"].xpath("//footer/a[@href='index.html']")
+print("PASS: Systems Lab, case study briefs and explicit Classic navigation.")
 
 cv = pages["cv.html"]
 pdf = root / cv.xpath("//a[@download]/@href")[0]
@@ -64,8 +85,8 @@ print(f"PASS: full web CV text, two pages, {len(actual)} unique public links and
 home = pages["index.html"]
 assert not home.xpath("//nav | //div[@class='wayfinding']")
 routes = {
-    "index": "classic.html", "cv": "cv.html", "media": "media-lab.html",
-    "work": "work.html", "contact": "classic.html#contact", "journal": "journal.html",
+    "index": "#inspect-index", "cv": "cv.html", "media": "media-lab.html",
+    "work": "work.html", "contact": "#inspect-contact", "journal": "journal.html",
     "lab": "systems-lab.html"
 }
 # A set alone cannot detect two pins for the same route.
@@ -79,8 +100,14 @@ for page, url in routes.items():
     # Every clickable object gets one visible marker, including the engraved index.
     assert len(link.xpath('descendant-or-self::*[contains(concat(" ", normalize-space(@class), " "), " pin ")]')) == 1, page
     assert len(home.xpath(f"//template[@id='sheet-{page}']//h2")) == 1
-index_links = home.xpath("//template[@id='sheet-index']//a/@href")
-assert set(routes.values()) | {"work.html#brief"} <= set(index_links)
+    assert all(href == url for href in home.xpath(f"//a[@data-open='{page}']/@href")), page
+for index_id in ("sheet-index", "inspect-index"):
+    index_links = home.xpath(f"//*[@id='{index_id}']//a/@href")
+    assert index_links.count("classic.html") == 1
+    assert {"cv.html", "media-lab.html", "work.html", "journal.html", "systems-lab.html",
+            "work.html#brief"} <= set(index_links)
+assert home.xpath("//template[@id='sheet-index']//a[@data-open='contact']")
+assert home.xpath("//*[@id='inspect-contact']//a[@href='work.html#brief']")
 assert len(home.xpath("//template[@id='sheet-brief']//*[@id='draft']")) == 1
 assert all(home.xpath(f"//template[@id='sheet-{page}']") for page in home.xpath("//@data-open"))
 for name in ('index.html', 'work.html', 'classic.html'):

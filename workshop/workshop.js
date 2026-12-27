@@ -145,7 +145,15 @@ const SYSTEMS=[
 ];
 const NAMES={journal:'Field journal',cv:'Typewritten career record',work:'Case files',lab:'Systems terminal',contact:'Correspondence'};
 const limits={journal:JOURNAL.length,cv:CAREER.length,work:CASES.length};
-const legacyHashes=new Set(['#case-studies','#work','#nvidia','#experience','#tools','#contact']);
+// Old workshop bookmarks point straight to the corresponding public page.
+const legacyRoutes=new Map([
+ ['#case-studies','work.html#case-studies'],
+ ['#work','work.html'],
+ ['#nvidia','case-studies/nvidia-geforce-ph.html'],
+ ['#experience','cv.html#experience'],
+ ['#tools','systems-lab.html'],
+ ['#contact','work.html#brief']
+]);
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const initial=()=>({journal:0,cv:0,work:0,projector:false,powered:false,gate:0,envelope:false});
 function transition(s,action){const n={...s};if(/^work-pick-[0-9]+$/.test(action)){n.work=clamp(Number(action.slice(10)),0,limits.work-1);n.projector=false;return n}switch(action){
@@ -156,7 +164,7 @@ function transition(s,action){const n={...s};if(/^work-pick-[0-9]+$/.test(action
  case 'gate-reset':n.gate=0;break;
  case 'envelope':n.envelope=!n.envelope;break;
  }return n}
-function legacyTarget(hash){return legacyHashes.has(hash)?'classic.html'+hash:null}
+function legacyTarget(hash){return legacyRoutes.get(hash)??null}
 function stationIndex(scroll,width){return width>0?clamp(Math.round(scroll/width),0,2):1}
 if(typeof module!=='undefined'&&module.exports){module.exports={initial,transition,legacyTarget,stationIndex,limits,JOURNAL,CAREER,CASES,SYSTEMS};return;}
 const $=id=>document.getElementById(id);

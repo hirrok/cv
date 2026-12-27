@@ -6,7 +6,7 @@ The desk opens first. Tap the photographs on the archive wall for Media Lab, the
 
 The first view uses normal links enhanced by room.js. The close-up photographs lead into the journal pages, typewriter, five case records, projector, terminal and correspondence controls in workshop.js. Sounds start muted and can be enabled inside the detailed views.
 
-Each scene occupies exactly one phone viewport. The artwork and controls are cropped as a unit. On wide windows all three scenes are visible. Keep one scene target per destination. The paperweight and normal document links are alternate paths.
+Each scene has a phone snap point. The artwork and controls are cropped as a unit. On wide windows all three scenes are visible. Keep one scene target per destination. The paperweight and normal document links are alternate paths.
 
 ## R13.1 · desk detail
 
@@ -21,6 +21,12 @@ The green notebook opens the Field Journal. Check that the welcome note is the o
 Keep the approved sea breeze and the three stationary views. The shelf vine, palm shadows, harbor glints, birds, dust, reflections and cup steam share a continuous clock. The 7-second GIF and 16-second video were review samples only. Keep the original artwork and all seven markers in place.
 
 Use the brass portfolio index to pause or play motion. Pausing restores the original still. Reduced motion starts with the still. Check that swiping, opening and closing a record, switching tabs and rotating the phone retain the scene. The cup stays decorative.
+
+## R13.6 · continuous panorama
+
+The homepage draws `panorama.webp` once across the full room. The three transparent snap targets share its scale and vertical crop. Keep each animation and its pins in the matching 512 × 1024 portion of the 1536 × 1024 picture.
+
+Pause halfway through each swipe with room motion on and off. Check the bookcase edge, coffee cup, window rails, film tray, paper corners and table edge. Look for a sudden shift in height or light while the browser bars move. Check that the desk opens first, all seven markers still work and both arrows lead back to the desk.
 
 ## Publication
 

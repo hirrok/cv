@@ -7,7 +7,14 @@ const read = name => fs.readFileSync(__dirname + '/../' + name, 'utf8');
 const home = read('index.html');
 assert.match(home, /<script src="workshop\/ambience\.js[^"]*" defer>/);
 assert.match(home, /<button type="button" data-air-toggle hidden>/);
-assert.match(read('workshop/room.css'), /\.room-air\{[^}]*pointer-events:none/);
+const styles = read('workshop/room.css');
+assert.match(styles, /\.room-air\{[^}]*pointer-events:none/);
+// Painting a separate background per station or bringing the divider back
+// would split the desk in the middle of a swipe.
+assert.match(styles, /\.set\s*\{[^}]*url\('panorama\.webp'\)/);
+assert.equal(styles.match(/panorama\.webp/g)?.length, 1);
+assert.doesNotMatch(styles, /stations\.webp|\.place\s*\+\s*\.place::?after|--slice\s*:/);
+assert.ok(fs.existsSync(__dirname+'/../workshop/panorama.webp'));
 
 const noop = () => {};
 function makeCanvas() {
@@ -27,7 +34,7 @@ const art = [0,1,2].map(() => ({prepend(c) { this.canvas = c; }}));
 const room = {querySelectorAll:() => art};
 const control = {}, sheet = {...events(), showModal:noop, querySelector:() => control, close(){this.open=false;}};
 const ids = {room, inspect:sheet, inspector:{}, 'sheet-index':{content:{querySelector:() => control}}};
-const document = {...events(), currentScript:{src:'https://example.org/cv/workshop/ambience.js?v=R13.5'},
+const document = {...events(), currentScript:{src:'https://example.org/cv/workshop/ambience.js?v=R13.6'},
   getElementById:id => ids[id], createElement:makeCanvas};
 const motion = {...events(), matches:true};
 let plate, visible, dialogs, frame;
@@ -49,7 +56,7 @@ const view = (...indices) => visible(art.map((target,i) => ({target,
 const step = ms => {const cb = frame; frame = null; cb(ms);};
 const idle = () => assert.ok(!frame, 'Unexpected animation while hidden or paused');
 const toggle = () => sheet.click({target:{closest:s => s === '[data-air-toggle]'}});
-assert.equal(plate.src, 'https://example.org/cv/workshop/stations.webp');
+assert.equal(plate.src, 'https://example.org/cv/workshop/panorama.webp');
 Object.assign(plate, {naturalWidth:1536, naturalHeight:1024}).onload();
 view(1);
 idle();

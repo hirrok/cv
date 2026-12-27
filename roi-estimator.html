@@ -18,7 +18,7 @@
 </head>
 <body>
 <div class="wrap">
-<nav class="nav"><a class="brand" href="index.html">HIRRO KUIZON</a><a class="back" href="index.html#tools">← Systems Lab</a></nav>
+<nav class="nav"><a class="brand" href="index.html">HIRRO KUIZON</a><a class="back" href="systems-lab.html">← Systems Lab</a></nav>
 <header class="hero"><div class="eyebrow">Systems Lab · Scenario Model</div><h1>Automation<br>Value Model</h1><p>Test low, base and high automation assumptions without pretending recovered time automatically becomes profit. The model separates capacity value, direct labor savings, implementation cost, and recurring run cost.</p><div class="note">This is a planning model, not a forecast. Default values are illustrative demo inputs. It only estimates direct savings when you provide a loaded hourly labor cost. Capacity value is not cash savings.</div></header>
 
 <main class="grid">
@@ -37,7 +37,7 @@
 
 <section class="panel">
 <div id="empty" class="empty"><div><strong>Model ready.</strong><br>Adjust the assumptions and compare three operating scenarios.</div></div>
-<div id="result" class="result">
+<div id="result" class="result" aria-live="polite">
 <div class="headline"><small>Base-case annual recovered capacity</small><strong id="headline">—</strong><p id="headlineNote"></p></div>
 <div class="scenarios" id="scenarios"></div>
 <div class="metrics">
@@ -52,7 +52,7 @@
 </section>
 </main>
 
-<div class="assumptions"><b>Model law:</b> 52 weeks/year · 160 work hours/person/month · low/base/high recovery = 60% / 100% / 140% of your base assumption, capped at 90% · capacity value = recovered hours × current revenue-per-team-hour proxy · direct labor savings = recovered hours × loaded labor cost when supplied.</div>
+<div class="assumptions"><b>Model law:</b> 52 weeks/year · 160 work hours/person/month · low/base/high recovery = 60% / 100% / 140% of your base assumption, capped at 90% · capacity value = recovered hours × current revenue-per-team-hour proxy · direct labor savings = recovered hours × loaded labor cost when supplied. Simple payback divides the one-time setup cost by monthly labor savings after monthly tool costs. It assumes those hours translate into actual savings.</div>
 <footer class="footer"><span>Built by Hirro Kuizon · deterministic scenario logic</span><span>Transparent assumptions · no hidden AI model</span></footer>
 </div>
 
@@ -66,7 +66,7 @@ ops:'Automate one low-risk handoff or reminder. Track cycle time, missed tasks, 
 };
 let last='';
 function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
-function num(id,optional=false){const v=document.getElementById(id).value.trim();if(optional&&v==='')return null;const n=Number(v);if(!Number.isFinite(n)||n<0)throw new Error('Use valid non-negative numeric inputs.');return n}
+function num(id,optional=false){const v=document.getElementById(id).value.trim();if(v===''){if(optional)return null;throw new Error('Enter the required values, including any zero costs.')}const n=Number(v);if(!Number.isFinite(n)||n<0)throw new Error('Use valid non-negative numeric inputs.');return n}
 function run(){
  try{
   const revenue=num('revenue'),team=num('team'),hours=num('hours'),labor=num('labor',true),setup=num('setup'),monthly=num('monthly'),base=num('base');
@@ -81,8 +81,13 @@ function run(){
   document.getElementById('headlineNote').textContent=money(rows[1].capacity)+' capacity value proxy; this is not forecast revenue.';
   document.getElementById('scenarios').innerHTML=rows.map(x=>`<div class="scenario"><b>${x.name} · ${x.rate.toFixed(0)}% recovery</b><strong>${x.recovered.toLocaleString('en-PH',{maximumFractionDigits:1})} hrs</strong><span>Capacity value: ${money(x.capacity)}</span><span>Direct labor savings: ${x.direct===null?'not estimated':money(x.direct)}</span></div>`).join('');
   document.getElementById('proxy').textContent=money(proxy)+'/hr';document.getElementById('runCost').textContent=money(runCost);document.getElementById('firstCost').textContent=money(firstCost);
+  // First-year cost is a separate budget figure. Only setup is paid up front.
   let pay='Not estimated';
-  if(labor!==null&&rows[1].direct>0){const netAnnual=rows[1].direct-runCost;if(netAnnual>0){pay=(firstCost/(rows[1].direct/12-monthly)).toFixed(1)+' months';}else pay='No positive direct-savings case';}
+  if (labor !== null) {
+    const netMonthly = rows[1].direct / 12 - monthly;
+    pay = netMonthly > 0 ? (setup / netMonthly).toFixed(1) + ' months'
+                         : 'No positive direct-savings case';
+  }
   document.getElementById('payback').textContent=pay;
   const interpret=labor===null
    ?'You have modeled recovered capacity but not direct cash savings. Treat the result as a workload hypothesis: the hours only create value if the team can redeploy them into useful work.'
@@ -90,9 +95,9 @@ function run(){
   document.getElementById('interpret').textContent=interpret;document.getElementById('experiment').textContent=EXP[document.getElementById('bottleneck').value];
   last='Automation Value Model\nBase recovery: '+base+'%\nAnnual hours recovered: '+rows[1].recovered.toFixed(1)+'\nCapacity value proxy: '+money(rows[1].capacity)+'\nDirect labor savings: '+(rows[1].direct===null?'not estimated':money(rows[1].direct))+'\nFirst-year automation cost: '+money(firstCost)+'\nPayback: '+pay+'\n\nInterpretation: '+interpret+'\nExperiment: '+EXP[document.getElementById('bottleneck').value];
   document.getElementById('empty').style.display='none';document.getElementById('result').style.display='block';
- }catch(e){alert(e.message)}
+ }catch(e){resetView();alert(e.message)}
 }
 function copySummary(){if(!last)return;navigator.clipboard.writeText(last).then(()=>alert('Executive summary copied.')).catch(()=>alert('Copy unavailable in this browser.'))}
-function resetView(){document.getElementById('result').style.display='none';document.getElementById('empty').style.display='grid'}
+function resetView(){last='';document.getElementById('result').style.display='none';document.getElementById('empty').style.display='grid'}
 </script>
 </body></html>

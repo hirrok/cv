@@ -1,4 +1,4 @@
-/* R04 deterministic state and navigation tests. No DOM rendering claimed. */
+/* Workshop deterministic state and navigation tests. No DOM rendering claimed. */
 const assert=require('node:assert/strict');
 const {initial,transition,legacyTarget,stationIndex,limits,JOURNAL,CAREER,CASES,SYSTEMS}=require('./workshop.js');
 let s=initial();
@@ -43,7 +43,7 @@ const html=()=>ids['object-content'].innerHTML;
 const action=a=>{const b=new E({action:a});b.closest=()=>b;ids.inspector.fire('click',{target:b});}
 const trigger=k=>{const b=objects.find(o=>o.dataset.object===k);let prevented=false;b.fire('click',{preventDefault:()=>prevented=true});assert.equal(prevented,true);assert.equal(ids.inspector.open,true);assert.equal(focused,ids.close);assert.match(html(),/id="object-title"/);return b}
 let b=trigger('journal');action('journal-next');assert.match(html(),/Time is worth protecting/);ids.inspector.close();assert.equal(focused,b);b=trigger('journal');action('journal-next');action('journal-next');assert.match(html(),/Listen on Apple Podcasts/);ids.inspector.close();
-b=trigger('cv');action('cv-next');assert.match(html(),/2023–present/);ids.inspector.close();
+b=trigger('cv');action('cv-next');assert.match(html(),/2023\s*–\s*present/);ids.inspector.close();
 b=trigger('work');assert.match(html(),/NVIDIA GeForce Philippines/);assert.match(html(),/Vertux, ASUS ROG and MSI/);assert.match(html(),/224.5K/);assert.match(html(),/case-picker/);assert.match(html(),/physical-trigger/);action('work-next');assert.match(html(),/RECON Plumbing NSW/);
 ids['object-content'].fire('change',{target:{id:'case-picker',value:'2'}});assert.match(html(),/pwede-pala-02-cover.webp/);action('projector');assert.match(html(),/Projection \/ documented work/);assert.match(html(),/<video controls playsinline muted preload="none"/);assert.match(html(),/kt02-excerpt.mp4/);action('work-next');assert.match(html(),/Independent AI systems operations/);action('work-next');assert.match(html(),/Podcast production support/);ids.inspector.close();
 b=trigger('lab');assert.match(html(),/Growth Operations Command Center/);assert.match(html(),/Full systems lab/);action('power');assert.match(html(),/LOCAL CONTROL PANEL/);action('gate-next');assert.match(html(),/PREPARED/);action('gate-next');assert.match(html(),/APPROVED/);action('gate-next');assert.match(html(),/SIMULATED RELEASE/);ids.inspector.close();
@@ -70,17 +70,32 @@ console.log('PASS: native fixed popup and close links, no visible discovery labe
 assert.equal(limits.cv,7);assert.equal(limits.work,5);
 assert.equal(transition(initial(),'work-pick-2').work,2);
 assert.equal(transition(initial(),'work-pick-999').work,4);
-for(const c of CAREER){assert.ok(markup.includes(c.title));assert.ok(markup.includes(c.body));}
-for(const c of CASES){assert.ok(markup.includes(c.title));assert.ok(markup.includes(c.body));assert.ok(markup.includes(c.note));for(const [value,label] of c.metrics){assert.ok(markup.includes(value));assert.ok(markup.includes(label));}}
+// Compare the text in each native record with the equivalent enhanced record.
+// The native version uses a different heading depth and lays out all cases together.
+const prose = raw => raw.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+function record(name) {
+  const section = markup.split('id="inspect-'+name+'"')[1].split('</section>')[0];
+  return prose(section);
+}
+const career = record('cv');
+const cases = record('work');
+for (const entry of CAREER) {
+  for (const field of [entry.title, entry.body])
+    assert.ok(career.includes(prose(field)), 'Career mismatch for ' + entry.title);
+}
+for (const entry of CASES) {
+  for (const field of [entry.title, entry.meta, entry.body, entry.note, ...entry.metrics.flat()])
+    assert.ok(cases.includes(prose(field)), 'Case mismatch for ' + entry.title + ' / ' + field);
+}
 for(const [title,url,desc] of SYSTEMS){assert.ok(markup.includes(title));assert.ok(markup.includes(url));assert.ok(markup.includes(desc));}
-assert.match(markup,/class="fast-link" href="classic.html">Portfolio/);
+assert.match(markup,/class="fast-link" href="classic.html">Classic/);
 assert.match(markup,/class="fast-link" href="cv.html">CV/);
 assert.match(markup,/class="fast-link" href="classic.html#contact">Contact/);
-assert.match(markup,/name="robots" content="noindex,nofollow"/);
-console.log('PASS: seven career pages, five cases, four systems, identical native-popup evidence, bounded case selection, direct routes, publication guard.');
+assert.match(markup,/name="robots" content="index,follow"/);
+console.log('PASS: seven career pages, five cases, four systems, matching native record text, bounded case selection, direct routes, public indexing.');
 
 assert.doesNotMatch(markup,/Living Komiks|K-TALYER Episode 02/);
 assert.match(markup,/Kuizonimations · Pwede Pala · Episode 02/);
 assert.equal(CASES[2].short,"Pwede Pala");
-assert.match(CASES[2].note,/original footage unchanged/);
+assert.match(CASES[2].note,/original footage is unchanged/);
 console.log("PASS: public branding, reissued cover disclosure, original excerpt reference.");

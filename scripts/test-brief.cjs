@@ -1,0 +1,53 @@
+// Exercise the draft and copy controls without contacting a mail service.
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const markup = readFileSync(path.join(__dirname, '../work.html'), 'utf8');
+const js = readFileSync(path.join(__dirname, '../workshop/brief.js'), 'utf8');
+const options = Object.fromEntries(Array.from(markup.matchAll(/<option value="(\w+)"[^>]*>([^<]+)/g),
+  ([,value,text]) => [value,text]));
+
+async function test(topic) {
+  const nodes = new Map();
+  for (const [,id] of markup.matchAll(/\bid="([^"]+)"/g)) {
+    nodes.set(id, {
+      value: '', hidden: true,
+      addEventListener(name, handler) { this[name] = handler; },
+      focus(){}, select(){},
+      get selectedOptions() { return [{ textContent: options[this.value] }]; }
+    });
+  }
+  const get = id => nodes.get(id);
+  get('service').value = 'other';
+  const recipient = markup.match(/id="recipient" href="([^"]+)"/)[1];
+  get('recipient').getAttribute = () => recipient;
+  const navigator = {};
+  vm.runInNewContext(js, {
+    URLSearchParams, navigator, location: { search: '?service='+topic },
+    window: { addEventListener(){} }, document: { getElementById: get }
+  });
+  const chosen = options[topic] ? topic : 'other';
+  assert.equal(get('service').value, chosen);
+  assert.equal(get('composer').hidden, false);
+  get('scope').value = 'Launch • A&B + 50% #1';
+  get('timeline').value = 'April';
+  get('budget').value = 'PHP 100';
+  get('composer').input();
+  const link = new URL(get('draft').href);
+  assert.equal(link.protocol + link.pathname, recipient);
+  assert.equal(link.searchParams.get('subject'), options[chosen]);
+  const body = link.searchParams.get('body');
+  for (const id of ['scope','timeline','budget']) assert.ok(body.includes(get(id).value));
+  assert.equal(link.searchParams.size, 2);
+  await get('copy').click();
+  assert.equal(get('manual').hidden, false);
+  assert.equal(get('manual').value, body);
+  let copied;
+  navigator.clipboard = {writeText: async text => { copied = text; }};
+  await get('copy').click();
+  assert.equal(copied, body);
+  assert.equal(get('manual').hidden, true);
+}
+Promise.all([...Object.keys(options), 'unknown'].map(test))
+  .then(() => console.log('PASS: draft selection, recipient, special characters and both copy paths.'));

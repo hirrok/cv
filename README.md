@@ -35,7 +35,15 @@ From the repo root, use Node 20+ and Python 3 with lxml and Poppler utilities on
 ```sh
 node workshop/test-logic.cjs
 node scripts/test-demos.cjs
+node scripts/test-brief.cjs
 python3 scripts/check_site.py
 ```
 
-These checks cover the workshop controls, native content, public indexing, demo calculations, local destinations, and PDF text and links. Check the live download, touch and keyboard navigation, film playback, and narrow screens in a browser after deployment.
+These checks cover the workshop controls, native content, public indexing, demo calculations, inquiry drafts, local destinations, and PDF text and links. Check the live download, touch and keyboard navigation, film playback, and narrow screens in a browser after deployment.
+
+## Portfolio links
+
+- Production clients can open [the independent animation sample](production.html) directly. Keep its captioned excerpt separate from confidential work.
+- [Operations](operations.html) links the field-job case study to the workflow demo.
+- [Fractional work](fractional.html) links the community management case study and CV.
+- [Selected work](work.html) also hosts the inquiry at [#brief](work.html#brief). The three service pages preselect the relevant topic. The visitor controls sending in their email app. A plain email link and manual copy fallback remain available.

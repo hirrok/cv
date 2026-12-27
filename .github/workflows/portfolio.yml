@@ -1,0 +1,31 @@
+name: Portfolio checks
+
+'on':
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  portfolio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check workshop navigation and project briefs
+        run: |
+          node --check workshop/workshop.js
+          node --check workshop/brief.js
+          node workshop/test-logic.cjs
+          node scripts/test-brief.cjs
+      - name: Check payback and lead totals
+        run: node scripts/test-demos.cjs
+      - name: Install PDF and HTML readers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils python3-lxml
+      - name: Check CV, PDF and local links
+        run: /usr/bin/python3 scripts/check_site.py

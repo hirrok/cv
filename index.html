@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="workshop/room.css?v=R13.2">
 </head>
 <body>
-<a class="skip" href="classic.html" data-open="index">Open the portfolio index</a>
+<a class="skip" href="#inspect-index" data-open="index">Open the portfolio index</a>
 <main id="main" class="workshop" aria-label="Hirro Kuizon’s workshop">
 <h1 class="sr">Hirro Kuizon · Content, growth and AI-assisted creative production</h1>
 <p id="guide" class="sr">Select an object to inspect it. Swipe sideways or use the left and right keys to move between areas. The wall photographs open Media Lab. The brass paperweight on the drawings opens the portfolio index. Escape closes an object.</p>
@@ -19,7 +19,7 @@
 <div class="station-art">
 <a class="pin" href="cv.html" data-open="cv" style="--x:48%;--y:49.5%;--delay:.35s" aria-label="Typewriter · CV and career record"><i>Career record</i></a>
 <a class="pin" href="work.html" data-open="work" style="--x:61%;--y:70%;--delay:1.45s" aria-label="Storyboard · Selected work and case studies"><i>Selected work</i></a>
-<a class="paperweight" href="classic.html" data-open="index" aria-label="Hirro Kuizon · Portfolio index and Classic portfolio">
+<a class="paperweight" href="#inspect-index" data-open="index" aria-label="Hirro Kuizon · Portfolio index">
 <span>Hirro Kuizon<small>Portfolio index</small></span>
 <i class="pin" aria-hidden="true"></i>
 </a>
@@ -28,7 +28,7 @@
 <section id="station-2" class="place" aria-label="Systems bench">
 <div class="station-art">
 <a class="pin" href="systems-lab.html" data-open="lab" style="--x:44%;--y:39%;--delay:1.75s" aria-label="Computer · Systems Lab and demos"><i>Systems Lab</i></a>
-<a class="pin" href="classic.html#contact" data-open="contact" style="--x:54%;--y:72.5%;--delay:3.3s" aria-label="Envelope · Contact and hire me"><i>Correspondence</i></a>
+<a class="pin" href="#inspect-contact" data-open="contact" style="--x:54%;--y:72.5%;--delay:3.3s" aria-label="Envelope · Contact and hire me"><i>Correspondence</i></a>
 </div>
 </section>
 </div>
@@ -41,9 +41,14 @@
 <div class="sticky"><button id="back" class="back" type="button">Back</button><button id="dismiss" aria-label="Close and return to the workshop" type="button">×</button></div>
 <article id="object"></article>
 </dialog>
-<noscript><style>.workshop{height:auto;min-height:10rem;padding:2rem}.workshop:after,.turn,.room,.skip{display:none}.sr{position:static;clip-path:none;display:block;width:auto;height:auto;white-space:normal}#guide{display:none}h1{font:1.7rem var(--ft)}noscript{display:block;margin:2rem}noscript a{display:block;margin:1rem auto}</style>
-<p>Explore the portfolio through these direct links.</p>
-<a href="classic.html">Classic portfolio</a><a href="cv.html">Web CV</a><a href="media-lab.html">Media Lab</a><a href="case-studies/nvidia-geforce-ph.html">NVIDIA case study</a><a href="case-studies/recon-plumbing.html">RECON case study</a><a href="systems-lab.html">Systems Lab</a><a href="mailto:hirro.kuizon@gmail.com">Contact Hirro about a project or role</a><a href="journal.html">Field Journal</a><a href="work.html#brief">Prepare a brief</a></noscript>
+<noscript><style>
+.workshop{height:auto;min-height:0;padding:2rem 1rem 0;text-align:center}
+.workshop:after,.turn,.room,.skip,#guide,#inspect-index .popup-top{display:none}
+.sr{position:static;clip-path:none;width:auto;height:auto;white-space:normal}
+h1{font:1.7rem var(--ft)}
+#inspect-index{display:flex;position:static;height:auto;margin:0 auto;justify-content:center;background:none;padding:1rem;border:0}
+#inspect-index .popup-sheet{max-height:none}
+</style></noscript>
 <template id="sheet-index">
 <div class="closeup" style="--ox:0%;--oy:20%" aria-hidden="true"></div>
 <section class="spread">
@@ -57,7 +62,7 @@
 <a data-open="work" href="work.html">Selected work and case studies</a>
 <a data-open="journal" href="journal.html">Field Journal · AI Core</a>
 <a data-open="lab" href="systems-lab.html">Systems Lab</a>
-<a data-open="contact" href="classic.html#contact">Contact me</a>
+<a data-open="contact" href="#inspect-contact">Contact me</a>
 <a data-open="brief" href="work.html#brief">Hire me</a>
 </div>
 </section>
@@ -89,7 +94,7 @@
 <a href="case-studies/recon-plumbing.html">RECON Plumbing NSW</a>
 <a href="systems-lab.html" data-open="lab">Systems Lab</a>
 </div>
-<div class="links"><a href="work.html">View all work</a><a href="classic.html#contact" data-open="contact">Get in touch</a></div>
+<div class="links"><a href="work.html">View all work</a><a href="#inspect-contact" data-open="contact">Get in touch</a></div>
 </section>
 </template>
 <template id="sheet-media">
@@ -175,16 +180,36 @@
 </section>
 </template>
 <div class="fallback-records" aria-label="Workshop object records">
+<section class="fallback-object" id="inspect-index" aria-label="Portfolio index" tabindex="-1">
+  <article class="popup-sheet">
+    <div class="popup-top"><a class="popup-close" href="#station-1" aria-label="Close document">×</a></div>
+    <div class="popup-paper">
+      <h2>Portfolio index</h2>
+      <div class="rows">
+        <a href="cv.html">Read my CV</a>
+        <a href="media-lab.html">Media Lab</a>
+        <a href="work.html">Selected work and case studies</a>
+        <a href="case-studies/nvidia-geforce-ph.html">NVIDIA case study</a>
+        <a href="case-studies/recon-plumbing.html">RECON case study</a>
+        <a href="journal.html">Field Journal</a>
+        <a href="systems-lab.html">Systems Lab</a>
+        <a href="mailto:hirro.kuizon@gmail.com">Contact Hirro about a project or role</a>
+        <a href="work.html#brief">Prepare a brief</a>
+        <a href="classic.html">Classic portfolio</a>
+      </div>
+    </div>
+  </article>
+</section>
 <section class="fallback-object" id="inspect-journal" aria-label="Object record"><article class="popup-sheet"><div class="popup-top"><a class="popup-close" href="#station-0" aria-label="Close document">×</a></div><div class="popup-paper"><h2>How do you check a grip in AI video previsualization?</h2><p>Pause on the first frame where the cup clears the table. Check which fingers support it, then follow those contact points through the lift from a second camera angle.</p><p>My favorite frame in a coffee test is the one where a sliver of daylight appears under the cup. A frame earlier, the table could still be doing all the work.</p><p><a href="journal/ai-video-previsualization.html">Read the full note →</a></p>
 <hr class="typed-divider"><h3>Where does human review fit in AI workflow automation?</h3><p>Put human review between the draft and the send button. Give the reviewer the original request, the proposed reply and a clear way to hold it for changes.</p><p>Maya’s request scores 90 out of 100 in my workflow demo. I’d still pause before writing back. Her message leaves out a date.</p><p><a href="journal/ai-workflow-automation.html">Read the full note →</a></p>
 <hr class="typed-divider"><h3>How do you test AI-generated navigation on an iPhone?</h3><p>Tap every control on the phone and record where it leads. Then count how many controls reach each destination. A list of working links alone can hide a duplicate.</p><p>In an early version of this workshop, two glowing dots opened Media Lab. One was on the wall photographs. The other looked like it belonged to the coffee cup.</p><p><a href="journal/ai-generated-navigation.html">Read the full note →</a></p></div></article></section>
 <section class="fallback-object" id="inspect-cv" aria-label="Object record"><article class="popup-sheet"><div class="popup-top"><a class="popup-close" href="#station-1" aria-label="Close document">×</a></div><div class="popup-paper"><h2>Hirro Mac Joseph Kuizon</h2><p>Content, growth &amp; AI-assisted creative production</p><p>Philippines · Remote · Part-time, contract and fractional engagements</p><p>Six years supporting NVIDIA GeForce Philippines through First Tier Brands. I turn business knowledge into content, communities and repeatable operations, from research and production through review, publishing and measurement.</p><h3>What I can own</h3><ul><li>Editorial planning, briefs, community programs and creator coordination.</li><li>Campaign tracking, approvals, website updates and performance reporting.</li><li>AI-assisted production workflows, source verification, quality assurance and human approval before release.</li></ul><hr class="typed-divider"><h3>2023 – present</h3><p><strong>Independent digital marketing, content and AI-assisted production</strong></p><p>Client and independent work: SEO content, reporting, website maintenance, media production and AI-assisted operating workflows.</p><ul><li>Commercial AI-assisted video production, 2026 (ongoing): creative lead and workflow engineer, coordinating production workflows and creative quality assurance. Client confidential.</li><li>RECON Plumbing NSW, March 2025 – June 2026: connected field-job knowledge with useful web content, search analysis and owner reporting.</li><li>Podcast production support, 2025: long-form editing and repurposing with Descript; audio mastering with Auphonic.</li><li>Independent AI systems work, 2026: research, production, web publishing, QA, analytics and recurring monitoring with human review at release.</li></ul><hr class="typed-divider"><h3>2023 – 2024</h3><p><strong>Virtual Assistant — AML Compliance</strong></p><p>Remote administrative and documentation support for cryptocurrency-related compliance audits.</p><hr class="typed-divider"><h3>June 2017 – 2023</h3><p><strong>NVIDIA GeForce Philippines</strong> · Social Media &amp; Community Manager, contracted via First Tier Brands.</p><p>Community and editorial programs, UGC, contributor rewards, seasonal activations and product-launch discussions. Coordinated influencer relationships, agency discussions, product seeding, publishing approvals and post-campaign reporting.</p><p>Supported TNC Dayo Series partner onboarding and field execution with Vertux, ASUS ROG and MSI across relevant event legs. Prepared monthly performance reports and quarterly KPI proposals for agency and NVIDIA stakeholder review.</p><p><a href="case-studies/nvidia-geforce-ph.html">Documented NVIDIA case study →</a></p><hr class="typed-divider"><h3>2013 – June 2017</h3><p><strong>Rumble Royale</strong> · Co-founder &amp; Marketing Head.</p><p>Co-founded a Philippine gaming community and led marketing, content, community development and partner acquisition during its founding community and events period.</p><p>Related coverage: <a href="https://esports.inquirer.net/11989/watch-the-world-championship-finals-of-league-of-legends-at-sm-north-edsa-on-halloween">2015 Worlds viewing party — Inquirer Esports</a> · <a href="https://www.facebook.com/PotatoTornadoYuuko/posts/saving-the-best-event-post-for-last-huwaaaw-xdokay-so-lemme-get-this-straighti-t/682101621942128/">2016 event recap — Yuuko Ishikawa</a>.</p><hr class="typed-divider"><h3>Selected work · 2016</h3><p><strong>ImagineOT / Imagine Therapies</strong> · Website &amp; marketing support.</p><p>Coordinated website content and brand assets with the team and supported WordPress-related work.</p><hr class="typed-divider"><h3>Capabilities &amp; tools</h3><p><strong>Content &amp; growth:</strong> editorial planning, community programs, creator coordination, SEO, campaign reporting and website maintenance.</p><p><strong>AI systems:</strong> agent-assisted research and production, workflow architecture, QA gates, web publishing, recurring monitoring, lightweight web tools, Google Apps Script, HTML/CSS and GitHub Pages.</p><p><strong>Production:</strong> podcast support, media editing, content repurposing, publishing workflows, Descript, Auphonic, Adobe Express and Canva.</p><p><a href="cv.html">Complete CV</a> · <a href="Hirro-Kuizon-Content-SEO-AI-Ops-CV-2026.pdf">CV PDF</a></p></div></article></section>
 <section class="fallback-object" id="inspect-work" aria-label="Object record"><article class="popup-sheet"><div class="popup-top"><a class="popup-close" href="#station-1" aria-label="Close document">×</a></div><div class="popup-paper"><h2>NVIDIA GeForce Philippines</h2><p class="meta">Social Media &amp; Community Manager · June 2017 – 2023 · via First Tier Brands</p><dl class="typed-metrics"><div><dt>Facebook audience</dt><dd>51K → 224.5K</dd></div><div><dt>Community members</dt><dd>30K → 135K</dd></div><div><dt>Instagram audience</dt><dd>22K</dd></div></dl><p>Managed social and community programs, creator relationships, product seeding, local campaigns and reporting.</p><ul><li>Coordinated partner onboarding for the TNC Dayo Series, including Vertux, ASUS ROG and MSI across relevant event legs.</li><li>Executed on-location community broadcasts and product-launch discussions; handed off ongoing creator-seeding work.</li><li>Prepared performance reports and quarterly KPIs for agency and NVIDIA stakeholder review.</li></ul><p>Related coverage: <a href="https://www.youtube.com/watch?v=lvDoEevZUSg">GeForce demo — Orange Magazine TV</a> · <a href="https://www.facebook.com/groups/GeForceCommunityPH/posts/5255547787881732/">12 Gifts of Christmas — Facebook community post</a>.</p><p class="meta">Reported channel growth during my tenure; figures are not independently audited or solely attributable to my work. Linked coverage is third-party.</p><p><a href="case-studies/nvidia-geforce-ph.html">Read the NVIDIA case study →</a></p><hr class="typed-divider"><h3>RECON Plumbing NSW</h3><p class="meta">Growth &amp; content operations · March 2025 – June 2026</p><dl class="typed-metrics"><div><dt>Search clicks</dt><dd>639</dd></div><div><dt>Search impressions</dt><dd>47,814</dd></div><div><dt>Click-through rate</dt><dd>1.34%</dd></div></dl><p>Connected completed field jobs with useful website content, search analysis and owner reporting for a commercial plumbing business in Sydney.</p><p>Field capture · Editorial planning · Search reporting.</p><p class="meta">Historical Search Console data compiled in June 2026. These figures do not measure attributable revenue.</p><p><a href="case-studies/recon-plumbing.html">Read the RECON case study →</a></p><hr class="typed-divider"><h3>Silent office animation</h3><p class="meta">Media Lab · Independent short</p><p>An independent animated story about preserving institutional knowledge when an experienced employee retires.</p><video id="fallback-film" controls playsinline muted preload="none" poster="workshop/office-scene.jpg" src="workshop/kt02-excerpt.mp4" aria-label="Silent English-subtitled animation excerpt"></video><p class="meta">20-second silent excerpt with English subtitles. The original footage is unchanged.</p><p><a href="production.html">Open the film page →</a></p><hr class="typed-divider"><h3>Independent AI systems operations</h3><p class="meta">2026 · Independent operator-built workflows</p><p>Built and operated AI-assisted workflows for research, scripting, media production, web publishing, QA, analytics and recurring operational work.</p><ul><li>Structured multi-stage workflows from research through production, scheduling and post-publication measurement.</li><li>Used agents and code-assisted tooling to update web properties, produce operational artifacts and reduce repetitive work.</li><li>Retained human approval at consequential release points; used automation for reversible research, transformation, checking and monitoring.</li></ul><p class="meta">Independent work rather than a client engagement. The systems demonstrations use fictional data.</p><p><a href="systems-lab.html">Explore systems demonstrations →</a></p><hr class="typed-divider"><h3>Podcast production support</h3><p class="meta">Selected freelance work · 2025</p><p>Supported podcast production and media editing with Descript for editing and repurposing long-form content, and Auphonic for audio mastering.</p><p class="meta">Client production work, separate from my personal Ibig Sabihin podcast. Samples are withheld for confidentiality.</p><p><a href="cv.html">Read the full CV →</a></p></div></article></section>
 <section class="fallback-object" id="inspect-lab" aria-label="Object record"><article class="popup-sheet"><div class="popup-top"><a class="popup-close" href="#station-2" aria-label="Close document">×</a></div><div class="popup-paper"><h2>Selected systems</h2><h3><a href="growth-operations-command-center.html">Growth Operations Command Center</a></h3><p>Run a fictional operating week across leads, content, approvals, machine-prepared drafts and a human decision log — no external AI dependency.</p><hr class="typed-divider"><h3><a href="opportunity-intelligence.html">Opportunity Intelligence</a></h3><p>Turn observable business conditions into a transparent priority map across six operating dimensions.</p><hr class="typed-divider"><h3><a href="roi-estimator.html">Automation Value Model</a></h3><p>Compare low, base and high recovery assumptions, separating capacity value, savings and operating cost.</p><hr class="typed-divider"><h3><a href="automation-workflow-trace.html">Automation Workflow Trace</a></h3><p>Trace a simulated lead through intake, normalization, scoring, failure handling and an explicit human release gate.</p><p><a href="systems-lab.html">Full systems lab &amp; archived experiments →</a></p><p class="meta">Archived experiments: Lead Qualifier and Content Pillar Architect have live AI calls disabled; Business Scorecard is rule-based.</p></div></article></section>
-<section class="fallback-object" id="inspect-contact" aria-label="Object record"><article class="popup-sheet"><div class="popup-top"><a class="popup-close" href="#station-2" aria-label="Close document">×</a></div><div class="popup-paper"><h2>Hirro Kuizon</h2><p>Content, growth &amp; AI-assisted creative production · Philippines · Remote · Part-time, contract and fractional engagements.</p><p><a href="mailto:hirro.kuizon@gmail.com">hirro.kuizon@gmail.com</a> · <a href="https://www.linkedin.com/in/ngirro/">LinkedIn</a> · <a href="cv.html">Read CV →</a></p></div></article></section>
+<section class="fallback-object" id="inspect-contact" aria-label="Contact Hirro" tabindex="-1"><article class="popup-sheet"><div class="popup-top"><a class="popup-close" href="#station-2" aria-label="Close document">×</a></div><div class="popup-paper"><h2>Hirro Kuizon</h2><p>Content, growth &amp; AI-assisted creative production · Philippines · Remote · Part-time, contract and fractional engagements.</p><p><a href="mailto:hirro.kuizon@gmail.com">hirro.kuizon@gmail.com</a> · <a href="https://www.linkedin.com/in/ngirro/">LinkedIn</a> · <a href="cv.html">Read CV →</a></p><p><a href="work.html#brief">Prepare a brief →</a></p></div></article></section>
 </div><div class="legacy-anchors sr-only" aria-hidden="true"><span id="case-studies"></span><span id="work"></span><span id="nvidia"></span><span id="experience"></span><span id="tools"></span><span id="contact"></span></div>
 <dialog id="inspector" aria-labelledby="object-title"><div class="inspection-top"><span id="object-type" class="sr-only"></span><button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="false" aria-label="Enable optional workshop sounds">Sound off</button><button id="close" aria-label="Close object inspection">×</button></div><div id="object-content"></div></dialog>
-<script src="workshop/workshop.js?v=R13" defer></script>
+<script src="workshop/workshop.js?v=R13.3" defer></script>
 <script src="workshop/room.js?v=R12" defer></script>
 </body>
 </html>

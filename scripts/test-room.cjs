@@ -108,7 +108,7 @@ function follow(page, path = 'work.html', shouldOpen = true, extra = {}) {
   }
   return target;
 }
-const plate = follow('index', 'classic.html');
+const plate = follow('index', '#inspect-index');
 assert.ok(get('back').disabled);
 assert.equal(document.fire('keydown', {key: 'ArrowRight'}), false);
 inspector.scrollTop = 80;
@@ -147,10 +147,14 @@ follow('brief', path);
 assert.equal(get('scope').value, scope);
 get('dismiss').click();
 follow('work', 'work.html', false, {ctrlKey: true});
+follow('index', '#inspect-index', false, {metaKey: true});
+follow('contact', '#inspect-contact', false, {ctrlKey: true});
 inspector.showModal = () => { throw Error('unsupported dialog'); };
 follow('work', 'work.html', false);
+follow('index', '#inspect-index', false);
 inspector.showModal = undefined;
 follow('work', 'work.html', false);
+follow('contact', '#inspect-contact', false);
 wide.matches = true;
 window.fire('pageshow');
 assert.equal(room.scrollLeft, 0);

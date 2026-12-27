@@ -30,7 +30,7 @@ To rebuild the PDF, install ReportLab, lxml and Liberation Sans. Set `CV_FONT_DI
 
 ## Release checks
 
-From the repo root, use Node 20+ and Python 3 with lxml and Poppler utilities on the path.
+The read-only [Portfolio checks](.github/workflows/portfolio.yml) workflow runs on pull requests to `main`. Run the same tests from the repo root with Node 20+, Python 3, lxml and Poppler utilities.
 
 ```sh
 node workshop/test-logic.cjs

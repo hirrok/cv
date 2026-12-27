@@ -95,6 +95,16 @@ for i, items in enumerate([['journal','media'], ['cv','work','index'], ['lab','c
     panel = home.xpath(f"//section[@id='station-{i}']//div[@class='station-art']//a/@data-open")
     assert panel == items, (i, panel)
 assert home.xpath("//main//a[@data-open='media' and contains(@aria-label,'Wall photographs')]")
+# The camera is the sole external scene link. It bypasses the workshop dialogs.
+camera, = home.xpath("//main//a[not(@data-open)]")
+assert camera.xpath("ancestor::section[@id='station-0']")
+assert {"slr", "pin"} <= set(camera.get("class", "").split())
+assert "YouTube" in camera.get("aria-label", "") and "@orrihirro" in camera.get("aria-label", "")
+channel = urlsplit(camera.get("href"))
+assert (channel.scheme, channel.netloc, channel.path) == ("https", "youtube.com", "/@orrihirro")
+assert camera.get("target") == "_blank" and "noopener" in camera.get("rel", "").split()
+assert camera.get("href") in home.xpath("//*[@id='inspect-index']//a/@href")
+print("PASS: one direct YouTube link on the archive SLR and a matching fallback.")
 for page, url in routes.items():
     link, = home.xpath(f"//main//a[@data-open='{page}' and @href='{url}' and @aria-label]")
     # Every clickable object gets one visible marker, including the engraved index.

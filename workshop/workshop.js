@@ -1,9 +1,21 @@
 (()=>{'use strict';
 const JOURNAL=[
- {title:'Make the work workable.',body:'<p>From the Philippines, I work where content, community, production and practical systems meet. The job is to turn ideas into something a lean team can actually use.</p><p>Research → production → quality assurance → publishing → measurement.</p>'},
- {title:'Time is worth protecting.',body:'<p>My working principles: curiosity, discipline and independence. Automate repetitive, reversible work; keep human judgment at decisions with consequences.</p><p>Technology should return time and attention to people, not consume them.</p>'},
- {title:'Built across small teams.',body:'<p>Community building, digital marketing and independent production taught me that useful systems need to survive contact with real work.</p><p>Remote, part-time and fractional engagements.</p><a href="classic.html">Explore the classic portfolio →</a>'},
- {title:'Ibig Sabihin.',body:'<p>A personal storytelling and conversation podcast in Filipino and English, hosted by Hirro Kuizon.</p><p>Featured episode: a reflection on trading the campfire for the phone screen.</p><a href="https://podcasts.apple.com/au/podcast/ibig-sabihin/id1696273985">Listen on Apple Podcasts ↗</a>'}
+  {
+    "title": "Ibig Sabihin",
+    "body": "<p><em>How much of a story fits in <span lang=\"fil\">“wala”</span>?</em></p>\n<p>Picture this. A friend is halfway through a story when your phone lights up. You glance down. By the time you look up, your friend has stopped talking.</p>\n<p lang=\"fil\">“Teka, ano nga ulit ’yung sinasabi mo?”</p>\n<p lang=\"fil\">“Wala. Mamaya na lang.”</p>\n<p><i>Nothing. Maybe later.</i> A second ago, there was a whole story.</p>"
+  },
+  {
+    "title": "Around the fire",
+    "body": "<p>I host <i lang=\"fil\">Ibig Sabihin</i>, a podcast of personal essays and conversations in Filipino and English. Two episodes come to mind when I think about that unfinished story.</p>\n<p>In <cite>We Have Traded The Campfire For The Phone Screen</cite>, I ask what changes when we each have a little fire of our own. We can sit shoulder to shoulder and spend the evening looking at entirely different things.</p>\n<p>Listen at <strong>15:23</strong> for the pull of the feed. At <strong>24:25</strong>, the question changes. What can a shared ritual do for a group of people?</p>\n<p><a href=\"https://podcasts.apple.com/ph/podcast/we-have-traded-the-campfire-for-the-phone-screen/id1696273985?i=1000687277584\">Listen to the campfire episode ↗</a></p>"
+  },
+  {
+    "title": "An old LAN party",
+    "body": "<p>I met Andy Valero at a League of Legends LAN party. Years later, we sat down for a conversation about his journey from Tondo to the U.S. Army.</p>\n<p>That first detail complicates my little campfire story. Andy and I met because of a screen. Put a few computers in the same room and suddenly you have a reason to pull up a chair beside someone you’ve never met.</p>\n<p><a href=\"https://podcasts.apple.com/ph/podcast/ibig-sabihin-podcast-kasama-si-andy-valero-us-army/id1696273985?i=1000637603661\">Listen to the conversation with Andy ↗</a></p>"
+  },
+  {
+    "title": "Where were we?",
+    "body": "<p>There’s a difference between asking someone to repeat a story and giving them a place to pick it back up.</p>\n<p lang=\"fil\">“Sabi mo, pagdating mo sa bahay, bukas na ’yung pinto. Tapos?”</p>\n<p><i>You said the door was already open when you got home. What happened next?</i></p>\n<p>That’s the part I’d like to get right behind a microphone, too. Remember the last detail. Give it back. Leave a little room for the answer.</p>\n<p><a href=\"https://podcasts.apple.com/ph/podcast/ibig-sabihin/id1696273985\">Listen on Apple Podcasts ↗</a></p>"
+  }
 ];
 const CAREER=[
  {
@@ -152,6 +164,7 @@ const $=id=>document.getElementById(id);
 const redirect=legacyTarget(location.hash);if(redirect){location.replace(redirect);return;}
 addEventListener('hashchange',()=>{const target=legacyTarget(location.hash);if(target)location.replace(target)});
 const dialog=$('inspector'),content=$('object-content');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let state=initial(),key=null,lastFocus=null,paperDrag=null,suppressActionClick=false,soundEnabled=false,audioContext=null;
 // Procedural, non-musical sound effects. No asset or network requests. Only user opt-in starts audio.
 function sfx(action){if(!soundEnabled)return;try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audioContext=audioContext||new Audio();const ctx=audioContext;if(ctx.state==='suspended')ctx.resume().catch(()=>{});const t=ctx.currentTime;const g=ctx.createGain();g.connect(ctx.destination);const paper=/journal|work-|envelope/.test(action);const type=/cv-/.test(action);const dur=paper?.13:type?.045:.17;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(paper?.055:.075,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);if(paper||type){const b=ctx.createBuffer(1,Math.max(1,Math.floor(ctx.sampleRate*dur)),ctx.sampleRate),samples=b.getChannelData(0);for(let i=0;i<samples.length;i++)samples[i]=(Math.random()*2-1)*Math.pow(1-i/samples.length,2);const src=ctx.createBufferSource();src.buffer=b;const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=type?1300:650;filter.Q.value=.65;src.connect(filter);filter.connect(g);src.start(t);src.stop(t+dur)}else{const o=ctx.createOscillator();o.type='triangle';o.frequency.setValueAtTime(action==='projector'?75:180,t);o.frequency.exponentialRampToValueAtTime(action==='projector'?62:92,t+dur);o.connect(g);o.start(t);o.stop(t+dur)}}catch{/* unsupported audio does not block interaction */}}
@@ -166,10 +179,26 @@ if(name==='projector')overlay='<div class="projector-screen"><strong>'+CASES[sta
 if(name==='contact'&&state.envelope)overlay='<div class="envelope-card"><strong>HIRRO KUIZON</strong><small>Content &amp; creative production</small></div>';
 return '<div class="object-view '+name+'"><button type="button" class="object-photo physical-trigger" data-action="'+action+'" aria-label="'+label+'"'+(disabled?' disabled':'')+'><span aria-hidden="true" class="object-square">'+overlay.replaceAll('<div','<span').replaceAll('</div>','</span>')+'</span><span class="object-verb">'+label+'</span></button></div>'}
 function controlsFor(k){return '<div class="paper-controls">'+btn(k+'-prev','← Previous',state[k]===0)+'<span class="meta">'+(state[k]+1)+' / '+limits[k]+'</span>'+btn(k+'-next','Next →',state[k]===limits[k]-1)+'</div>'}
-function paper(k,entry){return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">'+(k==='journal'?'Field journal':'Career record')+'</h2><article class="paper-document '+(k==='journal'?'journal-paper':'type-paper')+'" id="physical-paper"><button class="drag-strip" data-drag="'+k+'" data-action="'+k+'-next" '+(state[k]===limits[k]-1?'aria-label="Drag left or right to change page"':'aria-label="Drag to turn page or tap for next page"')+'>↔ Drag to '+(k==='cv'?'feed the paper':'turn the page')+'</button><h3>'+entry.title+'</h3>'+entry.body+'</article>'+controlsFor(k)+(k==='cv'?'<p><a href="cv.html">Complete CV →</a> · <a href="Hirro-Kuizon-Content-SEO-AI-Ops-CV-2026.pdf" download>PDF</a></p>':'')+'</div>'}
+function turnControl(k){
+ const last=state[k]===limits[k]-1;
+ const action=last?'prev':'next';
+ const noun=k==='work'?'record':'page';
+ const verb={work:'change record',cv:'feed the paper',journal:'turn the page'}[k];
+ const label='Drag to '+verb+' or tap for '+(last?'previous ':'next ')+noun;
+ return '<button type="button" class="drag-strip" data-drag="'+k+'" data-action="'+k+'-'+action+'" aria-label="'+label+'">↔ Drag to '+verb+'</button>';
+}
+function paper(k,entry){
+ const journal=k==='journal';
+ const name=journal?'Field journal':'Career record';
+ const kind=journal?'journal-paper':'type-paper';
+ const links=journal?'':'<p><a href="cv.html">Complete CV →</a> · <a href="Hirro-Kuizon-Content-SEO-AI-Ops-CV-2026.pdf" download>PDF</a></p>';
+ return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">'+name+'</h2>'+
+   '<article class="paper-document '+kind+'" id="physical-paper">'+turnControl(k)+
+   '<h3>'+entry.title+'</h3>'+entry.body+'</article>'+controlsFor(k)+links+'</div>';
+}
 function caseCard(){const c=CASES[state.work];const chooser='<label class="record-picker">Choose case <select id="case-picker" aria-label="Choose case">'+CASES.map((item,i)=>'<option value="'+i+'"'+(i===state.work?' selected':'')+'>'+item.short+'</option>').join('')+'</select></label>';let metrics=c.metrics.length?'<div class="metric-grid">'+c.metrics.map(m=>'<div><strong>'+m[0]+'</strong><small>'+m[1]+'</small></div>').join('')+'</div>':'';
 const artifact=c.cover?(state.projector?'<figure class="film-proof"><video controls playsinline muted preload="none" poster="'+c.cover+'" src="'+c.video+'" aria-label="Silent 20-second English-subtitled animation excerpt"></video><figcaption>20-second silent excerpt with English subtitles.</figcaption></figure>':'<figure class="film-proof"><img src="'+c.cover+'" alt="A colleague brings a question to the woman behind the desk" loading="lazy"><figcaption>Still from the independent animation.</figcaption></figure>'):'',recordLink=c.link?'<p><a href="'+c.link+'">'+({'case-studies/nvidia-geforce-ph.html':'Read the NVIDIA case study →','case-studies/recon-plumbing.html':'Read the RECON case study →','production.html':'Open the film page →','systems-lab.html':'Explore systems demonstrations →','cv.html':'Read the full CV →'}[c.link]||'Read more →')+'</a></p>':'';
-return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">'+(state.projector?'Projection / documented work':'Case files')+ '</h2>'+chooser+'<article id="physical-paper" class="'+(state.projector?'projection':'paper-document')+'"><button class="drag-strip" data-drag="work" data-action="work-next">↔ Drag to change record</button><h3>'+c.title+'</h3><p class="meta">'+c.meta+ '</p>'+metrics+c.body+artifact+'<p class="meta">'+c.note+'</p>'+recordLink+(state.projector&&c.media?'<p><a href="'+c.media+'">Watch related public coverage ↗</a></p><p class="meta">External coverage, not presented as a film authored by Hirro.</p>':'')+'</article>'+controlsFor('work')+'</div>'}
+return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">'+(state.projector?'Projection / documented work':'Case files')+ '</h2>'+chooser+'<article id="physical-paper" class="'+(state.projector?'projection':'paper-document')+'">'+turnControl('work')+'<h3>'+c.title+'</h3><p class="meta">'+c.meta+ '</p>'+metrics+c.body+artifact+'<p class="meta">'+c.note+'</p>'+recordLink+(state.projector&&c.media?'<p><a href="'+c.media+'">Watch related public coverage ↗</a></p><p class="meta">External coverage, not presented as a film authored by Hirro.</p>':'')+'</article>'+controlsFor('work')+'</div>'}
 const gates=[
  ['STANDBY','Input: fictional campaign draft. No external services connected.','Prepare draft'],
  ['PREPARED','Machine preparation complete. Draft awaits human review.','Approve simulated review'],
@@ -188,7 +217,20 @@ if(key==='contact')body=hero('contact','envelope',state.envelope?'Close envelope
 content.innerHTML=body;
 if(focusAction){const matches=[...content.querySelectorAll('[data-action]')].filter(el=>el.dataset.action===focusAction&&!el.disabled);const next=(preferPhoto?matches.find(el=>el.classList.contains('physical-trigger')):matches.find(el=>!el.classList.contains('physical-trigger')))||matches[0];if(next)next.focus({preventScroll:true});else $('close').focus({preventScroll:true});}
 }
-function act(action,restore=true){const oldFocus=document.activeElement;const wasPhoto=oldFocus?.classList.contains('physical-trigger');state=transition(state,action);sfx(action);renderObject(restore?action:null,wasPhoto);if(action==='projector'&&state.projector&&CASES[state.work].video){requestAnimationFrame(()=>content.querySelector?.('video')?.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'}));}}
+function act(action,restore=true){
+ const oldFocus=document.activeElement;
+ const wasPhoto=oldFocus?.classList.contains('physical-trigger');
+ state=transition(state,action);sfx(action);renderObject(restore?action:null,wasPhoto);
+ if(!wasPhoto&&/^(journal|cv|work)-(next|prev)$/.test(action)){
+   const page=$('physical-paper');
+   if(page&&dialog.scrollTop>0)page.scrollIntoView({block:'start',behavior:'auto'});
+ }
+ if(action==='projector'&&state.projector&&CASES[state.work].video){
+   requestAnimationFrame(()=>content.querySelector('video')?.scrollIntoView({
+     block:'nearest',behavior:reducedMotion.matches?'auto':'smooth'
+   }));
+ }
+}
 function inspect(name,trigger){
  if(!NAMES[name]||typeof dialog.showModal!=='function')return false;
  try{key=name;lastFocus=trigger;$('object-type').textContent=NAMES[name];renderObject();if(!dialog.open)dialog.showModal();}
@@ -198,7 +240,7 @@ function inspect(name,trigger){
 // The close-ups are inserted from the room templates. Keep the native document as a fallback.
 $('inspect').addEventListener('click',e=>{
  const link=e.target.closest('[data-object]');
- if(link && inspect(link.dataset.object,link))e.preventDefault();
+ if(link&&!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&inspect(link.dataset.object,link))e.preventDefault();
 });
 $('close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{content.querySelectorAll('video').forEach(v=>v.pause());paperDrag=null;key=null;lastFocus?.focus();lastFocus=null});
 dialog.addEventListener('click',e=>{const action=e.target.closest('[data-action]');if(action&&content.contains(action)){if(!suppressActionClick)act(action.dataset.action);return;}if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});

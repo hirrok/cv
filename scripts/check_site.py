@@ -67,7 +67,12 @@ routes = {
     "work": "work.html", "contact": "classic.html#contact", "journal": "journal.html",
     "lab": "systems-lab.html"
 }
-assert set(home.xpath("//main//a/@data-open")) == set(routes)
+# A set alone cannot detect two pins for the same route.
+assert sorted(home.xpath("//main//a/@data-open")) == sorted(routes)
+for i, items in enumerate([['journal','media'], ['cv','work','index'], ['lab','contact']]):
+    panel = home.xpath(f"//section[@id='station-{i}']//div[@class='station-art']//a/@data-open")
+    assert panel == items, (i, panel)
+assert home.xpath("//main//a[@data-open='media' and contains(@aria-label,'Wall photographs')]")
 for page, url in routes.items():
     assert home.xpath(f"//main//a[@data-open='{page}' and @href='{url}' and @aria-label]"), page
     assert len(home.xpath(f"//template[@id='sheet-{page}']//h2")) == 1
@@ -101,15 +106,30 @@ for name, doc in pages.items():
     preferred = base if name == "index.html" else base + name
     public.add(preferred)
     canonicals = doc.xpath("//link[@rel='canonical']/@href")
-    if canonicals or name in ("journal.html", "journal/animation-brief.html", "media-lab.html", "production.html"):
+    if canonicals or name in ("journal.html", "journal/ibig-sabihin.html", "media-lab.html", "production.html"):
         assert canonicals == [preferred], name
 sitemap = ET.parse(root / "sitemap.xml")
 locations = [el.text for el in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
 assert sorted(locations) == sorted(public)
-article_path = 'journal/animation-brief.html'
-assert article_path in pages['journal.html'].xpath('//a/@href')
-assert article_path in pages['production.html'].xpath('//a/@href')
-assert '../production.html' in pages[article_path].xpath('//a/@href')
+article_path = 'journal/ibig-sabihin.html'
+for name in ['journal.html','index.html','work.html','media-lab.html']:
+    assert article_path in pages[name].xpath('//a/@href'), name
+old_url = 'journal/animation-brief.html'
+for name, page in pages.items():
+    assert not any(old_url in url for url in page.xpath('//@href | //@content')), name
+    assert '20-second animation brief' not in page.getroot().text_content().lower(), name
+redirect = pages[old_url]
+assert redirect.xpath('//meta[@http-equiv="refresh"]/@content') == ['0;url=../journal.html']
+assert redirect.xpath('//meta[@name="robots" and contains(@content, "noindex")]')
+assert not redirect.xpath('//article | //script')
+assert base+old_url not in locations
+assert home.xpath('//template[@id="sheet-journal"]//h2/text()') == ['Ibig Sabihin']
+assert len(pages['journal.html'].xpath('//article')) == 1
+apple = 'https://podcasts.apple.com/ph/podcast/'
+listen_urls = pages[article_path].xpath('//article//a[starts-with(@href,"'+apple+'")]/@href')
+assert len(set(listen_urls)) == 3
+assert {urlsplit(url).query for url in listen_urls} == {'i=1000687277584','i=1000637603661',''}
+assert listen_urls == home.xpath('//section[@id="inspect-journal"]//a[starts-with(@href,"'+apple+'")]/@href')
 assert 'production.html' in pages['media-lab.html'].xpath('//a/@href')
 for name, kind in [('production.html','VideoObject'),(article_path,'Article')]:
     doc = pages[name]
@@ -120,5 +140,9 @@ for name, kind in [('production.html','VideoObject'),(article_path,'Article')]:
         assert item['thumbnailUrl'] == base + film.get('poster')
     else:
         assert item['headline'] == doc.xpath('//h1/text()')[0]
-        assert item['datePublished'] == doc.xpath('//time/@datetime')[0]
+        assert item['mainEntityOfPage'] == base+article_path
+        assert item['about']['@type'] == 'PodcastSeries'
+        assert item['about']['url'] in listen_urls
+        if 'datePublished' in item:
+            assert item['datePublished'] == doc.xpath('//time/@datetime')[0]
 print(f"PASS: journal, film metadata and {len(public)} public pages in the sitemap.")

@@ -86,6 +86,8 @@ a{color:inherit;text-underline-offset:5px}
  text-shadow:0 1px #ffebae90
 }
 .paperweight small{font:10px/1.1 var(--ty);font-size:max(9px,8cqw);letter-spacing:.075em;text-transform:uppercase}
+/* Keep the marker on the lower rim, clear of both engraved lines. */
+.paperweight > .pin{--x:51%;--y:89%;--delay:2.35s;width:44px;height:44px}
 @media(hover:hover) and (pointer:fine){.paperweight:hover{filter:brightness(1.12)}}
 .paperweight:active{filter:brightness(.94)}
 .paperweight:focus-visible{outline:3px solid var(--gold);outline-offset:4px}

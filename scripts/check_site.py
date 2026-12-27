@@ -75,7 +75,9 @@ for i, items in enumerate([['journal','media'], ['cv','work','index'], ['lab','c
     assert panel == items, (i, panel)
 assert home.xpath("//main//a[@data-open='media' and contains(@aria-label,'Wall photographs')]")
 for page, url in routes.items():
-    assert home.xpath(f"//main//a[@data-open='{page}' and @href='{url}' and @aria-label]"), page
+    link, = home.xpath(f"//main//a[@data-open='{page}' and @href='{url}' and @aria-label]")
+    # Every clickable object gets one visible marker, including the engraved index.
+    assert len(link.xpath('descendant-or-self::*[contains(concat(" ", normalize-space(@class), " "), " pin ")]')) == 1, page
     assert len(home.xpath(f"//template[@id='sheet-{page}']//h2")) == 1
 index_links = home.xpath("//template[@id='sheet-index']//a/@href")
 assert set(routes.values()) | {"work.html#brief"} <= set(index_links)

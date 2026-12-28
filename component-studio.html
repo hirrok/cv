@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f5f6">
+  <title>Component Studio · HABI PAIR 64 | Hirro Kuizon</title>
+  <meta name="description" content="Explore a fictional DDR5 desktop RAM kit, try the upgrade, light a product shot and watch the 60-second film by Hirro Kuizon.">
+  <link rel="canonical" href="https://hirrok.github.io/cv/component-studio.html">
+  <meta property="og:title" content="Component Studio · HABI PAIR 64">
+  <meta property="og:image" content="https://hirrok.github.io/cv/media-lab/habi/cover.webp">
+  <link rel="stylesheet" href="media-lab/habi/studio.css?v=14.5b">
+  <script defer src="media-lab/habi/model.js?v=14.5b"></script>
+  <script defer src="media-lab/habi/optics.js?v=14.5b"></script>
+  <script defer src="media-lab/habi/studio.js?v=14.5b2"></script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M8 4.2l9 5.1"/></symbol>
+ <symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+ <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9ZM8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3"/></symbol>
+ <symbol id="cam" viewBox="0 0 24 24"><path d="M5 6h2l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 3-2Z"/><circle cx="12" cy="12.8" r="4"/></symbol>
+ <symbol id="movie" viewBox="0 0 24 24"><path d="M3 10h18v10H3zm0 0L2 6l17.8-4 1 4ZM7 5l3 3.3M13 3.6 16 7"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5 21 12 6 20.5Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="m6 18 12-12M7 6h11v11"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+ <symbol id="spin" viewBox="0 0 24 24"><path d="M9 17C-3 15 0 7 12 7s15 8 3 10M6 13l4 4-4 3"/><path d="M14 3v4"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="arrows" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+</svg>
+<header class="mast">
+ <div class="wordmark"><svg viewBox="0 0 36 34" aria-hidden="true"><path d="m1 10 17-9 17 9-17 9Z" fill="#fa6128"/><path d="m1 17 5-2.6 12 6.4 12-6.4 5 2.6-17 9Zm0 7 5-2.6 12 6.4 12-6.4 5 2.6-17 9Z" fill="#15191f"/></svg><h1>Component Studio</h1></div>
+ <a aria-label="Media Lab" class="back" href="media-lab.html"><svg><use href="#back"/></svg>Media Lab</a>
+ <button class="brief" id="ask">Request a film<svg><use href="#right"/></svg></button>
+</header>
+<main data-page="product" data-light="0">
+ <section id="stage" aria-label="HABI PAIR 64 interactive studio">
+   <div class="label">
+    <div class="brow"><span class="slashes"></span> HABI Semiconductor</div>
+    <h2 id="heading">PAIR 64</h2>
+    <p id="subtitle">2 × 32 GB <i></i> DDR5 <i></i> Desktop</p>
+   </div>
+   <button class="screening" id="watch"><span><svg><use href="#play"/></svg></span><b>Watch film</b><small>01:00</small></button>
+   <div id="viewport">
+    <div id="backdrop"></div>
+    <div id="art" tabindex="0" aria-label="HABI PAIR 64. Drag or use the arrow keys to turn the model.">
+     <img src="media-lab/habi/angles/r0.webp" alt="HABI PAIR 64, two full-length desktop memory sticks with brushed silver spreaders and orange rails." id="still" draggable="false" fetchpriority="high">
+     <canvas id="live" hidden aria-hidden="true"></canvas>
+    </div>
+   </div>
+   <div id="readout" aria-hidden="true"><span></span><span></span></div>
+   <div id="tools">
+    <button id="less" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+    <button id="more" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+    <button id="home" aria-label="Reset view"><svg><use href="#reset"/></svg></button>
+   </div>
+   <div id="product" class="panel">
+    <div class="scrub"><input id="turn" type="range" min="-180" max="180" value="0" aria-label="Rotation angle"><div class="ticks"></div></div>
+    <div class="tip"><svg><use href="#spin"/></svg><span id="turnText">Drag to rotate</span></div>
+   </div>
+   <section hidden id="layers" class="panel">
+    <div class="range"><button id="closed">32 GB</button><input id="spread" type="range" aria-label="Upgrade progress" min="0" max="36" value="0"><button id="opened">64 GB</button></div>
+    <div class="tip"><button id="replay" aria-label="Play upgrade">Replay</button><span id="layerText">Original pair installed</span></div>
+   </section>
+   <section hidden id="inside" class="panel">
+     <div id="parts" class="options" role="group" aria-label="Choose a detail"><button>Pair ID</button><button>Slots</button><button>Trade-in</button></div>
+     <p id="detail" aria-live="polite"></p><button id="estimate" hidden>Try the credit calculator <svg><use href="#right"/></svg></button>
+   </section>
+   <section hidden id="camera" class="panel">
+    <div class="row">
+     <div class="options" id="shots" role="group" aria-label="Camera angle"><button>Hero</button><button>Installed</button><button>Macro</button></div>
+     <div class="options" id="lights" role="group" aria-label="Studio lighting"><button>Softbox</button><button>Rim</button><button>Amber</button></div>
+     <button id="save"><svg><use href="#down"/></svg>Save shot</button>
+    </div>
+    <p role="status" id="saveStatus"></p>
+   </section>
+   <section hidden id="film">
+    <div class="filmControls">
+     <button id="return" aria-label="Return to product"><svg><use href="#back"/></svg> PAIR 64</button>
+     <span class="runtime">01:00</span>
+     <div class="options" id="formats" role="group" aria-label="Framing"><button>16:9</button><button>9:16</button></div>
+    </div>
+    <div class="monitor"><video id="ad" playsinline controls preload="none" poster="media-lab/habi/cover.webp" aria-label="HABI PAIR 64 commercial, with instrumental music and mechanical sounds" aria-describedby="story"></video></div>
+    <p id="story" class="sr">A matched kit replaces two 16 GB desktop RAM sticks in the same slots. Matching model numbers alone cannot ensure separate kits work together. The original sticks go into a return tray. The proposed offer gives credit equal to 40 percent of the original price for both working sticks returned within 24 months after inspection. Fictional product and offer.</p>
+    <p id="videoStatus" role="status"></p>
+   </section>
+   <noscript><p>Enable JavaScript to rotate the module, or <a href="media-lab/habi/wide.mp4">watch the film</a>.</p></noscript>
+ </section>
+ <nav aria-label="Studio views" id="views">
+   <button data-mode="product" aria-pressed="true"><svg><use href="#box"/></svg>Product</button>
+   <button data-mode="layers"><svg><use href="#stack"/></svg>Upgrade</button>
+   <button data-mode="inside"><svg><use href="#chip"/></svg>Details</button>
+   <button data-mode="camera"><svg><use href="#cam"/></svg>Camera</button>
+   <button data-mode="film"><svg><use href="#movie"/></svg>Film</button>
+ </nav>
+ <footer><span>Fictional product &amp; offer</span><span>Hirro Kuizon <i>/</i> Media Lab</span></footer>
+</main>
+<dialog id="calculator" aria-labelledby="calcHeading">
+ <div class="row"><span class="brow"><span class="slashes"></span> Trade-in concept</span><button id="endCalc" aria-label="Close calculator"><svg><use href="#close"/></svg></button></div>
+ <h2 id="calcHeading">What comes back?</h2>
+ <p class="intro">In this example, HABI credits 40% of your original kit price after both sticks pass inspection. The upgrade ships first.</p>
+ <div class="fields"><label>Price paid (₱)<input type="number" value="6000" min="0" max="10000000" step="0.01" id="paid" inputmode="decimal"></label><label>Months owned<input type="number" value="12" min="0" max="600" step="1" id="age" inputmode="numeric"></label></div>
+ <label class="pass"><input type="checkbox" id="works" checked>Both original sticks pass inspection</label>
+ <output id="amount" aria-live="polite"></output>
+ <p id="terms"></p><p class="intro">Illustrative figures only. No trade-in service or actual price quote is offered.</p>
+</dialog>
+<dialog id="shotCard" aria-labelledby="shotHeading">
+ <div class="row"><h2 id="shotHeading">Product shot</h2><button id="closeShot" aria-label="Close shot"><svg><use href="#close"/></svg></button></div>
+ <img id="shotImage" alt="Your HABI PAIR 64 product shot">
+ <div class="row"><p>1600 × 1060 · PNG</p><a id="download" class="brief" download="HABI-PAIR-64.png"><svg><use href="#down"/></svg>Download PNG</a></div>
+ <p class="hint">On a phone, you can also press and hold the image to save it.</p>
+</dialog>
+<dialog id="request" aria-labelledby="requestTitle">
+ <form id="project">
+  <div class="row"><span class="brow"><span class="slashes"></span> Production inquiry</span><button type="button" id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <h2 id="requestTitle">Your product film</h2>
+  <label for="scope">What should the viewer see?</label><textarea id="scope" rows="6" maxlength="900"></textarea>
+  <div class="fields"><label>Timing<input id="when" placeholder="Launch date" maxlength="75"></label><label>Budget<input id="budget" placeholder="Range and currency" maxlength="75"></label></div>
+  <div class="row actions"><button type="button" id="copy">Copy brief</button><a id="mail" class="brief" href="mailto:hirro.kuizon@gmail.com">Open email <svg><use href="#right"/></svg></a></div>
+  <p id="notice" role="status">Review your draft before sending. Nothing is sent here.</p>
+  <textarea id="manual" aria-label="Brief for manual copying" readonly hidden></textarea>
+ </form>
+</dialog>
+</body></html>

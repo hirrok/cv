@@ -98,3 +98,9 @@ These checks cover the workshop controls, native content, public indexing, demo 
 - [Operations](operations.html) links the field-job case study to the workflow demo.
 - [Fractional work](fractional.html) links the community management case study and CV.
 - [Selected work](work.html) also hosts the inquiry at [#brief](work.html#brief). The three service pages preselect the relevant topic. The visitor controls sending in their email app. A plain email link and manual copy fallback remain available.
+
+### R14.5b · Component Studio
+
+The direct Media Lab and the home workshop link to `component-studio.html`. HABI PAIR 64 is an original fictional dual-stick desktop DDR5 kit with an illustrative trade-in program. The product and the offer are concepts. Never present the calculator as an actual quote or a hardware compatibility checker.
+
+The page includes an interactive turntable with an image fallback, a 37-position replay of the upgrade, details and sample trade-in calculator, nine studio presets with local PNG export, a one-minute film framed for desktop and phone, and an editable production inquiry. The browser loads the selected film on demand. Run `python3 scripts/check_site.py` and check the return path, rotation, swap, credit conditions, exports and playback on a phone before release.

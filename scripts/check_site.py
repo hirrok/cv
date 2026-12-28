@@ -173,7 +173,15 @@ for page in (media, home):
     assert lab.xpath(".//*[@data-treatment]") and lab.xpath(".//footer/a[@data-open='brief']")
     assert not re.search(r'ibig[ -]sabihin|podcasts[.]apple|ml-shelf|who knows where the file|production[.]html|pilot=short|kt02-', html.tostring(lab, encoding="unicode"), re.I)
     assert lab.xpath(".//a[contains(concat(' ',normalize-space(@class),' '),' ml-next ')]/@href") == [
-        'behind-the-camera.html', 'cutting-room.html']
+        'behind-the-camera.html', 'cutting-room.html', 'component-studio.html']
+studio = pages['component-studio.html']
+assert studio.xpath('//a[@href="media-lab.html"]')
+modes = studio.xpath('//nav/button/@data-mode')
+assert modes == ['product','layers','inside','camera','film']
+assert set(modes).issubset(studio.xpath('//@id'))
+assert studio.xpath('//video[@playsinline and @controls and not(@autoplay) and @preload="none"]')
+assert studio.xpath('//dialog//a[starts-with(@href,"mailto:")]')
+subprocess.run(['node',str(root / 'scripts/test-component.cjs')],check=True)
 cutting = pages['cutting-room.html']
 assert cutting.xpath('//a[@href="media-lab.html"]')
 assert cutting.xpath('//video[@playsinline and @muted and not(@autoplay)]')

@@ -57,7 +57,7 @@ const MediaLab = (() => {
   function inquiry(params){
     if(params.get('service')!=='production')return null;
     if(params.get('pilot')==='short')return {
-      key:'media-short',label:'Media Lab · Independent short',
+      key:'media-short',label:'Independent short',
       seed:'I’d like to discuss a short animation like the office story. Please include a shot plan and a captioned cut.\n\nMy story and audience: '
     };
     if(params.get('pilot')!=='media')return null;
@@ -68,7 +68,6 @@ const MediaLab = (() => {
   function mount(root,state={}){
     const get=s=>root.querySelector(s);
     const screen=get('.ml-gate video'),cover=get('.ml-gate .ml-cover'), issue=get('.ml-issue');
-    const short=get('.ml-poster video'),runShort=get('.ml-poster button');
     const meter=get('[data-meter]'),goal=get('[data-goal]'),format=get('[data-format]');
     const offer=get('.ml-offer'),breakdown=get('.ml-breakdown'),sheet=get('[data-treatment]');
     const report=get('[data-report]'),manual=get('textarea'),send=get('.ml-send');
@@ -119,8 +118,6 @@ const MediaLab = (() => {
       meter.textContent='Try again';
     }
     function play(cut){
-      short.pause();
-      reduceShort();
       const token=++revision;
       pick(cut);
       const url=cover.getAttribute('href');
@@ -138,7 +135,7 @@ const MediaLab = (() => {
     screen.controls=false;
     screen.addEventListener('error',()=>{if(screen.error&&screen.getAttribute('src'))trouble()});
     screen.addEventListener('playing',()=>{
-      short.pause();issue.hidden=true;cover.hidden=true;
+      issue.hidden=true;cover.hidden=true;
       root.setAttribute('data-playing','');
       meter.textContent='Playing · '+cuts[current].letter;
     });
@@ -157,28 +154,9 @@ const MediaLab = (() => {
         if(key===cover)screen.focus({preventScroll:true});
       });
     }
-    const small=get('.ml-small');
-    function reduceShort(){
-      root.removeAttribute('data-portrait');
-      small.hidden=true;
-    }
-    function expandShort(){
-      root.setAttribute('data-portrait','');
-      small.hidden=false;
-    }
-    small.addEventListener('click',()=>{
-      short.pause();reduceShort();runShort.hidden=false;short.controls=false;runShort.focus();
-    });
-    short.controls=false;runShort.hidden=false;
-    runShort.addEventListener('click',()=>{
-      screen.pause();expandShort();short.controls=true;runShort.hidden=true;
-      short.play().catch(()=>{short.controls=true});
-      short.focus({preventScroll:true});reveal(short);
-    });
-    short.addEventListener('play',()=>{screen.pause();expandShort();runShort.hidden=true;short.controls=true});
     offer.querySelector('summary').addEventListener('click',()=>{
       if(!offer.open){
-        screen.pause();short.pause();
+        screen.pause();
         requestAnimationFrame(()=>offer.querySelector('summary').scrollIntoView({block:'start'}));
       }
     });

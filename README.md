@@ -8,13 +8,13 @@ Serve locally with `python -m http.server 8000`. There is no build step.
 
 The homepage uses illustrated links to the CV, case studies, Media Lab, Field Journal, Systems Lab, contact and Classic. The brass paperweight on the drawing opens the index. The archive, desk and bench support touch scrolling and keyboard movement. Direct links remain usable without a dialog. The project brief stays on the visitor’s device.
 
-The wall photographs open [Media Lab](media-lab.html) for films, podcasts and creative experiments. The [Ibig Sabihin listening guide](media-lab/ibig-sabihin.html) links to both podcast episodes. The former journal address redirects old bookmarks. Keep redirects out of the sitemap.
+The wall photographs open the [Media Lab](media-lab.html) Director’s Chair. The AM radio above the SLR opens [Ibig Sabihin on Apple Podcasts](https://podcasts.apple.com/ph/podcast/ibig-sabihin/id1696273985). The SLR opens YouTube. The [Ibig Sabihin listening guide](media-lab/ibig-sabihin.html) links to both podcast episodes. The former journal address redirects old bookmarks. Keep redirects out of the sitemap.
 
-## Media Lab · R14.2
+## Media Lab · R14.2.1
 
 The wall photographs and [Media Lab](media-lab.html) show the same player. Edit the marked projection block on the standalone page, then run `python3 scripts/sync_media.py` to update the dialog. Run `python3 scripts/check_site.py` to catch drift. The theater works on a static server without a build step.
 
-*Last Boat Home* is an original fictional ad for Tala Bay Island Ferries. Both H.264/AAC files run 15 seconds at 24 fps. The first pair of shots changes order, including the horn and paper cues. The MP4s load only on request. The office animation remains a separate muted portrait player. The podcast stays in its listening guide.
+*Last Boat Home* is an original fictional ad for Tala Bay Island Ferries. Both H.264/AAC files run 15 seconds at 24 fps. The first pair of shots changes order, including the horn and paper cues. The MP4s load only on request. The [office animation](production.html) and podcast guide keep their existing URLs for bookmarks.
 
 Choose an opening, then open **Make one for my brand**. The two openings, three goals and two delivery formats produce 12 treatments. Vertical is a proposal for a commissioned version. Both example films are landscape. Selecting **Request a quote** passes only built-in options to the inquiry. No contact information enters the URL. Visitors choose whether to send their drafts. To check all variants and distinguish their mail subjects from Systems Lab, run `node scripts/test-brief.cjs`.
 

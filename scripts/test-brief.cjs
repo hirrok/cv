@@ -70,7 +70,7 @@ for(const [cut,letter,opening] of [['ticket','A','detail'],['traveler','B','reac
 }
 Promise.all([
   ...mediaPlans,
-  test('production','short',/office story/,'Media Lab · Independent short'),
+  test('production','short',/office story/,'Independent short'),
   test('operations','short'), test('production','media&cut=toString&goal=place&format=tall'),
   test('production','media&cut=traveler&goal=__proto__&format=tall'),
   test('production','media&cut=traveler&goal=service&format=wide%20junk'),

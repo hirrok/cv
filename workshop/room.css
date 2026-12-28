@@ -50,6 +50,16 @@ a{color:inherit;text-underline-offset:5px}
 .pin:focus-visible i,.pin:focus-visible:before{opacity:1;transform:none}
 .pin:focus-visible:before{box-shadow:0 0 0 5px #f8c78644,0 0 20px 5px #ffd99888}
 @media(hover:hover) and (pointer:fine){.pin:hover{z-index:5}.pin:hover:before{transform:scale(1.22);box-shadow:0 0 0 5px #f8c78644,0 0 24px 5px #ffd998a8}.pin:hover i{opacity:1;transform:none}}
+/* The radio occupies the box shelf above the SLR. Register a small, feathered
+   detail to the 512 × 1024 artwork so the original panorama and air stay intact. */
+#station-0 .station-art:before{
+ content:"";position:absolute;pointer-events:none;left:26.5625%;top:63.4765625%;width:50%;height:25%;
+ background:url('archive-radio.webp') center/100% 100% no-repeat;
+ -webkit-mask-image:radial-gradient(closest-side,#000 77%,transparent 100%);
+ mask-image:radial-gradient(closest-side,#000 77%,transparent 100%)
+}
+.pin.radio{width:24%;height:13.5%;min-width:44px;min-height:44px;border-radius:14%}
+@media(max-height:540px){.pin.radio{height:11%}}
 /* The lens is 26.2% of the image height (twice --step) below the 65% crop
    anchor. Follow the camera diagonally up to its viewfinder if cropped. */
 .pin.slr{

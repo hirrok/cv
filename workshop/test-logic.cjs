@@ -128,10 +128,10 @@ for(const route of ['classic.html','cv.html','#inspect-index','#inspect-contact'
 assert.match(markup,/name="robots" content="index,follow"/);
 console.log('PASS: seven career pages, five cases, direct terminal, matching native record text, bounded case selection, direct routes, public indexing.');
 
-assert.match(markup,/Media Lab · Independent short/);
-assert.equal(CASES[2].short,'Media Lab');
+assert.doesNotMatch(markup,/Media Lab · Independent short/);
+assert.equal(CASES[2].short,'Office animation');
 assert.equal(CASES[2].title,'Silent office animation');
 assert.equal(CASES[2].cover,'workshop/office-scene.jpg');
 assert.match(CASES[2].note,/original footage is unchanged/);
-console.log('PASS: Media Lab title, neutral poster and original excerpt reference.');
+console.log('PASS: independent film title, neutral poster and original excerpt reference.');
 require('../scripts/test-room.cjs');

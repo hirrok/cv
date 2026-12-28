@@ -152,10 +152,19 @@ for service in ("production", "operations", "fractional"):
 film = pages["production.html"].find(".//video")
 assert film.get("src") == "workshop/kt02-excerpt.mp4"
 assert film.get("poster") == "workshop/office-scene.jpg"
-for player in home.xpath("//video"):
+subprocess.run([sys.executable, str(root / "scripts/sync_media.py"), "--check"], check=True)
+media = pages["media-lab.html"]
+for page in (media, home):
+    screen, = page.xpath("//div[@class='ml-gate']/video")
+    assert screen.get("poster") == "media-lab/mara.webp"
+    assert screen.get("preload") == "none" and not screen.get("src")
+    assert "playsinline" in screen.attrib and "autoplay" not in screen.attrib
+    assert page.xpath("//div[@class='ml-keys']/a/@href") == ["media-lab/ticket.mp4", "media-lab/traveler.mp4"]
+    assert page.xpath("//div[@class='ml-poster']/video/@src") == [film.get("src")]
+for player in home.xpath("//video[not(parent::div[@class='ml-gate'])]"):
     assert player.get("src") == film.get("src") and player.get("poster") == film.get("poster")
     assert "controls" in player.attrib and "autoplay" not in player.attrib
-assert film.get("poster") == home.find(".//video").get("poster")
+assert film.get("poster") == media.xpath("//div[@class='ml-poster']/video/@poster")[0]
 assert "controls" in film.attrib and "autoplay" not in film.attrib
 print("PASS: workshop objects, service routing and original film assets.")
 

@@ -8,6 +8,8 @@
  document.addEventListener('pointerdown',()=>{main.dataset.input='pointer'},true);
  document.addEventListener('keydown',()=>{main.dataset.input='keyboard'},true);
  let place=1,src=null,trail=[],drafts={},raf=0,topic='other';
+ const mediaState={};
+ let mediaInquiry=null;
  const fieldsFor={
    production:['Animation and video production','Story, target runtime and format'],
    operations:['Content and workflow design','Which task is slowing your team down?'],
@@ -82,12 +84,15 @@
    }
  });
  function brief(){
-   const inputs=drafts[topic]??(drafts[topic]={});
-   const [subject,question]=fieldsFor[topic];
+   const key=mediaInquiry?.key||topic;
+   const inputs=drafts[key]??(drafts[key]={scope:mediaInquiry?.seed||''});
+   const [service,question]=fieldsFor[topic];
+   const subject=mediaInquiry?mediaInquiry.label+' / '+service:service;
    byId('brief-question').textContent=question;
    const fields=['scope','timing','range'];
    function draft(){
      const lines=['Hi Hirro,',''];
+     if(mediaInquiry)lines.push(mediaInquiry.label,'');
      for(const [i,key] of fields.entries()){
        const val=byId(key).value;
        inputs[key]=val;
@@ -119,20 +124,7 @@
    heading.id='heading';heading.tabIndex=-1;
    byId('back').disabled=!trail.length;
    if(page==='brief')brief();
-   if(page==='media'){
-     const video=content.querySelector('video'), play=content.querySelector('.start');
-     video.controls=false;
-     function nativeControls(){play.hidden=true;video.controls=true}
-     play.onclick=()=>{
-       nativeControls();
-       video.play().catch(()=>{
-         if(content.contains(video)){play.hidden=false;play.focus({preventScroll:true})}
-       });
-       video.focus({preventScroll:true});
-     };
-     video.addEventListener('play',nativeControls,{once:true});
-     video.addEventListener('ended',()=>{play.hidden=false;video.controls=false});
-   }
+   if(page==='media' && typeof MediaLab!=='undefined')MediaLab.mount(content.querySelector('.ml'),mediaState);
    content.querySelectorAll('a[href^="https:"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
    if(!inspector.open)inspector.showModal();
    byId('dismiss').focus({preventScroll:true});inspector.scrollTop=0;
@@ -141,12 +133,14 @@
    const a=e.target.closest('a[data-open]');if(!a||a.dataset.open==='lab'||!byId('sheet-'+a.dataset.open))return;
    if(typeof inspector.showModal!=='function'||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
    if(a.dataset.open==='brief'){
-     const selected=new URL(a.href).searchParams.get('service');
+     const params=new URL(a.href).searchParams;
+     const selected=params.get('service');
+     mediaInquiry=typeof MediaLab==='undefined'?null:MediaLab.inquiry(params);
      topic=Object.hasOwn(fieldsFor,selected)?selected:'other';
    }
    if(inspector.open){
      if(trail.length&&trail.at(-1).n===a.dataset.open){e.preventDefault();byId('back').click();return}
-     trail.push({n:inspector.dataset.view,top:inspector.scrollTop,link:a.dataset.open});
+     trail.push({n:inspector.dataset.view,top:inspector.scrollTop,link:a.dataset.open,href:a.href});
    } else {
      // A wider portrait view can show a neighboring hotspot. Keep the arrows
      // anchored to the actual camera position when its document closes.
@@ -159,7 +153,7 @@
  byId('back').onclick=()=>{
    const prev=trail.pop();if(!prev)return;
    display(prev.n);inspector.scrollTop=prev.top;
-   const last=[...content.querySelectorAll('[data-open]')].find(a=>a.dataset.open===prev.link);
+   const last=[...content.querySelectorAll('[data-open]')].find(a=>a.dataset.open===prev.link&&a.href===prev.href);
    if(last)last.focus({preventScroll:true});
  };
  byId('dismiss').onclick=()=>inspector.close();

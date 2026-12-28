@@ -25,12 +25,13 @@
   if(code==='campaign' && topic==='fractional')prompts.fractional='Campaign goal, platforms and review period';
   if(code==='pre' && topic==='production')prompts.production='Target audience, runtime and delivery format';
   if(code==='payback' && topic==='operations')prompts.operations='Task and estimated effort';
-  const matches=Object.hasOwn(pilots,code) && pilots[code][0]===topic;
+  const media=typeof MediaLab==='undefined'?null:MediaLab.inquiry(params);
+  const matches=!!media || (Object.hasOwn(pilots,code) && pilots[code][0]===topic);
   const label=matches && Object.hasOwn(LabEvents.labels,code) ? LabEvents.labels[code] : '';
   const action=name=>{if(label && service.value===topic) LabEvents.count(code,name);};
   if(label) LabEvents.count(code,'brief');
   if (matches && !get('scope').value) {
-    let seed = pilots[code][1];
+    let seed = media?.seed || pilots[code][1];
     if(code==='payback'){
       // One tab, one navigation. Never put calculated figures in a query string.
       try{
@@ -52,11 +53,12 @@
 
   function draft() {
     const interest = service.selectedOptions[0].textContent;
-    const subject = label && service.value===topic ? 'Systems Lab · '+label+' / '+interest : interest;
+    const origin = service.value!==topic ? '' : media?.label || (label ? 'Systems Lab · '+label : '');
+    const subject = origin ? origin+' / '+interest : interest;
     const prompt = prompts[service.value];
     get('prompt').textContent = prompt;
     const lines = ['Hi Hirro,', '', 'Interest: ' + interest];
-    if(label && service.value===topic) lines.push('Systems Lab · '+label);
+    if(origin) lines.push(origin);
     for (const [id, label] of [['scope', prompt], ['timeline', 'Timing'], ['budget', 'Budget']]) {
       const value = get(id).value.trim();
       if (value) lines.push('', label, value);

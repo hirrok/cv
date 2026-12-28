@@ -1,4 +1,4 @@
-/* Media Lab • one player and treatment builder, on the shelf or on its own. */
+/* Last Boat Home player and treatment builder. The work page also uses inquiry(). */
 const MediaLab = (() => {
   'use strict';
   const cuts = {
@@ -222,4 +222,3 @@ const MediaLab = (() => {
   }
   return {mount,inquiry};
 })();
-if(document.body.classList.contains('ml-page'))MediaLab.mount(document.querySelector('.ml'));

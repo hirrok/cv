@@ -162,22 +162,45 @@ assert film.get("src") == "workshop/kt02-excerpt.mp4"
 assert film.get("poster") == "workshop/office-scene.jpg"
 subprocess.run([sys.executable, str(root / "scripts/sync_media.py"), "--check"], check=True)
 media = pages["media-lab.html"]
+catalog = json.loads((root/'media-lab/projects.json').read_text(encoding='utf-8'))
+assert [item["id"] for item in catalog[:2]] == ['last-boat-home', 'product-spotlight']
 for page in (media, home):
-    screen, = page.xpath("//div[@class='ml-gate']/video")
-    assert screen.get("poster") == "media-lab/mara.webp"
-    assert screen.get("preload") == "none" and not screen.get("src")
-    assert "playsinline" in screen.attrib and "autoplay" not in screen.attrib
-    assert page.xpath("//div[@class='ml-keys']/a/@href") == ["media-lab/ticket.mp4", "media-lab/traveler.mp4"]
-    lab, = page.xpath("//section[@class='ml']")
-    assert lab.xpath(".//video") == [screen]
-    assert lab.xpath(".//*[@data-treatment]") and lab.xpath(".//footer/a[@data-open='brief']")
-    assert not re.search(r'ibig[ -]sabihin|podcasts[.]apple|ml-shelf|who knows where the file|production[.]html|pilot=short|kt02-', html.tostring(lab, encoding="unicode"), re.I)
-    assert lab.xpath(".//a[contains(concat(' ',normalize-space(@class),' '),' ml-next ')]/@href") == [
-        'behind-the-camera.html', 'cutting-room.html']
-    feature, = lab.xpath(".//a[@class='ml-spotlight' and @id='product-spotlight']")
-    assert feature.get('href') == 'product-spotlight.html'
-    assert feature.xpath(".//img[@loading='lazy']/@src") == ['media-lab/habi/cover.webp']
-    assert "Product Spotlight" in feature.text_content() and "HABI PAIR 64" in feature.text_content()
+    gallery, = page.xpath("//section[@class='lab-gallery']")
+    posters = gallery.xpath(".//div[@class='gallery-posters']/a[@class='lab-poster']")
+    assert [el.get('href') for el in posters] == [item['page'] for item in catalog]
+    assert [el.get('id') for el in posters] == [item['id'] for item in catalog]
+    assert len(gallery.xpath('.//a')) == len(posters) + int(page is media)
+    assert not gallery.xpath(".//script | .//video | .//audio | .//iframe | .//form | .//button | .//details")
+    assert not page.xpath("//script[starts-with(@src,'media-lab/')]")
+    assert page.xpath("//link[starts-with(@href,'media-lab/gallery.css')]")
+    for link, item in zip(posters, catalog):
+        assert link.xpath(".//strong/text()") == [item['title']]
+        assert link.xpath(".//img/@src") == [item['cover']]
+        assert item['duration'] in link.text_content() and item['hook'] in link.text_content()
+        for ref in (link.get("aria-labelledby")+' '+link.get("aria-describedby")).split():
+            assert link.xpath('.//*[@id=$ref]',ref=ref)
+        assert pages[item['page']].xpath("//a[@href=$uri]",uri='media-lab.html#'+item['id'])
+assert media.xpath("//a[@href='index.html#station-0']")
+assert not media.xpath('//video | //script | //link[@rel="preload" and @as="video"]')
+assert home.xpath("//template[@id='sheet-media']//h2/text()")==['Media Lab']
+boat = pages['last-boat-home.html']
+assert boat.xpath("//a[@href='media-lab.html#last-boat-home']")
+screen, = boat.xpath("//div[@class='ml-gate']/video")
+assert screen.get("poster") == "media-lab/mara.webp"
+assert screen.get("preload") == "none" and not screen.get("src")
+assert "playsinline" in screen.attrib and "autoplay" not in screen.attrib
+assert boat.xpath("//div[@class='ml-keys']/a/@href") == ["media-lab/ticket.mp4", "media-lab/traveler.mp4"]
+lab, = boat.xpath("//section[@class='ml']")
+assert lab.xpath(".//video") == [screen]
+assert lab.xpath(".//*[@data-treatment]") and lab.xpath(".//footer/a[@data-open='brief']")
+assert not re.search(r'ibig[ -]sabihin|podcasts[.]apple|ml-shelf|who knows where the file|production[.]html|pilot=short|kt02-|product-spotlight|component-studio', html.tostring(lab, encoding="unicode"), re.I)
+assert lab.xpath(".//a[contains(concat(' ',normalize-space(@class),' '),' ml-next ')]/@href") == [
+    'behind-the-camera.html', 'cutting-room.html']
+assert boat.xpath("//a[@id='camera']/@href")==['behind-the-camera.html']
+assert boat.xpath("//a[@id='edit']/@href")==['cutting-room.html']
+for page in (boat,pages['cutting-room.html'],pages['behind-the-camera.html']):
+    assert page.xpath("//script[starts-with(@src,'media-lab/boat.js') and @defer]")
+subprocess.run(['node',str(root / 'scripts/test-gallery.cjs')],check=True)
 spotlight = pages['product-spotlight.html']
 assert spotlight.xpath('//a[@href="media-lab.html#product-spotlight"]')
 assert spotlight.xpath('//a[starts-with(@href,"component-studio.html?")]/@data-studio') == ['layers', 'camera']
@@ -188,7 +211,7 @@ assert not spotlight.xpath('//form[@action] | //script[starts-with(@src,"http")]
 assert spotlight.xpath('//dialog//a[starts-with(@href,"mailto:hirro.kuizon@gmail.com")]')
 subprocess.run(['node',str(root / 'scripts/test-spotlight.cjs')],check=True)
 studio = pages['component-studio.html']
-assert studio.xpath('//a[@href="media-lab.html"]')
+assert studio.xpath('//a[@href="product-spotlight.html#studio"]')
 modes = studio.xpath('//nav/button/@data-mode')
 assert modes == ['product','layers','inside','camera','film']
 assert set(modes).issubset(studio.xpath('//@id'))
@@ -196,7 +219,7 @@ assert studio.xpath('//video[@playsinline and @controls and not(@autoplay) and @
 assert studio.xpath('//dialog//a[starts-with(@href,"mailto:")]')
 subprocess.run(['node',str(root / 'scripts/test-component.cjs')],check=True)
 cutting = pages['cutting-room.html']
-assert cutting.xpath('//a[@href="media-lab.html"]')
+assert cutting.xpath('//a[@data-boat-return and @href="last-boat-home.html#edit"]')
 assert cutting.xpath('//video[@playsinline and @muted and not(@autoplay)]')
 assert cutting.xpath('//a[@download="Campaign-Delivery-Plan.pdf"]')
 for field, values in {'format': ['w','v','s'], 'length': ['6','15'], 'hook': ['t','m'], 'message': ['r','c','b']}.items():
@@ -210,7 +233,7 @@ assert bench.xpath('//@data-layer') == ['1','2','4','8']
 assert bench.xpath('//@data-pose') == ['0','12','18','30']
 assert bench.xpath('//@data-camera') == ['locked','film','push']
 assert bench.xpath('//input[@id="clock" and @min="0" and @max="59"]')
-assert bench.xpath('//a[@href="media-lab.html"]')
+assert bench.xpath('//a[@data-boat-return and @href="last-boat-home.html#camera"]')
 for camera in bench.xpath('//@data-camera'):
     for n in range(3):
         atlas = root / f'media-lab/booth/{camera}{n}.webp'

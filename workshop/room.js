@@ -8,7 +8,6 @@
  document.addEventListener('pointerdown',()=>{main.dataset.input='pointer'},true);
  document.addEventListener('keydown',()=>{main.dataset.input='keyboard'},true);
  let place=1,src=null,trail=[],drafts={},raf=0,topic='other';
- const mediaState={};
  let mediaInquiry=null;
  const fieldsFor={
    production:['Animation and video production','Story, target runtime and format'],
@@ -124,7 +123,6 @@
    heading.id='heading';heading.tabIndex=-1;
    byId('back').disabled=!trail.length;
    if(page==='brief')brief();
-   if(page==='media' && typeof MediaLab!=='undefined')MediaLab.mount(content.querySelector('.ml'),mediaState);
    content.querySelectorAll('a[href^="https:"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
    if(!inspector.open)inspector.showModal();
    byId('dismiss').focus({preventScroll:true});inspector.scrollTop=0;

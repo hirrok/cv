@@ -8,25 +8,28 @@ function demo(filename) {
   const html = fs.readFileSync(path.join(__dirname, '..', filename), 'utf8');
   const fields = new Map();
   for (const [, id, attrs] of html.matchAll(/<\w+[^>]*\bid="([^"]+)"([^>]*)>/g)) {
-    fields.set(id, { value: attrs.match(/\bvalue="([^"]+)"/)?.[1] ?? '', style: {}, setAttribute(k,v){this[k]=v;}, dataset:{}, focus(){this.focused=true},scrollIntoView(){this.revealed=true}, appendChild() {}, prepend() {} });
-  }
-  if(filename==='opportunity-intelligence.html'){
-    for(const id of ['presence','capture','experience','search','ops','revenue'])fields.set(id,{value:'0'});
+    fields.set(id, { value: attrs.match(/\bvalue="([^"]+)"/)?.[1] ?? '', style: {}, addEventListener(name,cb){this[name]=cb;}, setAttribute(k,v){this[k]=v;}, dataset:{}, focus(){this.focused=true},scrollIntoView(){this.revealed=true}, appendChild() {}, prepend() {} });
   }
   const get = id => {
     assert.ok(fields.has(id), 'Missing control ' + id);
     return fields.get(id);
   };
   const errors = [];
-  const api = { Lab:{clearExport(){}}, window:{}, location:{search:''}, URLSearchParams, document: {getElementById: get, createElement: () => ({})}, alert: message => errors.push(message) };
+  const api = { Lab:{clearExport(){},complete(){},reveal(n){n.focus();}}, window:{addEventListener(){}}, location:{search:''}, URLSearchParams, document: {querySelectorAll:()=>[],getElementById: get, createElement: () => ({})}, alert: message => errors.push(message) };
   const key = html.match(/<body data-program="([a-z]+)">/)[1];
   const script = fs.readFileSync(path.join(__dirname,'../lab/'+key+'.js'),'utf8');
+  if(key==='cost')for(const node of fields.values()){
+    let val=node.value;
+    Object.defineProperty(node,'value',{get:()=>val,set:value=>{val=String(value);}});
+  }
   vm.runInNewContext(script, api, {filename});
   return {api, get, errors};
 }
 
 const roi = demo('roi-estimator.html');
-roi.get('bottleneck').value = 'followup';
+assert.equal(roi.get('payback').textContent,'1.6 months');
+assert.match(roi.get('business-case').textContent,/First-year net: \$1,610/);
+assert.equal(roi.get('include-case').checked,false);
 function estimate(labor, setup, monthly, result) {
   for (const [field,value] of Object.entries({labor, setup, monthly}))
     roi.get(field).value = String(value);
@@ -45,8 +48,31 @@ for (const cost of [78,90]) estimate(4, 250, cost, 'No positive direct-savings c
 estimate(0, 250, 0, 'No positive direct-savings case');
 roi.get('setup').value = '';
 roi.api.run();
-assert.equal(roi.errors.length, 1);
-assert.equal(roi.get('result').style.display, 'none');
+assert.match(roi.get('empty').textContent,/valid/);
+assert.equal(roi.get('result').hidden,true);
+assert.equal(roi.get('include-case').disabled,true);
+for(const [unit,prefix] of [['PHP','₱'],['AUD','A$'],['USD','$']]){
+  roi.get('currency').value=unit;
+  for(const example of ['studio','trade','agency']){
+    roi.api.preset(example);
+    assert.ok(roi.get('runCost').textContent.startsWith(prefix));
+    assert.ok(!roi.get('result').hidden);
+    assert.ok(roi.get('business-case').textContent.includes(unit));
+  }
+}
+roi.get('cash').value='0';
+estimate(10,250,40,'No positive direct-savings case');
+assert.equal(roi.get('net').textContent,'-$730');
+roi.get('cash').value='50';
+estimate(10,250,40,'4.3 months');
+roi.get('revenue').value='';
+estimate(10,250,40,'4.3 months');
+assert.match(roi.get('business-case').textContent,/Capacity value omitted/);
+for(const [id,value] of [['base','91'],['hours','5000'],['team','2.5'],['cash','101'],['monthly','-1']]){
+  roi.api.preset('agency');roi.get(id).value=value;roi.api.run();
+  assert.ok(roi.get('result').hidden);
+  assert.ok(roi.get('empty').textContent);
+}
 console.log('PASS: payback, separate costs, missing inputs and nonpositive savings.');
 
 const ops = demo('growth-operations-command-center.html');
@@ -139,25 +165,7 @@ assert.equal(JSON.parse(trace.get('json').textContent).status,'needs_review');
 trace.get('company').value='';
 trace.api.runFlow(false);
 assert.match(trace.get('json').textContent,/missing company/);
-const map=demo('opportunity-intelligence.html');
-for(const id of ['presence','capture','experience','search','ops','revenue'])map.get(id).value='3';
-map.get('industry').selectedIndex=1;
-map.api.assess();
-assert.equal(map.get('total').textContent,'100/100');
-assert.match(map.get('summary').textContent,/highest rating/);
-assert.match(map.get('priorities').innerHTML,/No gaps reported/);
-assert.match(map.get('summary').textContent,/job estimate/);
-map.get('industry').selectedIndex=4;
-map.get('capture').value='1';
-map.api.assess();
-assert.match(map.get('summary').textContent,/sponsor inquiry/);
-assert.match(map.get('summary').textContent,/Start with Lead Capture/);
-map.get('presence').value='1';
-map.api.assess();
-assert.match(map.get('summary').textContent,/tied/);
-map.api.resetForm();
-assert.equal(map.api.window.lastSummary,'');
-console.log('PASS: intake boundaries, industry-specific guidance, ties and full score.');
+console.log('PASS: intake boundaries and rejection handling.');
 
 const film=demo('systems-lab.html');
 const filmEl=film.get;
@@ -215,3 +223,5 @@ for (const name of ['risk','baseline','campaign']) {
   }
 }
 console.log('PASS: video correction and approval, 16 evidence combinations, revisions and every scenario recipient.');
+
+require('./test-studio.cjs');

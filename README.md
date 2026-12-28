@@ -20,24 +20,30 @@ To add an AI Core note, copy the welcome page in `journal/`, remove `data-kind="
 
 Run `python3 scripts/sync_journal.py` to refresh the HTML metadata, structured data, index cards, workshop links, fallback text, page turns and sitemap. Keep the generated changes with the article. Refresh the workshop script version in `index.html` when the deck changes. The release checks use `--check` to catch stale copies. Pages remain static and work without JavaScript.
 
-## Systems Lab · R14.0
+## Systems Lab · R14.1
 
-The computer is a native link into [Systems Lab](systems-lab.html). The top power key returns to the systems bench. Common styles, the command interpreter and local export controls live in `lab/`. Keep the three case keys, command labels and the Tools drawer in sync across all six pages.
+The workshop computer opens [Systems Lab](systems-lab.html). The power key returns to the systems bench. Keyboard shortcuts 1–6 and the Tools drawer reach the same pages. Use `help` for names, `trace` for the lead routing example, `brief` for the current offer and `exit` for the workshop.
 
-| Program | Input and outcome |
-| --- | --- |
-| [01 · Video](systems-lab.html) | Compare two shots, correct the mug handle and approve a 15-second editor handoff. |
-| [02 · Leads](growth-operations-command-center.html) | Choose an inquiry, revise a draft and handle the weekly queue. Use `?week=risk` to open the at-risk scenario. A quote awaiting pricing can only be returned. |
-| [03 · Search](field-to-search.html) | Select two supported claims to produce a search brief for a fictional service job or restaurant. |
-| [04 · Trace](automation-workflow-trace.html) | Test intake validation, scoring, JSON and a simulated CRM handoff. |
-| [05 · Audit](opportunity-intelligence.html) | Rate six areas. Industry changes the suggested test. The tool explains ties and skips fully rated categories. |
-| [06 · Payback](roi-estimator.html) | Compare time and costs. Payback assumes actual savings after recurring costs. |
+| Program | Interactive exercise | Visitor takeaway |
+| --- | --- | --- |
+| [01 · Video QA](systems-lab.html) | Match the cup handle across two shots. | Editor handoff |
+| [02 · Leads](growth-operations-command-center.html) | Review an inquiry, edit a draft or handle the queue. The [trace](automation-workflow-trace.html) shows intake validation and routing. | Decision log |
+| [03 · Search](field-to-search.html) | Select two supported claims from a fictional job record. | Search brief |
+| [04 · Pre-production](pre-production.html) | Choose a commercial, opening, camera and workaround. Play the three cuts over 15 seconds. | Timed shot list and printable HTML storyboard |
+| [05 · Campaign intelligence](campaign-intelligence.html) | Compare three fictional ads by cost per qualified lead or paid booking. | Executive report and next test |
+| [06 · Payback](roi-estimator.html) | Compare a task across low, base and high time recovery assumptions. Only hours removed from payroll count as cash savings. | Automation business case |
 
-Use digits 1–6 outside form fields or type a program name in the command line. Type `help` for commands. Buttons and direct links cover the same routes. Entered data lives in the page. Changing scenarios resets the week. Exports are plain text created locally. Human decisions in demos have no external effect.
+The former assessment URL points to Campaign Intelligence. The `audit` command remains an alias. Trace keeps its original URL. The film, NVIDIA and RECON case studies remain separate evidence. All exercises use fictional samples. Exports run locally.
 
-Each pilot links to an editable inquiry in [Selected work](work.html#brief). A service and an allowlisted pilot ID prefill the scope. No free text or estimate is passed through the URL. The independent film and RECON case are separate portfolio evidence. Keep all sample records fictional.
+### Inquiries and measurement
 
-Previous experiments retain their direct URLs for bookmarks. The two archived model demos remain disabled.
+Each program opens an editable [inquiry](work.html#brief) with a pilot code and service. The subject and body identify the program so the owner can attribute received inquiries. Only the visitor's own email app sends a draft. Payback transfers task, hours and costs only after explicit selection. The one-use tab entry expires after one minute and is consumed on arrival. No estimated numbers enter the navigation URL.
+
+The `stats` command shows counts for this tab. The local `hk-lab` event emits only an allowlisted pilot and action. The actions are program open, first completed result per page, download request, brief arrival, email draft click and successful brief copy. Automatic samples do not count as completions. Action counts can include repeat visits. Qualify received messages separately.
+
+Cross-visitor aggregation is off. GitHub Pages serves static files. To enable optional monthly reports, mount `scripts/lab_counts.py` as a WSGI application behind an owner-operated HTTPS host at `/events`. Point `LAB_COUNTS_DB` to a private absolute path outside the site. Disable request logs, rate-limit the route and update the privacy notice before connecting the host. Set `counter` in `lab/events.js` to its HTTPS URL. The client excludes credentials, referrers, costs, text and identifiers, and skips the endpoint for Global Privacy Control or Do Not Track. The receiver accepts the portfolio origin only and stores monthly sums. Run `python3 scripts/lab_counts.py` on that host to export a CSV. No public report endpoint is provided.
+
+Earlier model experiments retain their URLs for bookmarks. Their live model calls remain disabled.
 
 ## Updating the CV
 
@@ -54,6 +60,7 @@ node workshop/test-logic.cjs
 node scripts/test-demos.cjs
 node scripts/test-brief.cjs
 python3 scripts/check_site.py
+python3 -B scripts/test_counts.py
 ```
 
 These checks cover the workshop controls, native content, public indexing, demo calculations, inquiry drafts, local destinations, and PDF text and links. Check the live download, touch and keyboard navigation, film playback, and narrow screens in a browser after deployment.

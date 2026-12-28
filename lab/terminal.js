@@ -4,16 +4,26 @@ const Lab = (() => {
   const id = name => document.getElementById(name);
   const drawer = id('tools');
   const more = id('more');
-  const help = '1 video · 2 leads · 3 search · 4 trace · 5 audit · 6 payback · brief · exit';
-  const names = ['video', 'leads', 'search', 'trace', 'audit', 'payback'];
+  const help = '1 video · 2 leads · 3 search · 4 pre · 5 campaign · 6 payback · trace · brief · exit';
+  const names = ['video', 'leads', 'search', 'pre', 'campaign', 'payback'];
   const keys = Array.from(document.querySelectorAll('#programs a, #tools a'));
   const prompt = id('command');
   const feedback = id('feedback');
   const notify = msg => {id('notice').textContent=msg;};
-  const aliases = new Map([['film','video'],['roi','payback'],['cost','payback'],['desk','leads'],['room','exit']]);
+  const aliases = new Map([['film','video'],['pre-production','pre'],['production','pre'],['ads','campaign'],['audit','campaign'],['roi','payback'],['cost','payback'],['desk','leads'],['room','exit']]);
   drawer.hidden=true;
   const program=document.body.dataset.program;
-  if (['trace','audit','cost'].includes(program)) more.classList.add('active');
+  if (['pre','campaign','cost'].includes(program)) more.classList.add('active');
+  const pilot={film:'film',desk:'leads',trace:'leads',field:'search',pre:'pre',campaign:'campaign',cost:'payback'}[program];
+  if (program!=='trace') LabEvents.count(pilot,'open');
+  let finished=false;
+  function complete(){
+    if(!finished){LabEvents.count(pilot,'complete');finished=true;}
+  }
+  function reveal(node){
+    node.focus({preventScroll:true});
+    node.scrollIntoView({block:'start'});
+  }
   function tools(show) {
     drawer.hidden=!show;
     more.setAttribute('aria-expanded', String(show));
@@ -27,13 +37,21 @@ const Lab = (() => {
     prompt.value='';
     if(index>=0) {
       const dest=keys[index];
-      if(dest.hasAttribute('aria-current')) {
+      if(dest.getAttribute('aria-current')==='page') {
         feedback.textContent='This program is already open.';
         return;
       }
       dest.click();
     } else if(cmd==='exit' || cmd==='brief') id(cmd).click();
     else if(cmd==='tools') tools(true);
+    else if(cmd==='trace') {
+      const route=document.createElement('a');
+      route.href='automation-workflow-trace.html';
+      document.body.append(route);
+      route.click();
+      route.remove();
+    }
+    else if(cmd==='stats') feedback.textContent=LabEvents.report();
     else if(cmd==='clear') feedback.textContent='';
     else feedback.textContent=cmd==='help'||!cmd ? help : 'Unknown command. '+help;
   }
@@ -71,26 +89,27 @@ const Lab = (() => {
       notify('Select and copy the text below.');
     }
   }
+  function download(text, filename, mime='text/plain'){
+    LabEvents.count(pilot,'save');
+    const url=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'}));
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='HK-'+filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
   document.querySelectorAll('[data-save]').forEach(button=>{
     button.onclick=()=>{
       const target=id(button.dataset.save);
-      const text=target.id==='result'
-        ? Array.from(target.children).filter(el=>!el.classList.contains('row')).map(el=>el.innerText).join('\n\n')
-        : target.innerText;
-      const url=URL.createObjectURL(new Blob(['Hirro Kuizon  /  Systems Lab  /  Simulation\n\n'+text+'\n'],{type:'text/plain;charset=utf-8'}));
-      const a=document.createElement('a');
-      a.href=url;
-      a.download='HK-'+document.body.dataset.program+'-'+target.id+'.txt';
-      document.body.append(a);
-      a.click();
-      a.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      const text=target.tagName==='PRE'?target.textContent:target.innerText;
+      if(!text.trim()) return;
+      download('Hirro Kuizon  /  Systems Lab  /  Simulation\n\n'+text,program+'-'+target.id+'.txt');
     };
   });
   id('program').addEventListener('input',()=>{
     clearExport();
-    if(document.body.dataset.program==='cost') resetView();
-    if(document.body.dataset.program==='audit') clearReport();
     if(document.body.dataset.program==='trace') resetFlow();
   });
   window.addEventListener('pageshow',e=>{
@@ -101,5 +120,5 @@ const Lab = (() => {
       else if(id('lead').value!==String(chosen)) chooseLead(id('lead').value);
     }
   });
-  return {copy,clearExport,runCommand};
+  return {copy,clearExport,runCommand,complete,reveal,download};
 })();

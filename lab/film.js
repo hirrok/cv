@@ -26,7 +26,7 @@
     el('frame-b').setAttribute('aria-label', 'Close-up. The handle points '+(corrected?'right.':'left.'));
     el('take').textContent = corrected ? '04B · Matched' : '04A · Pickup';
     result.hidden = next !== 'ready';
-    if (next === 'ready') result.focus();
+    if (next === 'ready') {Lab.complete(); result.focus();}
     else if(label) action.focus({preventScroll:true});
     else el('handle').focus({preventScroll:true});
   }

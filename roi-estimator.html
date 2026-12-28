@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#191710">
   <title>Automation cost and payback calculator · Systems Lab | Hirro Kuizon</title>
-  <meta name="description" content="Estimate time saved, first-year cost and simple payback. Compare three recovery assumptions and distinguish capacity from cash savings.">
+  <meta name="description" content="Compare three time-saving scenarios in PHP, USD or AUD. Separate recovered capacity from cash savings and export a business case.">
   <link rel="canonical" href="https://hirrok.github.io/cv/roi-estimator.html">
   <meta property="og:title" content="Automation cost and payback calculator · Systems Lab">
-  <meta property="og:description" content="Estimate time saved, first-year cost and simple payback. Compare three recovery assumptions and distinguish capacity from cash savings.">
+  <meta property="og:description" content="Compare three time-saving scenarios in PHP, USD or AUD. Separate recovered capacity from cash savings and export a business case.">
   <meta property="og:url" content="https://hirrok.github.io/cv/roi-estimator.html">
   <meta property="og:image" content="https://hirrok.github.io/cv/workshop/panorama.webp">
-  <link rel="stylesheet" href="lab/terminal.css?v=14.0">
-  <script src="lab/terminal.js?v=14.0" defer></script>
-  <script src="lab/cost.js?v=14.0" defer></script>
+  <link rel="stylesheet" href="lab/terminal.css?v=14.1">
+  <script src="lab/events.js?v=14.1" defer></script>
+  <script src="lab/terminal.js?v=14.1" defer></script>
+  <link rel="stylesheet" href="lab/studio.css?v=14.1">
+  <script src="lab/cost.js?v=14.1" defer></script>
 </head>
 <body data-program="cost">
 <a class="skip" href="#programs">Choose a program</a>
@@ -29,38 +31,60 @@
         <div class="signal"><span>06 / Automation payback</span><small>Simulation</small></div>
         <noscript>Enable JavaScript to run the exercises. Explore the examples and project briefs below.</noscript>
         <div id="program">
-<h1>Is automation worth it?</h1>
-<p class="sub">Test the cost of one repetitive task. Use the sample figures or enter your own amounts in USD.</p>
-<section class="split utility">
-<section class="panel">
-<div class="panel-title">Inputs</div>
-<div class="field"><label for="revenue">Monthly revenue <small>USD</small></label><input id="revenue" type="number" min="0" value="2500"></div>
-<div class="field"><label for="team">Team size <small>people</small></label><input id="team" type="number" min="1" step="1" value="3"></div>
-<div class="field"><label for="hours">Repetitive task hours <small>team-wide / week</small></label><input id="hours" type="number" min="0" value="15"></div>
-<div class="field"><label for="labor">Loaded labor cost <small>USD / hour · optional</small></label><input id="labor" type="number" step="any" min="0" placeholder="e.g. 4"></div>
-<div class="field"><label for="setup">One-time implementation cost <small>USD</small></label><input id="setup" type="number" min="0" value="250"></div>
-<div class="field"><label for="monthly">Monthly tool / run cost <small>USD</small></label><input id="monthly" type="number" min="0" value="40"></div>
-<div class="field"><label for="base">Base recovery assumption <small>% of repetitive hours</small></label><input id="base" type="number" min="1" max="90" value="30"></div>
-<div class="field"><label for="bottleneck">Primary workflow</label><select id="bottleneck"><option value="followup">Lead follow-up</option><option value="content">Content production</option><option value="reporting">Reporting / documentation</option><option value="support">Customer inquiries</option><option value="ops">Operational coordination</option></select></div>
-<button class="btn primary" onclick="run()">Compare scenarios →</button>
+<section class="cost">
+  <h1>Is automation worth it?</h1>
+  <p class="sub">Try a sample or enter your costs. See how much time you could recover and when the setup could pay for itself.</p>
+  <div class="case-select">
+    <div><label for="sample">Example</label>
+      <select id="sample">
+        <option value="agency">Agency · Follow-up</option>
+        <option value="studio">Studio · Edit prep</option>
+        <option value="trade">Trades · Job reports</option>
+        <option value="custom">My figures</option>
+      </select>
+    </div>
+    <div><label for="currency">Currency</label>
+      <select id="currency"><option>USD</option><option>PHP</option><option>AUD</option></select>
+    </div>
+  </div>
+  <p class="minor" id="example-note">Each currency has its own example figures. No exchange rates are used.</p>
+  <details id="assumptions">
+    <summary>Edit assumptions</summary>
+    <div class="inputs split">
+      <div class="field"><label for="bottleneck">Primary workflow</label><select id="bottleneck"><option value="followup">Lead follow-up</option><option value="content">Content production</option><option value="reporting">Reporting</option><option value="support">Customer inquiries</option><option value="ops">Operations</option></select></div>
+      <div class="field"><label for="team">Team size <small>people</small></label><input id="team" type="number" inputmode="numeric" min="1" step="1" value="3"></div>
+      <div class="field"><label for="hours">Task hours <small>team / week</small></label><input id="hours" type="number" inputmode="decimal" step="any" min="0" value="15"></div>
+      <div class="field"><label for="base">Time recovered <small>% of task</small></label><input id="base" type="number" inputmode="decimal" min="1" max="90" step="any" value="30"></div>
+      <div class="field"><label for="labor">Labor per hour <small class="unit">USD</small></label><input id="labor" type="number" inputmode="decimal" step="any" min="0" value="10" placeholder="Optional"></div>
+      <div class="field"><label for="cash">Paid hours cut <small>% of time recovered</small></label><input id="cash" type="number" inputmode="decimal" min="0" max="100" step="any" value="100"></div>
+      <div class="field"><label for="setup">Setup cost <small class="unit">USD</small></label><input id="setup" type="number" inputmode="decimal" step="any" min="0" value="250"></div>
+      <div class="field"><label for="monthly">Monthly tools <small class="unit">USD</small></label><input id="monthly" type="number" inputmode="decimal" step="any" min="0" value="40"></div>
+      <div class="field"><label for="revenue">Monthly revenue <small class="unit">USD</small></label><input id="revenue" type="number" inputmode="decimal" step="any" min="0" value="12500" placeholder="Optional"></div>
+    </div>
+    <p class="minor">Set paid hours cut to zero if payroll stays the same. Revenue is optional and only estimates the value of available time.</p>
+    <div class="row"><button id="compare" class="primary">Compare scenarios →</button><button id="restore" class="quiet">Reset example</button></div>
+  </details>
+  <p id="empty" tabindex="-1" role="status" hidden></p>
+  <section id="result" class="result" tabindex="-1" hidden>
+    <div class="readout">
+      <div><span class="meta">Annual time back</span><strong id="headline">234 hrs</strong></div>
+      <div><span class="meta">Setup payback</span><strong id="payback">1.6 months</strong></div>
+    </div>
+    <p id="basis"></p>
+    <div id="scenarios"></div>
+    <div class="metric"><small>Annual running cost</small><strong id="runCost"></strong></div>
+    <div class="metric"><small>First-year cost with setup</small><strong id="firstCost"></strong></div>
+    <div class="metric"><small>First-year net savings</small><strong id="net"></strong></div>
+    <p id="interpret" class="prompt"></p>
+    <p id="experiment"></p>
+    <details><summary>Review the business case</summary><pre id="business-case"></pre></details>
+    <div class="row"><button class="primary" data-save="business-case">Save business case ↓</button><button id="copy-cost">Copy</button></div>
+  </section>
+  <details><summary>How payback works</summary>
+    <p>Each year has 52 weeks. Each team member has 160 available hours per month. Low and high scenarios recover 60% and 140% of the base rate, capped at 90% of task time.</p>
+    <p>Only hours you stop paying for contribute to cash savings. Payback divides setup cost by monthly labor savings after tool costs. Spare capacity is reported separately. Verify these estimates with a short trial.</p>
+  </details>
 </section>
-
-<section class="panel">
-<div id="empty" class="empty"><div><strong>Model ready.</strong><br>Adjust the assumptions and compare three operating scenarios.</div></div>
-<div id="result" tabindex="-1" class="result" aria-live="polite">
-<div class="headline"><small>Time recovered per year</small><strong id="headline">—</strong><p id="headlineNote"></p></div>
-<div class="scenarios" id="scenarios"></div>
-<div class="metrics">
-<div class="metric"><small>Revenue per team hour</small><strong id="proxy">—</strong></div>
-<div class="metric"><small>Annual run cost</small><strong id="runCost">—</strong></div>
-<div class="metric"><small>First-year automation cost</small><strong id="firstCost">—</strong></div>
-<div class="metric"><small>Direct-savings payback</small><strong id="payback">Not estimated</strong></div>
-</div>
-<div class="interpret"><h2>Interpretation</h2><p id="interpret"></p><h2>Suggested experiment</h2><p id="experiment"></p></div>
-<div class="row"><button class="btn" onclick="copySummary()">Copy summary</button><button data-save="result">Save report ↓</button><button class="btn" onclick="resetView()">Hide result</button></div>
-</div>
-</section>
-</section><details><summary>Check the assumptions</summary><p>52 weeks per year and 160 hours per person per month. Low and high cases use 60% and 140% of the base rate, capped at 90%. Capacity value multiplies recovered time by revenue per team hour. Payback uses setup cost divided by monthly labour savings less monthly tool costs. It requires real cost reductions.</p></details>
         </div>
         <output id="notice" role="status"></output>
         <textarea id="manual-copy" rows="4" aria-label="Copy this report" readonly hidden></textarea>
@@ -73,17 +97,23 @@
       </div>
     </div>
     <div class="bank" id="programs" role="group" aria-label="Terminal programs">
-      <a class="key" href="systems-lab.html"><i>01</i><span>Video QA</span></a><a class="key" href="growth-operations-command-center.html"><i>02</i><span>Leads</span></a><a class="key" href="field-to-search.html"><i>03</i><span>Search</span></a>
+      <a class="key" href="systems-lab.html"><i>01</i><span>Video QA</span></a>
+      <a class="key" href="growth-operations-command-center.html"><i>02</i><span>Leads</span></a>
+      <a class="key" href="field-to-search.html"><i>03</i><span>Search</span></a>
       <button class="key aux" id="more" aria-controls="tools" aria-expanded="false"><i>···</i><span>Tools</span></button>
     </div>
     <section class="drawer" id="tools" aria-label="Additional tools">
-      <a href="automation-workflow-trace.html"><i>04</i>Automation trace <span>↗</span></a><a href="opportunity-intelligence.html"><i>05</i>Opportunity assessment <span>↗</span></a><a href="roi-estimator.html" aria-current="page"><i>06</i>Automation payback <span>↗</span></a>
+      <a href="pre-production.html"><i>04</i>Pre-production <span aria-hidden="true">↗</span></a>
+      <a href="campaign-intelligence.html"><i>05</i>Campaign intelligence <span aria-hidden="true">↗</span></a>
+      <a href="roi-estimator.html" aria-current="page"><i>06</i>Automation payback <span aria-hidden="true">↗</span></a>
     </section>
   </div>
-  <section class="ticket" aria-label="Project offer">
-    <div><span class="stamp">Hirro Kuizon / Pilot</span><h2>A measured pilot</h2><p>I’ll time a repeatable task, compare the manual and proposed process, and flag costs that could make automation a poor fit.</p></div>
+  <section class="ticket" id="offer" aria-label="Project offer">
+    <div><span class="stamp">Hirro Kuizon / Pilot</span><h2>Test one repetitive task</h2><p>I’ll time one workflow, identify which costs could actually fall and design a small trial with a clear decision point.</p>
+      <label class="choice share"><input type="checkbox" id="include-case">Include task, time and costs in my draft</label>
+      <small id="share-note">Optional. Revenue and hourly rate stay out of the draft.</small></div>
     <div class="links">
-      <a class="hire" id="brief" href="work.html?service=operations&amp;pilot=audit#brief">Request a review →</a>
+      <a class="hire" id="brief" href="work.html?service=operations&amp;pilot=payback#brief">Review my automation case →</a>
       <a href="operations.html">See my workflow process ↗</a>
     </div>
   </section>

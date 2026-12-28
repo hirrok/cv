@@ -244,6 +244,7 @@ legend{padding:0;line-height:1.28;margin-bottom:12px}
 #questions .field label{margin-bottom:.45rem}
 .signal span{max-width:none}
 #tools[hidden]{display:none}
+#feedback{white-space:pre-line;font-size:.87rem}
 @media(max-width:470px){
  .screen .record{padding:9px 12px}
  .screen .record label{margin:0 0 4px}

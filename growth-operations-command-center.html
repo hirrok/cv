@@ -11,9 +11,10 @@
   <meta property="og:description" content="Run a fictional service desk. Select an overdue lead, prepare a customer reply and review a proposal before handing it to a person.">
   <meta property="og:url" content="https://hirrok.github.io/cv/growth-operations-command-center.html">
   <meta property="og:image" content="https://hirrok.github.io/cv/workshop/panorama.webp">
-  <link rel="stylesheet" href="lab/terminal.css?v=14.0">
-  <script src="lab/terminal.js?v=14.0" defer></script>
-  <script src="lab/desk.js?v=14.0" defer></script>
+  <link rel="stylesheet" href="lab/terminal.css?v=14.1">
+  <script src="lab/events.js?v=14.1" defer></script>
+  <script src="lab/terminal.js?v=14.1" defer></script>
+  <script src="lab/desk.js?v=14.1" defer></script>
 </head>
 <body data-program="desk">
 <a class="skip" href="#programs">Choose a program</a>
@@ -69,7 +70,7 @@
     <div class="row"><button onclick="generate('brief')">Owner brief</button><button onclick="generate('campaign')">Campaign plan</button></div>
   </details>
   <details id="history"><summary>Decision log <span id="log-count"></span></summary><div id="log" class="log"></div><button data-save="log">Save log ↓</button></details>
-  <div class="row"><a href="automation-workflow-trace.html" class="text-link">Trace a sample inquiry →</a><button class="quiet" onclick="loadScenario(current)">Restart week</button></div>
+  <div class="row"><a href="automation-workflow-trace.html" class="text-link">Automation trace · Test an inquiry →</a><button class="quiet" onclick="loadScenario(current)">Restart week</button></div>
 </section>
         </div>
         <output id="notice" role="status"></output>
@@ -83,11 +84,15 @@
       </div>
     </div>
     <div class="bank" id="programs" role="group" aria-label="Terminal programs">
-      <a class="key" href="systems-lab.html"><i>01</i><span>Video QA</span></a><a class="key" href="growth-operations-command-center.html" aria-current="page"><i>02</i><span>Leads</span></a><a class="key" href="field-to-search.html"><i>03</i><span>Search</span></a>
+      <a class="key" href="systems-lab.html"><i>01</i><span>Video QA</span></a>
+      <a class="key" href="growth-operations-command-center.html" aria-current="page"><i>02</i><span>Leads</span></a>
+      <a class="key" href="field-to-search.html"><i>03</i><span>Search</span></a>
       <button class="key aux" id="more" aria-controls="tools" aria-expanded="false"><i>···</i><span>Tools</span></button>
     </div>
     <section class="drawer" id="tools" aria-label="Additional tools">
-      <a href="automation-workflow-trace.html"><i>04</i>Automation trace <span>↗</span></a><a href="opportunity-intelligence.html"><i>05</i>Opportunity assessment <span>↗</span></a><a href="roi-estimator.html"><i>06</i>Automation payback <span>↗</span></a>
+      <a href="pre-production.html"><i>04</i>Pre-production <span aria-hidden="true">↗</span></a>
+      <a href="campaign-intelligence.html"><i>05</i>Campaign intelligence <span aria-hidden="true">↗</span></a>
+      <a href="roi-estimator.html"><i>06</i>Automation payback <span aria-hidden="true">↗</span></a>
     </section>
   </div>
   <section class="ticket" aria-label="Project offer">

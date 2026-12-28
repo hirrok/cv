@@ -176,6 +176,7 @@ function previewReply(){
 function finish(approved,note) {
   const job=pending;
   if(!job || (approved && (job.blocked || get('approve').disabled))) return;
+  Lab.complete();
   pending=null;
   const status=approved?'Approved':'Revision requested';
   if(job.type==='asset') {

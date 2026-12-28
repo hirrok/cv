@@ -172,7 +172,15 @@ for page in (media, home):
     assert lab.xpath(".//video") == [screen]
     assert lab.xpath(".//*[@data-treatment]") and lab.xpath(".//footer/a[@data-open='brief']")
     assert not re.search(r'ibig[ -]sabihin|podcasts[.]apple|ml-shelf|who knows where the file|production[.]html|pilot=short|kt02-', html.tostring(lab, encoding="unicode"), re.I)
-    assert lab.xpath(".//a[@class='ml-next']/@href") == ['behind-the-camera.html']
+    assert lab.xpath(".//a[contains(concat(' ',normalize-space(@class),' '),' ml-next ')]/@href") == [
+        'behind-the-camera.html', 'cutting-room.html']
+cutting = pages['cutting-room.html']
+assert cutting.xpath('//a[@href="media-lab.html"]')
+assert cutting.xpath('//video[@playsinline and @muted and not(@autoplay)]')
+assert cutting.xpath('//a[@download="Campaign-Delivery-Plan.pdf"]')
+for field, values in {'format': ['w','v','s'], 'length': ['6','15'], 'hook': ['t','m'], 'message': ['r','c','b']}.items():
+    assert cutting.xpath('//input[@name=$name and @type="radio"]/@value',name=field)==values
+subprocess.run(['node',str(root / 'scripts/test-cutting.cjs')],check=True)
 bench = pages['behind-the-camera.html']
 tabs = bench.xpath('//button[@role="tab"]')
 assert [t.get('aria-controls') for t in tabs] == ['panel-'+n for n in ('layers','motion','camera','sound')]

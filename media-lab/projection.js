@@ -82,6 +82,7 @@ const MediaLab = (() => {
   // Only enumerated options are passed. Visitor text is never part of the URL.
   function inquiry(params){
     if(params.get('service')!=='production')return null;
+    if(params.get('pilot')==='edit')return typeof Campaign==='undefined'?null:Campaign.inquiry(params);
     if(params.get('pilot')==='scene')return scene(params);
     if(params.get('pilot')==='short')return {
       key:'media-short',label:'Independent short',
@@ -105,6 +106,11 @@ const MediaLab = (() => {
     function treatment(){
       const data=entry(),p=plan(data);
       Object.assign(state,{goal:data.goal,format:data.format});
+      const room=get('.ml-edit');
+      if(room && (state.cut || data.format==='tall')){
+        const key=(data.format==='tall'?'v':'w')+'15'+(data.cut==='ticket'?'t':'m')+'r';
+        room.setAttribute('href','cutting-room.html?edit='+key);
+      } else if(room)room.setAttribute('href','cutting-room.html');
       const list=el('ol','');
       p.beats.forEach((beat,i)=>{
         const row=el('li','');

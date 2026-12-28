@@ -196,3 +196,6 @@
  .ml-negative{width:24%}
  .ml-arrow{font-size:19px}
 }
+.ml .ml-next+.ml-next{border-top:0;margin-top:0}
+.ml .ml-edit .ml-negative{transform:rotate(2.5deg)}
+.ml .ml-edit .ml-negative img{filter:none}

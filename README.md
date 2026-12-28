@@ -101,6 +101,12 @@ These checks cover the workshop controls, native content, public indexing, demo 
 
 ### R14.5b · Component Studio
 
-The direct Media Lab and the home workshop link to `component-studio.html`. HABI PAIR 64 is an original fictional dual-stick desktop DDR5 kit with an illustrative trade-in program. The product and the offer are concepts. Never present the calculator as an actual quote or a hardware compatibility checker.
+The original workbench remains available at [Component Studio](component-studio.html). HABI PAIR 64 is an original fictional dual-stick desktop DDR5 kit with an illustrative trade-in program. The product and the offer are concepts. Never present the calculator as an actual quote or a hardware compatibility checker.
 
 The page includes an interactive turntable with an image fallback, a 37-position replay of the upgrade, details and sample trade-in calculator, nine studio presets with local PNG export, a one-minute film framed for desktop and phone, and an editable production inquiry. The browser loads the selected film on demand. Run `python3 scripts/check_site.py` and check the return path, rotation, swap, credit conditions, exports and playback on a phone before release.
+
+### R14.5c · Product Spotlight
+
+Both Media Lab views feature [HABI PAIR 64](product-spotlight.html) below the two filmmaking tools. The Spotlight page shows the approved 60-second film, compares 32 GB with 64 GB and explains a fictional replacement-first trade-in. The camera opens the existing studio with the selected angle and light. A direct visit to Component Studio still opens its Product view. Contact options draft production inquiries locally.
+
+Edit the feature in the marked block of `media-lab.html`, then run `python3 scripts/sync_media.py`. The Spotlight uses the existing HABI images, geometry, fonts, films and inspection terms. Run `node scripts/test-spotlight.cjs` for focused checks and `python3 scripts/check_site.py` in a complete checkout. On a phone, check both entry points, film framing, the studio round trip and the local brief.

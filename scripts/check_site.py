@@ -173,7 +173,20 @@ for page in (media, home):
     assert lab.xpath(".//*[@data-treatment]") and lab.xpath(".//footer/a[@data-open='brief']")
     assert not re.search(r'ibig[ -]sabihin|podcasts[.]apple|ml-shelf|who knows where the file|production[.]html|pilot=short|kt02-', html.tostring(lab, encoding="unicode"), re.I)
     assert lab.xpath(".//a[contains(concat(' ',normalize-space(@class),' '),' ml-next ')]/@href") == [
-        'behind-the-camera.html', 'cutting-room.html', 'component-studio.html']
+        'behind-the-camera.html', 'cutting-room.html']
+    feature, = lab.xpath(".//a[@class='ml-spotlight' and @id='product-spotlight']")
+    assert feature.get('href') == 'product-spotlight.html'
+    assert feature.xpath(".//img[@loading='lazy']/@src") == ['media-lab/habi/cover.webp']
+    assert "Product Spotlight" in feature.text_content() and "HABI PAIR 64" in feature.text_content()
+spotlight = pages['product-spotlight.html']
+assert spotlight.xpath('//a[@href="media-lab.html#product-spotlight"]')
+assert spotlight.xpath('//a[starts-with(@href,"component-studio.html?")]/@data-studio') == ['layers', 'camera']
+assert spotlight.xpath('//video[@playsinline and @controls and @preload="none" and not(@src) and not(@autoplay)]')
+assert spotlight.xpath('//main/section/@id') == ['upgrade', 'design', 'trade', 'studio', 'brand']
+assert spotlight.xpath('//link[@rel="canonical"]/@href') == [base + 'product-spotlight.html']
+assert not spotlight.xpath('//form[@action] | //script[starts-with(@src,"http")]')
+assert spotlight.xpath('//dialog//a[starts-with(@href,"mailto:hirro.kuizon@gmail.com")]')
+subprocess.run(['node',str(root / 'scripts/test-spotlight.cjs')],check=True)
 studio = pages['component-studio.html']
 assert studio.xpath('//a[@href="media-lab.html"]')
 modes = studio.xpath('//nav/button/@data-mode')

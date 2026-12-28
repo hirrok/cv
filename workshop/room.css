@@ -215,3 +215,21 @@ output{font-size:14px}
 #inspector .paper-document{scroll-margin-top:60px}
 #inspect{scroll-padding-block:60px 12px}
 @media(max-width:360px){#inspector .paper-controls button{font-size:13px;padding-inline:8px}}
+
+/* A separate, flat card beside the index. Both move with the drawing board. */
+.calling-card{
+  position:absolute;z-index:3;top:80.1%;left:calc(50% - min(23%,24vw));
+  display:flex;align-items:center;justify-content:center;gap:.4em;
+  width:clamp(124px,min(39%,42vw),202px);height:clamp(46px,6.3vh,67px);
+  transform:translate(-50%,-50%) rotate(-5deg);
+  background:linear-gradient(105deg,#172e26,#374c3c);color:#ffe4ab;
+  font:normal clamp(15px,min(4.2vw,2.1vh),22px)/1.1 Georgia,serif;
+  border:1px solid #1b1d11;outline-offset:4px;
+  box-shadow:inset 0 0 0 3px #20362b,inset 0 0 0 4px #c2a56e,0 2px #100e08,-3px 5px 7px #251106aa;
+  text-decoration:none;white-space:nowrap
+}
+.calling-card svg{width:.84em;height:.84em}
+.calling-card:is(:hover,:focus-visible){filter:brightness(1.22)}
+.calling-card:active{translate:0 2px}
+@media(max-aspect-ratio:2/5){.calling-card{left:calc(50% - 25vw)}}
+@media(max-height:440px) and (min-aspect-ratio:13/10){.calling-card{left:calc(50% - 86px)}}

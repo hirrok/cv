@@ -60,7 +60,7 @@ const gallery = markup.match(/<template id="sheet-media">([\s\S]*?)<\/template>/
 const catalog = JSON.parse(fs.readFileSync(__dirname + '/../media-lab/projects.json', 'utf8'));
 get('sheet-media').content.cloneNode = () => new Element({html: gallery});
 get('object').append = fragment => { get('object').fragment = fragment; };
-vm.runInNewContext(fs.readFileSync(__dirname + '/../workshop/room.js', 'utf8'), {
+vm.runInNewContext(fs.readFileSync(__dirname + '/../workshop/mail.js', 'utf8')+'\n'+fs.readFileSync(__dirname + '/../workshop/room.js', 'utf8'), {
   URLSearchParams,
   document, window, location, URL, setTimeout, clearTimeout,
   requestAnimationFrame: fn => fn(), cancelAnimationFrame() {},

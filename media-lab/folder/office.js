@@ -1,7 +1,7 @@
 (function(){
   'use strict';
   const $ = id=>document.getElementById(id);
-  const files = [...document.querySelectorAll('[data-file]')];
+  const files = [...document.querySelectorAll('#desk button[data-file]')];
   let round, current, inspected, locked;
   function focusScene(target){
     $(target).focus({preventScroll:true});
@@ -12,9 +12,10 @@
   }
   function inspect(key){
     if(locked)return;
+    const data=Archive.record(round,key);
+    if(!data)return;
     current=key;
     if(key==='receipt')inspected=true;
-    const data=Archive.record(round,key);
     files.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.file===key)));
     ['ref','doc','action','count','issuer','stamp'].forEach((k,i)=>$(k).textContent=data[i]);
     const missing=round===2 && current==='receipt';

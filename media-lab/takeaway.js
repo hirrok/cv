@@ -5,17 +5,19 @@
   const byId = id => document.getElementById(id);
   const box = byId('plan-text'), panel = byId('plan-result'), status = byId('plan-status');
   const email = byId('plan-mail'), subject = form.dataset.plan;
-  const destination = 'mailto:hirro.kuizon@gmail.com?subject='+encodeURIComponent(subject)+'&body=';
-  const greeting = 'Hi Hirro,\n\nI’d like to discuss this project.\n\n';
+  const campaign = form.id === 'test-form';
+  const greeting = campaign ?
+    'Hi Hirro,\n\nCould you quote an ad review and a plan for the next campaign test?\n\n':
+    'Hi Hirro,\n\nCould we scope a workflow pilot for this question?\n\n';
   let previous = '', edited = false;
   function sync(){
     const ready = Boolean(box.value.trim());
     for(const control of [email,byId('plan-save'),byId('plan-copy')])control.hidden = !ready;
-    const full = destination+encodeURIComponent(greeting+box.value);
-    const long = full.length>1800;
-    email.href = long?destination+encodeURIComponent(greeting+'I’ll include my plan separately.'):full;
-    byId('mail-hint').textContent = !ready?'Add some text to continue.':long?
-      'The email will open with a short introduction. Attach your saved plan before sending.':
+    const draft = BriefMail.worksheet('mailto:hirro.kuizon@gmail.com',subject,greeting,box.value,
+      campaign ? /\nGive each version / : /\n1\. Check access/);
+    email.href=draft.href;
+    byId('mail-hint').textContent = !ready?'Add some text to continue.':draft.short?
+      'Review the summary in your email app. Copy or attach the full plan if you want to share all the details.':
       'Opens an email draft for your review. Remove any confidential details before sending.';
     if(panel.dataset.stale==='true'){
       email.hidden=true;

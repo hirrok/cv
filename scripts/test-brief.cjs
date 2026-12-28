@@ -4,7 +4,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const markup = readFileSync(path.join(__dirname, '../work.html'), 'utf8');
-const js = readFileSync(path.join(__dirname, '../workshop/brief.js'), 'utf8');
+const js = ['mail','brief'].map(name=>readFileSync(path.join(__dirname, '../workshop/'+name+'.js'), 'utf8')).join('\n');
 const options = Object.fromEntries(Array.from(markup.matchAll(/<option value="(\w+)"[^>]*>([^<]+)/g),
   ([,value,text]) => [value,text]));
 
@@ -36,6 +36,8 @@ async function test(topic,code='',match,origin='') {
   if(match)assert.match(get('scope').value,match);
   else assert.equal(get('scope').value,'');
   get('scope').value = 'Launch • A&B + 50% #1';
+  get('reviewer').value = 'Director';
+  get('learner').value = 'Technicians';
   get('timeline').value = 'April';
   get('budget').value = 'PHP 100';
   get('composer').input();
@@ -50,7 +52,10 @@ async function test(topic,code='',match,origin='') {
     assert.ok(link.searchParams.get('body').includes('Systems Lab · '+source));
   } else assert.equal(link.searchParams.get('subject'), options[chosen]);
   const body = link.searchParams.get('body');
-  for (const id of ['scope','timeline','budget']) assert.ok(body.includes(get(id).value));
+  assert.equal(get('training-fields').hidden,chosen!=='training');
+  assert.equal(body.includes('Technicians'),chosen==='training');
+  if (chosen==='training')assert.ok(body.includes(code.startsWith('practice')?'US$1,200':'US$750'));
+  for (const id of ['scope','reviewer','timeline','budget']) assert.ok(body.includes(get(id).value));
   assert.equal(link.searchParams.size, 2);
   await get('copy').click();
   assert.equal(get('manual').hidden, false);
@@ -90,6 +95,14 @@ for(const bad of ['', 'w6mc.w6mc','v6tc.','v16mb','x6tb','w6mx','__proto__','v6m
                   'w6tc.v15tc.v6mr.s6tc.s6tr.w15tb.v6mb','w6mc&pilot=film','s6mr%20text'])
   editPlans.push(test('production','edit&cuts='+bad));
 Promise.all([
+  test('training','practice&from=callback',null,'The Callback'),
+  test('training','lesson&from=training',null,'Training pilot'),
+  test('training','practice&from=other%0AInjected'),
+  test('operations','handoff&from=folder',/knowledge handoff/,'The Red Folder'),
+  test('production','product&from=habi',/product film/,'HABI PAIR 64'),
+  test('production','ferry&from=ferry',/short animated ad/,'Last Boat Home'),
+  test('fractional','campaign&from=isla',/campaign results/,'Isla House'),
+  test('fractional','month&from=campaigns',/four weeks/,'Campaign services'),
   ...editPlans,
   test('production','edit&cuts=v15mc.s15tc.w15mc.w15tc.s15mc.v15tc',
       /9:16.*1:1.*16:9.*16:9.*1:1.*9:16.*See sailing times/s,labOrigin),
@@ -115,3 +128,21 @@ Promise.all([
   test('operations','film'),test('other','search'),test('operations','toString')
 ])
   .then(() => console.log('PASS: draft selection, recipient, special characters and both copy paths.'));
+
+// Customer edits and project context must survive the short mail-app route.
+const mail = require('../workshop/mail.js');
+const recipient = 'mailto:example@example.com';
+const callback = 'My crew\n\nPhoto excludes the ID.\nShow the ID and seal.\nScenario  /  test\n'+'Shot. '.repeat(400);
+const isla = 'Objective — Bookings\nChallenger — “A room with a view”\nGive each version its own budget.\n'+'Shot. '.repeat(400);
+for (const [text,cut,last] of [[callback,/\nScenario  \/  /,'and seal.'],[isla,/\nGive each version /,'a view”']]){
+  const message = mail.worksheet(recipient,'Pilot','Hi,\n',text,cut);
+  assert.ok(message.short && message.href.length<=1800);
+  assert.ok(new URL(message.href).searchParams.get('body').endsWith(last));
+  const edited = mail.worksheet(recipient,'Pilot','Hi,\n','Edited #1 + 50% & roof',cut);
+  assert.equal(new URL(edited.href).searchParams.get('body'),'Hi,\nEdited #1 + 50% & roof');
+}
+const huge = '📷'.repeat(850);
+const long = mail.draft(recipient,'Pilot',huge,'On site\n'+huge);
+assert.ok(long.short && long.href.length<=1800);
+assert.match(new URL(long.href).searchParams.get('body'),/^On site\n📷+…$/u);
+console.log('PASS: worksheet summaries, manual edits and long Unicode messages.');

@@ -1,0 +1,146 @@
+/* Work with me. A service selector, a screening card and a paper brief. */
+.commissions{
+  --gold:#f6cf91;--amber:#e2b470;--dim:#cfc6b6;--rule:#584d3c;
+  --type:Georgia,'Times New Roman',serif;
+  background:linear-gradient(155deg,#24221b,#151813 42%,#191813);
+  font:16px/1.55 system-ui,sans-serif;
+}
+.commissions [hidden]{display:none!important}
+.commissions :is(main,.folio-nav,.folio-foot){max-width:1120px;width:min(90%,1120px)}
+.commissions .signature{font:italic 1.48rem var(--type);letter-spacing:-.025em}
+.commissions .folio-nav,.commissions .folio-foot{font-size:.89rem}
+.commissions .folio-nav a{text-decoration:none}
+.commissions .folio-nav nav a:last-child{gap:.45rem;color:var(--cream)}
+.commissions a:is(:hover,:focus-visible){text-decoration:underline}
+.commissions :is(.kicker,.sample-label,.services span,aside strong){
+  font:normal .73rem/1.45 var(--ribbon);letter-spacing:.078em;text-transform:uppercase;color:var(--gold)
+}
+.commissions :is(h1,h2,h3,blockquote){font-family:var(--type);font-weight:400;letter-spacing:-.04em;line-height:1.04;text-wrap:balance}
+.opening{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(32px,4.2vw,61px) 0}
+.commissions h1{margin:9px 0 0;font-size:clamp(2.85rem,5.5vw,5.4rem)}
+.opening>p{max-width:38ch;color:#e1d8c7;font:italic clamp(1.25rem,2.03vw,1.65rem)/1.37 var(--type);letter-spacing:-.018em}
+.services{display:flex;gap:clamp(12px,4vw,60px);border-bottom:1px solid var(--rule)}
+.services a,.next{display:inline-flex;align-items:center;gap:.7rem;min-height:49px;text-decoration:none}
+.services a{position:relative;color:var(--dim);padding:0 0 7px}
+.services a[aria-current]{color:var(--gold)}
+.services a[aria-current]::after{content:'';position:absolute;bottom:-1px;inset-inline:0;background:var(--gold);height:3px}
+.services span{opacity:.85}
+.offer{margin-top:1.5rem;scroll-margin-top:88px}
+.scene-card{display:grid;grid-template-columns:1fr 1.12fr;background:#19362e;box-shadow:0 6px 25px #0002}
+#workflows .scene-card{background:#45251e}
+#campaigns .scene-card{background:#16353b}
+.pitch{padding:clamp(25px,3.25vw,48px);align-self:center}
+.pitch h2{font-size:clamp(2.45rem,4vw,3.8rem);margin:14px 0 18px}
+.pitch>p:not(.kicker){max-width:46ch;color:#f7efdf;line-height:1.52}
+.order-line{display:flex;align-items:center;gap:4px 1.25rem;flex-wrap:wrap;margin-top:24px}
+.order,.subtle,.play{display:inline-flex;align-items:center;font-size:.925rem;min-height:46px;line-height:1.25;text-decoration:none}
+.order{background:var(--gold);color:#241d11;font-weight:600;justify-content:space-between;gap:1.3em;padding:12px 17px;border-radius:3px}
+.order:hover{background:var(--cream)}
+.order span{font-size:1.15rem}
+.subtle{color:#ffe4b5;text-decoration:underline}
+.still{display:block;position:relative;isolation:isolate;overflow:hidden;min-height:270px;background:#2c291e;color:white}
+.still:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#130e09df,transparent 45%);z-index:-1}
+.still img{position:absolute;inset:0;object-fit:cover;object-position:55% center;width:100%;height:100%;z-index:-2}
+.sample-label{position:absolute;top:20px;right:20px;background:#17140dde;padding:6px 8px}
+.play{position:absolute;left:24px;bottom:20px;gap:12px;font-size:1rem;font-weight:600}
+.play i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#20191466;border:1px solid #fff7e8;font-style:normal;font-size:14px;padding-left:2px}
+.still:is(:hover,:focus-visible) i{color:#222;background:var(--gold)}
+.offer-details,.proofs,.correspondence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,6vw,85px);padding:clamp(34px,4.5vw,60px) 0}
+.offer-details h3{margin:.8rem 0 1rem;font-size:clamp(1.85rem,3vw,2.45rem)}
+.offer-details p:not(.kicker),.ledger p,.proofs p:not(.kicker),.correspondence aside p:not(.kicker){color:var(--dim);margin-top:.82em}
+.offer-details a:not(.order),.ledger a{color:var(--gold)}
+.next{margin-top:10px}
+.estimate{padding:20px 24px;background:#ffffff06;border:1px solid var(--rule);align-self:center}
+.commissions fieldset{border:0;margin:0;padding:0;min-width:0}
+.commissions legend{padding:0 0 .4em;font-size:.95rem;font-weight:600}
+.commissions fieldset label{display:flex;align-items:center;gap:.65rem;cursor:pointer;min-height:44px;font-size:.96rem}
+.commissions fieldset input{appearance:auto;flex:0 0 18px;width:18px;height:18px;min-height:0;accent-color:#f3c881;margin:0}
+.estimate label{border-top:1px solid var(--rule);padding:.66em 0;line-height:1.35}
+.estimate b{margin-left:auto;color:var(--gold);white-space:nowrap}
+.estimate small{display:block;font-size:.82rem;margin-top:.3em;color:var(--dim)}
+.estimate .order{margin-top:8px;width:100%}
+.estimate .small{font-size:.84rem}
+.ledger{border-top:1px solid var(--rule)}
+.ledger summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:25px;list-style:none;padding:17px 0;font-size:1.05rem}
+.ledger summary::-webkit-details-marker{display:none}
+.ledger summary::after{content:'+';font-size:1.35em;color:var(--gold)}
+.ledger[open] summary::after{content:'−'}
+.ledger[open]{padding-bottom:24px}
+.ledger p{max-width:76ch}
+.ledger blockquote{margin:18px 0 24px;font-size:clamp(1.75rem,3vw,2.25rem);font-style:italic;color:var(--gold)}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:780px}
+.frames canvas{display:block;width:100%;height:auto}
+.frames figcaption{font-size:.88rem;padding:9px 0}
+.proofs,.correspondence{border-top:1px solid var(--rule)}
+.proofs h2{font-size:clamp(1.6rem,2.52vw,2.2rem)}
+.proofs a{text-decoration:none}
+.correspondence{grid-template-columns:1fr 1.4fr;align-items:start}
+.correspondence aside{padding-block:1.4rem}
+.correspondence aside strong{display:block;margin:1.7rem 0 .45rem}
+.commissions .inquiry{margin:0;width:100%;scroll-margin-top:14px}
+.commissions .inquiry h2{font-size:clamp(2rem,3vw,2.5rem)}
+.commissions .inquiry .kicker{color:#73351f}
+.commissions .inquiry :is(input,textarea,select){font:16px/1.4 system-ui,sans-serif}
+.commissions .inquiry fieldset{margin-top:18px}
+.commissions .inquiry fieldset label{font-weight:400;margin:0}
+.commissions .inquiry fieldset input{accent-color:#18382c}
+.commissions .inquiry .folio-actions{margin-top:10px}
+@media(max-width:920px){
+ .commissions .opening>p{max-width:33ch}
+ .pitch{padding:25px}
+ .order-line{gap:4px 15px}
+ .order{gap:12px;padding-inline:13px}
+ .scene-card{grid-template-columns:1.1fr 1fr}
+ .offer-details,.proofs,.correspondence{gap:28px}
+}
+@media(max-width:760px){
+ .commissions .signature{font-size:1.24rem}
+ .commissions .folio-nav nav{gap:16px}
+ .commissions .folio-nav{padding-block:6px}
+ .commissions .folio-nav nav a{font-size:.85rem}
+ .commissions .folio-nav nav a:last-child span{display:none}
+ .commissions :is(.kicker,.sample-label,aside strong){font-size:.69rem}
+ .opening{display:block;padding:28px 0 15px}
+ .commissions h1{font-size:clamp(2.55rem,10vw,3rem);margin:6px 0 11px}
+ .commissions .opening>p{font-size:1.18rem;max-width:42ch}
+ .services{justify-content:space-between;gap:8px;font-size:clamp(.85rem,3.8vw,1rem)}
+ .services a{min-height:46px;padding:0}
+ .services span{display:none}
+ .offer{margin-top:18px;scroll-margin-top:80px}
+ .scene-card,.offer-details,.proofs,.correspondence{grid-template-columns:minmax(0,1fr)}
+ .pitch{padding:23px}
+ .pitch h2{font-size:clamp(2rem,8vw,2.65rem);margin:10px 0 13px}
+ .pitch>p:not(.kicker){font-size:.96rem}
+ .order-line{margin-top:17px;gap:1px 16px}
+ .order,.subtle{font-size:.89rem}
+ .still{min-height:0;aspect-ratio:16/9}
+ .sample-label{top:12px;right:12px;font-size:.64rem}
+ .play{bottom:9px;left:15px;font-size:.925rem}
+ .play i{width:35px;height:35px;font-size:.75rem}
+ .estimate{padding:18px}
+ .ledger summary{font-size:1rem}
+ .frames{gap:10px}
+ .proofs h2{margin:10px 0}
+ .correspondence aside{padding:0}
+ .correspondence .inquiry{grid-row:1}
+}
+@media(max-width:370px){
+ .commissions .signature{font-size:1.1rem}
+ .commissions .folio-nav nav{gap:11px}
+ .commissions .folio-nav nav a{font-size:.8rem}
+ .services a{font-size:.81rem}
+ .pitch{padding:19px 16px}
+ .pitch .order-line{gap:8px}
+ .pitch .order,.subtle{font-size:.8rem}
+ .pitch .order{padding-inline:10px;gap:7px}
+ .commissions fieldset label{font-size:.9rem;gap:.45rem}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .still img{transition:transform .5s ease}
+ .still:hover img{transform:scale(1.035)}
+}
+@media print{
+ .services,.folio-nav,.folio-foot,#composer,.order-line,.estimate .order,.still .play,.sample-label{display:none!important}
+ .commissions,.scene-card,.commissions *{background:white!important;color:#111!important;box-shadow:none!important}
+ .scene-card,.estimate,.proofs{break-inside:avoid}
+}

@@ -60,13 +60,15 @@
     ].join('\n');
   }
   function email(){
-    const body='Hi Hirro,\n\nCould you quote a short training film and price an interactive version separately?\n\n'+text.value.trim();
-    const uri='mailto:hirro.kuizon@gmail.com?subject='+encodeURIComponent('Training production inquiry · '+subject)+'&body=';
-    const packed=encodeURIComponent(body);
-    const longer=uri.length+packed.length>1950;
-    const link=$('inquiry');
-    link.href=uri+(longer?encodeURIComponent(body.slice(0,500).replace(/[\uD800-\uDBFF]$/,'')+'\n\n[Paste the full concept here or attach the saved text file.]'):packed);
-    $('copy-status').textContent=longer?'The email includes a short summary. Attach the saved file to include the full brief.':'';
+    const draft = BriefMail.worksheet('mailto:hirro.kuizon@gmail.com',
+      'The Callback / Training pilot · '+subject,
+      'Hi Hirro,\n\nCould you quote a short training film and price interactive practice separately?\n\n',
+      text.value,/\nScenario  \/  /);
+    $('inquiry').href=draft.href;
+    $('inquiry').hidden=!text.value.trim();
+    $('mail-note').textContent=!text.value.trim()?'Add a concept to continue.':draft.short?
+      'The email includes the main request. Copy or attach your full concept if you’d like to include every detail.':'Your full concept fits in this email draft.';
+    $('copy-status').textContent='';
   }
   $('concept').onsubmit=e=>{
     e.preventDefault();

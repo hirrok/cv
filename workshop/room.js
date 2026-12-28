@@ -100,7 +100,10 @@
      byId('manual').hidden=true;
      byId('status').textContent='';
      const body=lines.join('\r\n');
-     byId('draft').href='mailto:hirro.kuizon@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+     const mail=BriefMail.draft('mailto:hirro.kuizon@gmail.com',subject,body,body);
+     byId('draft').href=mail.href;
+     byId('mail-limit').hidden=!mail.short;
+     byId('mail-limit').textContent=mail.short?'Your email will contain a summary. Use Copy brief to paste the full text.':'';
      return body;
    }
    fields.forEach(key=>{byId(key).value=inputs[key]||'';byId(key).addEventListener('input',draft)});

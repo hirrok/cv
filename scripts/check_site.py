@@ -67,9 +67,25 @@ print(f"PASS: {count} references in {len(pages)} pages and Systems Lab return li
 print("PASS: six terminal programs, nested trace, assessment redirect and service-specific pilot briefs.")
 assert pages["cv.html"].xpath("//*[@id='experience']/h2/text()") == ["Professional experience"]
 assert pages["work.html"].xpath("//*[@id='case-studies']//h2/a/@href") == ["case-studies/nvidia-geforce-ph.html"]
-for slug, service in [("nvidia-geforce-ph", "fractional"), ("recon-plumbing", "operations")]:
+for slug, service, source in [("nvidia-geforce-ph", "fractional", "nvidia"), ("recon-plumbing", "operations", "recon")]:
     case = pages[f"case-studies/{slug}.html"]
-    assert case.xpath("//*[@id='transfer']//a/@href") == [f"../work.html?service={service}#brief"]
+    assert case.xpath("//*[@id='transfer']//a/@href") == [f"../work.html?service={service}&from={source}#brief"]
+    assert case.xpath("//header[contains(@class,'hero-layer-one')]//a[contains(@href,$src)]",src='&from='+source)
+work = pages["work.html"]
+assert work.xpath("//nav[@class='services']/a/@href") == ["#training", "#workflows", "#campaigns"]
+assert work.xpath("//section[@class='offer']/@id") == ["training", "workflows", "campaigns"]
+assert work.xpath("//*[@id='packages']//input/@value") == ["lesson", "practice"]
+assert work.xpath("//*[@id='revision']//canvas/@id") == ["rough", "revised"]
+for project, interest, source in [
+        ("the-callback", "training", "callback"), ("red-folder", "operations", "folder"),
+        ("isla-house", "fractional", "isla"), ("product-spotlight", "production", "habi"),
+        ("last-boat-home", "production", "ferry")]:
+    links = pages[project+".html"].xpath("//a/@href")
+    assert any(link.startswith("work.html?service="+interest+"&") and
+               link.endswith("&from="+source+"#brief") for link in links), project
+for target in ("work.html", "media-lab.html", "the-callback.html"):
+    assert base+target in pages["cv.html"].xpath("//a/@href")
+print("PASS: three service paths, training estimate, review frames, five project inquiries and CV links.")
 assert pages["classic.html"].xpath("//footer/a[@href='index.html']")
 print("PASS: Systems Lab, case study briefs and explicit Classic navigation.")
 
@@ -113,7 +129,9 @@ for i, items in enumerate([['journal','media'], ['cv','work','index'], ['lab','c
     assert panel == items, (i, panel)
 assert home.xpath("//main//a[@data-open='media' and contains(@aria-label,'Wall photographs')]")
 # The two objects on the archive shelf open distinct destinations without a dialog.
-external = home.xpath("//main//a[not(@data-open)]")
+card, = home.xpath("//main//a[@class='calling-card' and @href='work.html' and not(@data-open)]")
+assert card.xpath("ancestor::section[@id='station-1']") and 'Work with me' in card.text_content()
+external = home.xpath("//main//a[not(@data-open) and not(@class='calling-card')]")
 assert len(external) == 2
 camera, = (link for link in external if "slr" in link.get("class", "").split())
 radio, = (link for link in external if "radio" in link.get("class", "").split())

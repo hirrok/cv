@@ -1,4 +1,4 @@
-/* Introduction and project links for the RECON case study. */
+/* Introduction and project links for both client case studies. */
 .hero-layer-one { min-height: min(90svh, 770px); padding: 7rem 2.5rem 3rem; justify-content:center; align-items:flex-start }
 .hero-layer-one .hero-title { font-size: clamp(2rem, 4.3vw, 3.45rem); text-wrap: balance; margin-bottom: 1rem; overflow-wrap:anywhere }
 .hero-layer-one .hero-sub { max-width: none; font-size: 1rem; color:#c4c3be }
@@ -16,4 +16,23 @@
   .hero-layer-one { min-height: auto }
   .mission-row { flex-wrap:wrap }
   .mission-label { min-width: 8rem }
+}
+
+.case-hire {display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:.87rem;text-underline-offset:.26em}
+.case-links a:not(.scroll-cue) {color:#e4e1dc}
+.hero-layer-one .hero-sub {max-width:710px;line-height:1.58}
+.hero-layer-one .case-study-kicker {line-height:1.5}
+.case-result {line-height:1.56}
+@media(max-width:720px) {
+  nav {padding-block:.35rem}
+  .hero-layer-one {padding-top:5.7rem}
+  .hero-layer-one .hero-title {line-height:1.12}
+  .hero-layer-two {scroll-margin-top:1rem}
+}
+/* Long English terms and source labels must wrap inside the archive grid. */
+.diagnosis-card,.archive-card,.archive-card-title,.principle-text,.metric-card,.archive-card-desc{
+  min-width:0;overflow-wrap:anywhere
+}
+@media(max-width:480px){
+ .archive-card-head{flex-wrap:wrap;gap:.4rem}
 }

@@ -31,3 +31,11 @@ if __name__ == '__main__':
             ('payback','brief',1), ('pre','open',2)]
         db.close()
     print('PASS: aggregate counts only, no public totals or form values.')
+
+from inquiry_counts import count
+
+assert count(['The Callback / Training pilot · Field service', '',
+              'The Callback / Field training pilot', 'Isla House / Campaign test',
+              'NVIDIA case study / Campaign management or a fractional role',
+              'An edited subject']) == {'The Callback': 2, 'Isla House': 1, 'NVIDIA': 1, 'Other': 1}
+print('PASS: qualified inquiry totals by source, including unknown subjects.')

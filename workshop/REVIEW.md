@@ -48,6 +48,14 @@ Tap the computer once. Inspect the signed receipt, cite 450 and rewind. Check th
 
 In Isla House, play all 27 seconds with and without ambient sound. Switch cuts, scrub and return after rotating. Pick an ad, switch from qualified leads to paid bookings and verify that the lowest cost changes from Room 07 to Weekend. The storyboard should reflect the chosen location for the key. Print the board and check the downloaded plain text. A changed selection must leave edited text intact until a rebuild is confirmed.
 
+## R15.1 · Work with me
+
+Keep the approved R15.0 snapshot on `release/r15-0-approved-20261229`. Verify the desk card, nameplate, gallery and index independently. Open each service URL directly, navigate back and switch offers. In portrait and landscape, compare the seal alone with the complete B-12 label and seal. Choose film plus practice, check the US$1,200 example in the draft, switch to film only and check US$750. Keep the edited brief intact. Confirm the address and manual copy option are available.
+
+Check the inquiry on each poster’s project before playing. Verify NVIDIA and RECON show the hiring action before the archive. Open the published article and the two-page PDF. In The Red Folder, open the handoff fields while the order is selected. The order must never confirm delivery. Test both rounds. Check The Callback and Isla House draft summaries, including an edited worksheet and a long entry. Exit the mail composer without sending.
+
+For a buyer test, give five first-time visitors 30 seconds on a phone. Record how many can explain the offer, indicative cost, example and next step unaided. Aim for four of five.
+
 ## Checks
 
 Run the release checks in the repository README. Check the narrow and wide layouts, side movement, keyboard focus, direct links, browser back behavior, fallback documents, video controls, all draft topics, and optional audio. In iOS Chrome, test the shelf, desk and bench with both browser bar heights. Start a swipe as the browser bar moves, rotate the device, close the portfolio index, and check the photos, notebook, last page and audio links. The cup has no action. A tap should leave no white outline on the paperweight. Keyboard focus must stay visible.

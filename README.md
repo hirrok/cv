@@ -4,6 +4,14 @@ Static portfolio published through GitHub Pages. Open `index.html` for the homep
 
 Serve locally with `python -m http.server 8000`. There is no build step.
 
+## Work with me · R15.1
+
+The desk card opens [Work with me](work.html). Share [training and film](work.html#training), [workflows](work.html#workflows) or [campaigns](work.html#campaigns) directly. The [revision example](work.html#revision) uses the same camera and artwork as The Callback. Prices are examples in USD and the first cut is a target after approval of the supplied materials. Confirm the fee, scope, rights and dates before starting.
+
+Each of the five projects offers a related inquiry before playback. Visitors can edit a draft, open an email app or copy the brief. Long drafts show a notice when the email carries a summary. No brief is submitted to the site.
+
+For a private count of qualified inquiries by source, use one original subject per received conversation with a real task, reviewer and timing. Exclude tests and follow-ups. Run `python3 -B scripts/inquiry_counts.py < /path/to/private-subjects.txt` outside the public site data, with the input file kept outside this repository. The script prints grouped counts only. Keep draft actions and copies separate from received mail. A buyer can change the subject or email directly, so attribution may be incomplete.
+
 ## Workshop
 
 The homepage uses illustrated links to the CV, case studies, Project Gallery, Field Journal, The Red Folder, contact and Classic. The brass paperweight on the drawing opens the index. The archive, desk and bench support touch scrolling and keyboard movement. Direct links remain usable without a dialog. The project brief stays on the visitor’s device.
@@ -116,10 +124,10 @@ These checks cover the workshop controls, native content, public indexing, demo 
 
 ## Portfolio links
 
-- Production clients can open [the independent animation sample](production.html) directly. Keep its captioned excerpt separate from confidential work.
+- Production clients can open [the training pilot](production.html) or [the independent animation sample](production.html#office) directly. Keep its captioned excerpt separate from confidential work.
 - [Operations](operations.html) links the field-job case study to the workflow demo.
 - [Fractional work](fractional.html) links the community management case study and CV.
-- [Selected work](work.html) also hosts the inquiry at [#brief](work.html#brief). The three service pages preselect the relevant topic. The visitor controls sending in their email app. A plain email link and manual copy fallback remain available.
+- [Work with me](work.html) hosts the inquiry at [#brief](work.html#brief). The three service pages preselect the relevant topic. The visitor controls sending in their email app. A plain email link and manual copy fallback remain available.
 
 ### R14.5b · Component Studio
 

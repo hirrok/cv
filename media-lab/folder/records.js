@@ -7,9 +7,11 @@
     absent:   ['RC–17','Missing receipt','Programs received','—','06 Jul 2007 · Index only','Missing']
   };
   function record(round, id){
+    if ((round!==1 && round!==2) || !['order','dispatch','receipt'].includes(id))return null;
     return ledger[round===2 && id==='receipt'?'absent':id];
   }
   function review(round, id, action, inspected){
+    if (!record(round,id) || !['cite','hold'].includes(action))return {note:'Choose a record, then cite it or hold the reply.'};
     if (action==='hold'){
       if (round===1)return {note:'Check the receipt first. The team may already have enough evidence to confirm a quantity.'};
       if (!inspected)return {note:'Check the receipt tab before escalating. The delivery team will need to know which record to look for.'};
@@ -17,6 +19,7 @@
     }
     if (id==='order')return {note:'500 was ordered. The buyer cannot tell you what reached the stage door. Check the other records.'};
     if (id==='dispatch')return {note:'Dispatch counted the packed programs. Only the receiving team can confirm what arrived.'};
+    if (!inspected)return {note:'Inspect the signed receipt before citing it.'};
     if (round===2)return {note:'An index entry cannot prove delivery. Hold the reply and request the missing evidence.'};
     return {ok:true, note:'Ready for review. “We received 450 programs, according to signed receipt RC–17. We cannot verify delivery of the remaining 50.”'};
   }

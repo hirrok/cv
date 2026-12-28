@@ -283,3 +283,17 @@ html:has(dialog[open]){overflow:hidden}
  .switch button[aria-pressed=true]{outline:2px solid ButtonText}
  .pill,.switch,.close,.trade-link{border:1px solid ButtonText}
 }
+
+/* Keep the project inquiry outside the chapter list on phones. */
+.bar .brand-detail{margin-left:-.4em}
+.bar .nav-brief{white-space:nowrap;flex-shrink:0}
+@media(max-width:880px){
+ .bar{gap:10px}
+ .bar .nav-brief,.bar .back{font-size:14px;gap:4px}
+ .bar .brand{margin:0 auto}
+}
+@media(max-width:425px){
+ .bar .brand-detail{display:none}
+ .bar .brand{gap:6px}
+}
+@media(max-width:350px){.bar .brand i{display:none}}

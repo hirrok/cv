@@ -6,7 +6,7 @@ Serve locally with `python -m http.server 8000`. There is no build step.
 
 ## Workshop
 
-The homepage uses illustrated links to the CV, case studies, Project Gallery, Field Journal, Systems Lab, contact and Classic. The brass paperweight on the drawing opens the index. The archive, desk and bench support touch scrolling and keyboard movement. Direct links remain usable without a dialog. The project brief stays on the visitor’s device.
+The homepage uses illustrated links to the CV, case studies, Project Gallery, Field Journal, The Red Folder, contact and Classic. The brass paperweight on the drawing opens the index. The archive, desk and bench support touch scrolling and keyboard movement. Direct links remain usable without a dialog. The project brief stays on the visitor’s device.
 
 The wall photographs open the [Project Gallery](media-lab.html). The AM radio above the SLR opens [Ibig Sabihin on Apple Podcasts](https://podcasts.apple.com/ph/podcast/ibig-sabihin/id1696273985). The SLR opens YouTube. The [Ibig Sabihin listening guide](media-lab/ibig-sabihin.html) links to both podcast episodes. The former journal address redirects old bookmarks. Keep redirects out of the sitemap.
 
@@ -57,9 +57,15 @@ To add an AI Core note, copy the welcome page in `journal/`, remove `data-kind="
 
 Run `python3 scripts/sync_journal.py` to refresh the HTML metadata, structured data, index cards, workshop links, fallback text, page turns and sitemap. Keep the generated changes with the article. Refresh the workshop script version in `index.html` when the deck changes. The release checks use `--check` to catch stale copies. Pages remain static and work without JavaScript.
 
-## Systems Lab · R14.1
+## R14.9 · The Red Folder
 
-The workshop computer opens [Systems Lab](systems-lab.html). The power key returns to the systems bench. Keyboard shortcuts 1–6 and the Tools drawer reach the same pages. Use `help` for names, `trace` for the lead routing example, `brief` for the current offer and `exit` for the workshop.
+The computer opens [The Red Folder](red-folder.html) directly. The poster opens the same page. Return to the bench with Workshop, or to the poster with Gallery. The signed delivery receipt supports 450 programs. Rewind and inspect the absent receipt before holding the draft. A missing entry cannot establish a count. The separate service desk reuses the at-risk lead review, the decision log and the payback calculator.
+
+The mystery uses fictional records and deterministic rules. No model, storage, analytics, messages or uploads are involved. The optional plan accepts sample details, allows editing, and supports local copy or text download. Opening an email only prepares a draft. The Red Folder uses original AI-assisted illustration and a new case based on the independent short. The source film and the approved R14.7 workshop art remain intact.
+
+## Systems Lab · R14.1 archive
+
+[Systems Lab](systems-lab.html) and the individual tools remain available at their original URLs. The power key returns to the systems bench. Keyboard shortcuts 1–6 and the Tools drawer reach the same pages. Use `help` for names, `trace` for the lead routing example, `brief` for the current offer and `exit` for the workshop.
 
 | Program | Interactive exercise | Visitor takeaway |
 | --- | --- | --- |

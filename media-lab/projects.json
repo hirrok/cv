@@ -12,6 +12,17 @@
     "minutes": 1
   },
   {
+    "id": "red-folder",
+    "title": "The Red Folder",
+    "category": "AI handoff",
+    "minutes": 2,
+    "cover": "media-lab/folder/cover.webp",
+    "width": 1280,
+    "height": 720,
+    "hook": "Ma’am retired. What can you prove?",
+    "page": "red-folder.html"
+  },
+  {
     "id": "product-spotlight",
     "title": "HABI PAIR 64",
     "category": "Product",

@@ -1,0 +1,55 @@
+// Keep the editable copy in this document. Only an explicit tap opens the mail app.
+(function(){
+  'use strict';
+  const form = document.querySelector('[data-plan]');
+  const byId = id => document.getElementById(id);
+  const box = byId('plan-text'), panel = byId('plan-result'), status = byId('plan-status');
+  const email = byId('plan-mail'), subject = form.dataset.plan;
+  const destination = 'mailto:hirro.kuizon@gmail.com?subject='+encodeURIComponent(subject)+'&body=';
+  const greeting = 'Hi Hirro,\n\nI’d like to discuss this project.\n\n';
+  let previous = '', edited = false;
+  function sync(){
+    const ready = Boolean(box.value.trim());
+    for(const control of [email,byId('plan-save'),byId('plan-copy')])control.hidden = !ready;
+    const full = destination+encodeURIComponent(greeting+box.value);
+    const long = full.length>1800;
+    email.href = long?destination+encodeURIComponent(greeting+'I’ll include my plan separately.'):full;
+    byId('mail-hint').textContent = !ready?'Add some text to continue.':long?
+      'The email will open with a short introduction. Attach your saved plan before sending.':
+      'Opens an email draft for your review. Remove any confidential details before sending.';
+    status.textContent = '';
+  }
+  box.addEventListener('input',()=>{edited = true;sync()});
+  byId('plan-copy').onclick = async()=>{
+    try {
+      await navigator.clipboard.writeText(box.value);
+      status.textContent = 'Copied to your clipboard.';
+    } catch {
+      box.focus();box.select();box.setSelectionRange(0,box.value.length);
+      status.textContent = 'Use Copy on the selected text.';
+    }
+  };
+  byId('plan-save').onclick = ()=>{
+    const a = document.createElement('a');
+    const url = URL.createObjectURL(new Blob([box.value],{type:'text/plain;charset=utf-8'}));
+    a.href = url;
+    a.download = form.dataset.file+'.txt';
+    document.body.append(a);
+    a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    status.textContent = 'Text file prepared. On a phone, use Share to save it if a preview opens.';
+  };
+  function show(){
+    panel.hidden = false;
+    byId('plan-title').focus({preventScroll:true});
+    panel.scrollIntoView({block:'start'});
+  }
+  // Keep manual edits if the visitor revisits their choices.
+  window.projectPlan = function(text){
+    if (previous===text){show();return}
+    if (edited && !window.confirm('Replace your edited plan with the new one?'))return;
+    previous = text;
+    box.value = text;edited = false;
+    sync();show();
+  };
+})();

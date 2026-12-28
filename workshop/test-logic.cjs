@@ -121,8 +121,8 @@ for (const entry of CASES) {
   for (const field of [entry.title, entry.meta, entry.body, entry.note, ...entry.metrics.flat()])
     assert.ok(cases.includes(prose(field)), 'Case mismatch for ' + entry.title + ' / ' + field);
 }
-assert.ok(markup.includes('href="systems-lab.html" data-open="lab"'));
-assert.ok(!markup.includes('id="sheet-lab"'), 'The computer should boot the terminal in one tap');
+assert.ok(markup.includes('href="red-folder.html" data-open="lab"'));
+assert.ok(!markup.includes('id="sheet-lab"'), 'The computer should open The Red Folder in one tap');
 for(const route of ['classic.html','cv.html','#inspect-index','#inspect-contact','media-lab.html','work.html','work.html#brief'])
   assert.ok(markup.includes('href="'+route+'"'),route);
 assert.match(markup,/name="robots" content="index,follow"/);

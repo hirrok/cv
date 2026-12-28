@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>The Red Folder · AI knowledge handoff | Hirro Kuizon</title>
+  <meta name="description" content="Ma’am retired on Friday. Check an old Manila archive, decide what an assistant can prove and make a handoff plan for your own team.">
+  <meta name="theme-color" content="#081f1f">
+  <link rel="canonical" href="https://hirrok.github.io/cv/red-folder.html">
+  <meta property="og:url" content="https://hirrok.github.io/cv/red-folder.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Red Folder · An office mystery">
+  <meta property="og:description" content="One file. Two versions of Monday morning. What can the records prove?">
+  <meta property="og:image" content="https://hirrok.github.io/cv/media-lab/folder/cover.webp">
+  <link rel="stylesheet" href="media-lab/desk.css?v=14.9">
+  <link rel="stylesheet" href="media-lab/folder/office.css?v=14.9">
+  <script defer src="media-lab/takeaway.js?v=14.9"></script>
+  <script defer src="media-lab/folder/records.js?v=14.9"></script>
+  <script defer src="media-lab/folder/office.js?v=14.9"></script>
+</head>
+<body>
+<main class="wrap" id="top">
+  <header class="head">
+    <a href="media-lab.html#red-folder">Gallery</a>
+    <span class="identity">Manila <i></i> Records</span>
+    <a href="index.html#station-2">Workshop ↗</a>
+  </header>
+  <section id="scene" aria-label="The Red Folder">
+    <div id="intro">
+      <figure class="cover"><img width="1280" height="720" fetchpriority="high" src="media-lab/folder/cover.webp" alt="A red folder marked 2007 on the desk in the morning sun."></figure>
+      <div class="intro-type">
+        <p class="meta"><span class="dot"></span> Monday &nbsp; / &nbsp; 08.06 am</p>
+        <h1 id="title" tabindex="-1">The Red<br>Folder</h1>
+        <p class="story">Ma’am retired on Friday. It’s Monday, and only she knew where to find the 2007 file.</p>
+        <div class="row">
+          <button id="open" class="prime" hidden>Open the file <span>→</span></button>
+          <span class="meta time">~2 min</span>
+        </div>
+        <noscript>Enable JavaScript to investigate the file. You can also watch the original film below.</noscript>
+      </div>
+    </div>
+    <div id="desk" hidden>
+      <div class="day"><div class="meta"><span class="dot"></span> <span id="version"></span></div><button id="reset" type="button">Restart</button></div>
+      <h2 tabindex="-1" id="task">How many printed programs arrived on opening night?</h2>
+      <p class="muted" id="instruction"></p>
+      <div class="investigate">
+        <div class="archive">
+          <div id="files" role="group" aria-label="Inspect a record">
+            <button data-file="order" aria-pressed="true">Order</button>
+            <button data-file="dispatch" aria-pressed="false">Dispatch</button>
+            <button data-file="receipt" aria-pressed="false">Receipt</button>
+          </div>
+          <div id="sheet" aria-live="polite" aria-atomic="true">
+            <div class="meta"><span>Teatro Luz</span><span id="ref"></span></div>
+            <div class="doc-name" id="doc"></div>
+            <div class="entry"><span id="action"></span><strong id="count"></strong></div>
+            <div class="byline"><span id="issuer"></span><b id="stamp"></b></div>
+          </div>
+        </div>
+        <div class="decision">
+          <p class="meta" id="decision-label">Assistant · Draft review</p>
+          <p id="proposal"></p>
+          <div id="choices">
+            <button class="prime" id="cite">Use this record</button>
+            <button id="hold">Hold for proof</button>
+          </div>
+          <div id="feedback" role="status"></div>
+          <button class="prime" id="next" hidden></button>
+        </div>
+      </div>
+    </div>
+    <div id="result" hidden>
+      <p class="meta"><span class="dot"></span> Review complete / 02 decisions</p>
+      <h2 id="outcome" tabindex="-1">One missing page changes the answer.</h2>
+      <div class="entries">
+        <article><span class="meta">01 &nbsp; / &nbsp; Cited</span><h3>450 confirmed</h3><p>The signed receipt supports 450. The 50 remaining programs need a separate check.</p><p class="source">Source &nbsp; / &nbsp; RC–17 · Stage door</p></article>
+        <article><span class="meta">02 &nbsp; / &nbsp; Held</span><h3>Delivery unknown</h3><p>With the receipt missing, the assistant can prepare an internal request. A person has to verify delivery.</p><p class="source">Assigned &nbsp; / &nbsp; Delivery lead</p></article>
+      </div>
+      <div class="row"><a href="#handoff" class="btn prime">Map my own handoff ↓</a><button id="play-again">Replay</button></div>
+    </div>
+  </section>
+  <div class="caption"><p>Fictional records · Scripted AI simulation · No replies are sent</p><a href="production.html">Watch the original short ↗</a></div>
+  <section class="plan" id="handoff">
+    <div>
+      <p class="meta">AI Core &nbsp; / &nbsp; Knowledge handoff</p>
+      <h2>Who does your team always have to ask?</h2>
+      <p class="lead muted">Start with one question that stalls work when someone is away. Get an editable plan for a private assistant that cites your files and flags gaps for review.</p>
+      <p class="fine">Use sample details here. Your answers stay on this page until you choose to share them. Save your plan before leaving.</p>
+    </div>
+    <form id="handoff-form" data-plan="The Red Folder / Knowledge assistant pilot" data-file="Knowledge-handoff" autocomplete="off">
+      <label for="question">What keeps coming up?</label>
+      <input id="question" placeholder="How many programs arrived?" maxlength="150">
+      <label for="record">Which record proves it?</label>
+      <input id="record" placeholder="Signed delivery receipt" maxlength="100">
+      <label for="reviewer">Who checks a missing record?</label>
+      <input id="reviewer" placeholder="Delivery lead" maxlength="80">
+      <button class="prime" type="submit">Build my handoff plan ↓</button>
+      <p class="fine">Leave a field blank to use the example shown.</p>
+    </form>
+    <noscript><a href="work.html?service=operations#brief">Discuss a workflow</a></noscript>
+  </section>
+<section id="plan-result" hidden>
+  <h3 id="plan-title" tabindex="-1">Your handoff plan</h3>
+  <label for="plan-text" class="edit-label">Edit before sharing</label>
+  <textarea class="edit" id="plan-text" rows="13" maxlength="4000" autocomplete="off" spellcheck="true"></textarea>
+  <div class="row">
+    <button id="plan-copy" type="button">Copy</button>
+    <button id="plan-save" type="button">Save .txt</button>
+    <a class="btn prime" id="plan-mail" href="mailto:hirro.kuizon@gmail.com">Discuss a pilot →</a>
+  </div>
+  <p class="fine" id="mail-hint"></p>
+  <p id="plan-status" class="fine" role="status"></p>
+</section>
+  <section class="after">
+    <p class="meta">Another shift &nbsp; / &nbsp; Service desk</p>
+    <h3>One inquiry fell through.</h3>
+    <p>Pick up the overdue lead, inspect the approval queue and estimate what a faster reply could save.</p>
+    <div class="row"><a href="growth-operations-command-center.html?week=risk">Take the inbox →</a><a href="operations.html">Workflow services</a></div>
+  </section>
+  <footer class="base"><a href="media-lab.html#red-folder">← Gallery</a><span>Hirro Kuizon / The Red Folder</span><a href="#top">Top ↑</a></footer>
+</main>
+</body>
+</html>

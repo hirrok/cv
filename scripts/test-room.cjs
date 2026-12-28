@@ -154,7 +154,7 @@ assert.equal(inspector.scrollTop, 80);
 get('dismiss').click();
 assert.equal(focused, plate);
 
-follow('lab', 'systems-lab.html', false);
+follow('lab', 'red-folder.html', false);
 assert.ok(!inspector.open);
 location.hash = '#station-2';
 window.fire('hashchange');

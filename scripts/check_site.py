@@ -104,7 +104,7 @@ assert not home.xpath("//nav | //div[@class='wayfinding']")
 routes = {
     "index": "#inspect-index", "cv": "cv.html", "media": "media-lab.html",
     "work": "work.html", "contact": "#inspect-contact", "journal": "journal.html",
-    "lab": "systems-lab.html"
+    "lab": "red-folder.html"
 }
 # A set alone cannot detect two pins for the same route.
 assert sorted(home.xpath("//main//a/@data-open")) == sorted(routes)
@@ -136,14 +136,14 @@ for page, url in routes.items():
     assert len(link.xpath('descendant-or-self::*[contains(concat(" ", normalize-space(@class), " "), " pin ")]')) == 1, page
     if page == "lab":
         assert not home.xpath("//template[@id='sheet-lab']")
-        assert home.xpath("//*[@id='inspect-lab']//a[@href='systems-lab.html']")
+        assert home.xpath("//*[@id='inspect-lab']//a[@href='red-folder.html']")
     else:
         assert len(home.xpath(f"//template[@id='sheet-{page}']//h2")) == 1
     assert all(href == url for href in home.xpath(f"//a[@data-open='{page}']/@href")), page
 for index_id in ("sheet-index", "inspect-index"):
     index_links = home.xpath(f"//*[@id='{index_id}']//a/@href")
     assert index_links.count("classic.html") == 1
-    assert {"cv.html", "media-lab.html", "work.html", "journal.html", "systems-lab.html",
+    assert {"cv.html", "media-lab.html", "work.html", "journal.html", "red-folder.html",
             "work.html#brief"} <= set(index_links)
 assert home.xpath("//template[@id='sheet-index']//a[@data-open='contact']")
 assert home.xpath("//*[@id='inspect-contact']//a[@href='work.html#brief']")
@@ -163,7 +163,7 @@ assert film.get("poster") == "workshop/office-scene.jpg"
 subprocess.run([sys.executable, str(root / "scripts/sync_media.py"), "--check"], check=True)
 media = pages["media-lab.html"]
 catalog = json.loads((root/'media-lab/projects.json').read_text(encoding='utf-8'))
-assert [item["id"] for item in catalog[:3]] == ['the-callback', 'product-spotlight', 'last-boat-home']
+assert [item["id"] for item in catalog] == ['the-callback', 'red-folder', 'product-spotlight', 'last-boat-home']
 for page in (media, home):
     gallery, = page.xpath("//section[@class='lab-gallery']")
     posters = gallery.xpath(".//div[@class='gallery-posters']/a[@class='lab-poster']")
@@ -181,6 +181,9 @@ for page in (media, home):
         for ref in (link.get("aria-labelledby")+' '+link.get("aria-describedby")).split():
             assert link.xpath('.//*[@id=$ref]',ref=ref)
         assert pages[item['page']].xpath("//a[@href=$uri]",uri='media-lab.html#'+item['id'])
+assert pages["red-folder.html"].xpath('//a[@href="index.html#station-2"]')
+assert len(pages["red-folder.html"].xpath('//button[@data-file]')) == 3
+assert pages["production.html"].xpath('//a[@href="red-folder.html"]')
 assert catalog[0]['minutes'] == 1 and catalog[0]['duration'] == '00:12'
 assert pages["case-studies/recon-plumbing.html"].xpath('//a[@href="../field-to-search.html"]')
 assert pages[programs[1]].xpath('//section[@class="ticket"]//a[@href="roi-estimator.html"]')
@@ -370,3 +373,5 @@ for name, kind in [('production.html','VideoObject'),(article_path,'Article')]:
         if 'datePublished' in item:
             assert item['datePublished'] == doc.xpath('//time/@datetime')[0]
 print(f"PASS: journal, film metadata and {len(public)} public pages in the sitemap.")
+
+subprocess.run(['node', str(root/'scripts/test-folder.cjs')], check=True)

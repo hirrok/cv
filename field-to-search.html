@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#191710">
+  <title>Field notes to SEO content · Systems Lab | Hirro Kuizon</title>
+  <meta name="description" content="Turn a fictional service record into a search brief. Check the evidence, choose a customer question and save a draft for owner review.">
+  <link rel="canonical" href="https://hirrok.github.io/cv/field-to-search.html">
+  <meta property="og:title" content="Field notes to SEO content · Systems Lab">
+  <meta property="og:description" content="Turn a fictional service record into a search brief. Check the evidence, choose a customer question and save a draft for owner review.">
+  <meta property="og:url" content="https://hirrok.github.io/cv/field-to-search.html">
+  <meta property="og:image" content="https://hirrok.github.io/cv/workshop/panorama.webp">
+  <link rel="stylesheet" href="lab/terminal.css?v=14.0">
+  <script src="lab/terminal.js?v=14.0" defer></script>
+  <script src="lab/field.js?v=14.0" defer></script>
+</head>
+<body data-program="field">
+<a class="skip" href="#programs">Choose a program</a>
+<main class="station">
+  <div class="machine">
+    <header class="casing">
+      <a class="brand" href="systems-lab.html" aria-label="Systems Lab home"><span aria-hidden="true" class="stripe"></span>Systems Lab</a>
+      <span class="vents" aria-hidden="true"></span>
+      <a id="exit" class="off" href="index.html#station-2" aria-label="Power off and return to the workshop"><span aria-hidden="true">⏻</span> Workshop</a>
+    </header>
+    <div class="glass">
+      <div class="screen">
+        <div class="signal"><span>03 / Search content</span><small>Simulation</small></div>
+        <noscript>Enable JavaScript to run the exercises. Explore the examples and project briefs below.</noscript>
+        <div id="program">
+<section>
+  <h1>Field notes to search</h1>
+  <p class="sub">Answer a customer using a sample job log.</p>
+  <div class="split">
+    <div class="record"><label for="job">Source record</label>
+      <select id="job"><option value="0">01 / Plumbing visit</option><option value="1">02 / Private dining</option></select>
+      <p id="source-note">Laundry trap cleared of lint. Two test cycles drained normally. No warranty recorded.</p>
+    </div>
+    <div>
+      <fieldset><legend id="question">What did the crew do?</legend>
+        <label class="choice"><input type="checkbox" id="claim-0"><span id="label-0">Cleared lint from the trap</span></label>
+        <label class="choice"><input type="checkbox" id="claim-1"><span id="label-1">Guaranteed a permanent fix</span></label>
+        <label class="choice"><input type="checkbox" id="claim-2"><span id="label-2">Ran two successful test cycles</span></label>
+      </fieldset>
+    </div>
+  </div>
+  <p id="field-note" class="prompt" role="status">Choose two verified facts.</p>
+  <div class="row"><button id="verify" class="primary">Build search brief →</button><button class="quiet" id="field-reset">Reset</button></div>
+  <div class="result" id="field-result" tabindex="-1" hidden>
+    <h2>Draft for owner review</h2>
+    <pre id="page-copy"></pre>
+    <button data-save="page-copy" class="primary">Save brief ↓</button>
+  </div>
+</section>
+        </div>
+        <output id="notice" role="status"></output>
+        <textarea id="manual-copy" rows="4" aria-label="Copy this report" readonly hidden></textarea>
+        <form id="console" autocomplete="off">
+          <label for="command"><span aria-hidden="true">HK&gt;</span><span class="sr">Terminal command</span></label>
+          <input id="command" name="command" maxlength="32" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Type help or tap a key" aria-describedby="feedback">
+          <button class="enter" aria-label="Run command">↵</button>
+        </form>
+        <output id="feedback" role="status"></output>
+      </div>
+    </div>
+    <div class="bank" id="programs" role="group" aria-label="Terminal programs">
+      <a class="key" href="systems-lab.html"><i>01</i><span>Video QA</span></a><a class="key" href="growth-operations-command-center.html"><i>02</i><span>Leads</span></a><a class="key" href="field-to-search.html" aria-current="page"><i>03</i><span>Search</span></a>
+      <button class="key aux" id="more" aria-controls="tools" aria-expanded="false"><i>···</i><span>Tools</span></button>
+    </div>
+    <section class="drawer" id="tools" aria-label="Additional tools">
+      <a href="automation-workflow-trace.html"><i>04</i>Automation trace <span>↗</span></a><a href="opportunity-intelligence.html"><i>05</i>Opportunity assessment <span>↗</span></a><a href="roi-estimator.html"><i>06</i>Automation payback <span>↗</span></a>
+    </section>
+  </div>
+  <section class="ticket" aria-label="Project offer">
+    <div><span class="stamp">Hirro Kuizon / Pilot</span><h2>One job, one useful page</h2><p>I’ll turn one completed job into an owner-verified service page with a search measurement plan. Repeat monthly if the pilot works.</p></div>
+    <div class="links">
+      <a class="hire" id="brief" href="work.html?service=operations&amp;pilot=search#brief">Quote a search pilot →</a>
+      <a href="case-studies/recon-plumbing.html">Read the RECON case study ↗</a>
+    </div>
+  </section>
+  <footer><span>Local demo · No live AI calls or automatic sending</span><a href="index.html#station-2">Return to the workshop</a></footer>
+</main>
+</body>
+</html>

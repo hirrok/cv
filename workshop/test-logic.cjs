@@ -1,8 +1,8 @@
 /* Workshop deterministic state and navigation tests. No DOM rendering claimed. */
 const assert=require('node:assert/strict');
-const {initial,transition,legacyTarget,stationIndex,limits,JOURNAL,CAREER,CASES,SYSTEMS}=require('./workshop.js');
+const {initial,transition,legacyTarget,stationIndex,limits,JOURNAL,CAREER,CASES}=require('./workshop.js');
 let s=initial();
-assert.equal(s.powered,false);assert.equal(s.envelope,false);
+assert.equal(s.envelope,false);
 for(const k of ['journal','cv','work']){
  s=transition(s,k+'-prev');assert.equal(s[k],0);
  for(let i=0;i<limits[k]+2;i++)s=transition(s,k+'-next');
@@ -11,12 +11,6 @@ for(const k of ['journal','cv','work']){
  assert.equal(s[k],0);
 }
 s=transition(s,'projector');assert.equal(s.projector,true);s=transition(s,'projector');assert.equal(s.projector,false);
-s=transition(s,'gate-next');assert.equal(s.gate,0);
-s=transition(s,'power');assert.equal(s.powered,true);
-for(let i=1;i<=3;i++){s=transition(s,'gate-next');assert.equal(s.gate,i)}
-s=transition(s,'gate-next');assert.equal(s.gate,3);
-s=transition(s,'gate-reset');assert.equal(s.gate,0);s=transition(s,'gate-next');
-s=transition(s,'power');assert.equal(s.powered,false);assert.equal(s.gate,0);
 s=transition(s,'envelope');assert.equal(s.envelope,true);s=transition(s,'envelope');assert.equal(s.envelope,false);
 const bookmarks = {
  '#case-studies':'work.html#case-studies', '#work':'work.html',
@@ -27,7 +21,7 @@ for(const [hash,path] of Object.entries(bookmarks)) assert.equal(legacyTarget(ha
 for(const hash of ['#main','#station-0','#inspect-index','#inspect-contact','#unrecognized'])
  assert.equal(legacyTarget(hash),null);
 assert.equal(stationIndex(0,390),0);assert.equal(stationIndex(390,390),1);assert.equal(stationIndex(780,390),2);assert.equal(stationIndex(10000,390),2);
-console.log('PASS: 3 bounded page decks; reversible projector, power and envelope; sequential simulated gate; station math and six legacy hash routes.');
+console.log('PASS: 3 bounded page decks; reversible projector and envelope; station math and six legacy hash routes.');
 /* Integration smoke with mocked DOM events; still not browser QA. */
 const vm=require('node:vm'),fs=require('node:fs');let focused;
 class E{
@@ -42,7 +36,7 @@ class E{
 const ids=Object.fromEntries(['inspect','inspector','object-content','object-type','close','sound-toggle'].map(k=>[k,new E()]));
 const scrollModes=[];
 ids['object-content'].querySelector=selector=>selector==='video'?{scrollIntoView(o){scrollModes.push(o.behavior)}}:null;
-const objects=['journal','cv','work','lab','contact'].map(object=>new E({object}));
+const objects=['journal','cv','work','contact'].map(object=>new E({object}));
 for(const o of objects)o.closest=s=>s==='[data-object]'?o:null;
 const doc={getElementById:k=>ids[k]};
 const media={matches:false,addEventListener(){}},ctxt={document:doc,location:{hash:'',replace(){}},addEventListener(){},matchMedia:()=>media,window:{addEventListener(){},AudioContext:function(){throw Error('mock audio unavailable')}},requestAnimationFrame:f=>f(),setTimeout:f=>{f();return 1},clearTimeout(){}};
@@ -76,19 +70,19 @@ media.matches=true;action('projector');action('projector');assert.deepEqual(scro
 assert.match(html(),/Projection \/ documented work/);assert.match(html(),/<video controls playsinline muted preload="none"/);assert.match(html(),/kt02-excerpt.mp4/);action('work-next');assert.match(html(),/Independent AI systems operations/);action('work-next');assert.match(html(),/Podcast production support/);
 assert.match(html(),/data-drag="work" data-action="work-prev"/);
 action('work-prev');assert.match(html(),/Independent AI systems operations/);ids.inspector.close();
-b=trigger('lab');assert.match(html(),/Growth Operations Command Center/);assert.match(html(),/Full systems lab/);action('power');assert.match(html(),/LOCAL CONTROL PANEL/);action('gate-next');assert.match(html(),/PREPARED/);action('gate-next');assert.match(html(),/APPROVED/);action('gate-next');assert.match(html(),/SIMULATED RELEASE/);ids.inspector.close();
+
 b=trigger('contact');action('envelope');assert.match(html(),/mailto:hirro.kuizon@gmail.com/);ids.inspector.close();assert.equal(focused,b);
-ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'true');ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'false');console.log('PASS: mocked DOM navigation, direct object actions, publication media, Field Journal controls, optional sound state, terminal simulation, contact reveal, nested dialog focus restoration.');
+ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'true');ids['sound-toggle'].fire('click');assert.equal(ids['sound-toggle'].attrs['aria-pressed'],'false');console.log('PASS: mocked DOM navigation, direct object actions, publication media, Field Journal controls, optional sound state, contact reveal, nested dialog focus restoration.');
 
 const testFallback=()=>{let prevented=false;ids.inspect.fire('click',{target:objects[0],preventDefault:()=>prevented=true});assert.equal(prevented,false);assert.equal(ids.inspector.open,false)};
 ids.inspector.showModal=()=>{throw Error('mock unsupported dialog')};testFallback();
 ids.inspector.showModal=undefined;testFallback();
 const markup=fs.readFileSync(__dirname+'/../index.html','utf8');
-for(const name of ['journal','cv','work','lab','contact']){
+for(const name of ['journal','cv','work','contact']){
  assert.match(markup,new RegExp('<a[^>]+class="closeup"[^>]+data-object="'+name+'"[^>]+href="#inspect-'+name+'"'));
  assert.match(markup,new RegExp('id="inspect-'+name+'"'));
 }
-console.log('PASS: native anchors for all five close-ups; failed/missing modal preserves native navigation.');
+console.log('PASS: native anchors for all four close-ups; failed/missing modal preserves native navigation.');
 
 assert.doesNotMatch(markup,/<nav\b|class="(?:masthead|wayfinding|routes|directory)"/);
 assert.match(markup,/data-open="index" aria-label="Hirro Kuizon · Portfolio index"/);
@@ -127,11 +121,12 @@ for (const entry of CASES) {
   for (const field of [entry.title, entry.meta, entry.body, entry.note, ...entry.metrics.flat()])
     assert.ok(cases.includes(prose(field)), 'Case mismatch for ' + entry.title + ' / ' + field);
 }
-for(const [title,url,desc] of SYSTEMS){assert.ok(markup.includes(title));assert.ok(markup.includes(url));assert.ok(markup.includes(desc));}
+assert.ok(markup.includes('href="systems-lab.html" data-open="lab"'));
+assert.ok(!markup.includes('id="sheet-lab"'), 'The computer should boot the terminal in one tap');
 for(const route of ['classic.html','cv.html','#inspect-index','#inspect-contact','media-lab.html','work.html','work.html#brief'])
   assert.ok(markup.includes('href="'+route+'"'),route);
 assert.match(markup,/name="robots" content="index,follow"/);
-console.log('PASS: seven career pages, five cases, four systems, matching native record text, bounded case selection, direct routes, public indexing.');
+console.log('PASS: seven career pages, five cases, direct terminal, matching native record text, bounded case selection, direct routes, public indexing.');
 
 assert.match(markup,/Media Lab · Independent short/);
 assert.equal(CASES[2].short,'Media Lab');

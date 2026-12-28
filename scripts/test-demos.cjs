@@ -1,4 +1,4 @@
-// Exercise the inline scripts from the shipped demos with a minimal document.
+// Exercise the page scripts from the shipped demos with a minimal document.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -8,15 +8,19 @@ function demo(filename) {
   const html = fs.readFileSync(path.join(__dirname, '..', filename), 'utf8');
   const fields = new Map();
   for (const [, id, attrs] of html.matchAll(/<\w+[^>]*\bid="([^"]+)"([^>]*)>/g)) {
-    fields.set(id, { value: attrs.match(/\bvalue="([^"]+)"/)?.[1] ?? '', style: {}, appendChild() {}, prepend() {} });
+    fields.set(id, { value: attrs.match(/\bvalue="([^"]+)"/)?.[1] ?? '', style: {}, setAttribute(k,v){this[k]=v;}, dataset:{}, focus(){this.focused=true},scrollIntoView(){this.revealed=true}, appendChild() {}, prepend() {} });
+  }
+  if(filename==='opportunity-intelligence.html'){
+    for(const id of ['presence','capture','experience','search','ops','revenue'])fields.set(id,{value:'0'});
   }
   const get = id => {
     assert.ok(fields.has(id), 'Missing control ' + id);
     return fields.get(id);
   };
   const errors = [];
-  const api = { document: {getElementById: get, createElement: () => ({})}, alert: message => errors.push(message) };
-  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const api = { Lab:{clearExport(){}}, window:{}, location:{search:''}, URLSearchParams, document: {getElementById: get, createElement: () => ({})}, alert: message => errors.push(message) };
+  const key = html.match(/<body data-program="([a-z]+)">/)[1];
+  const script = fs.readFileSync(path.join(__dirname,'../lab/'+key+'.js'),'utf8');
   vm.runInNewContext(script, api, {filename});
   return {api, get, errors};
 }
@@ -82,3 +86,132 @@ assert.equal(rejected.reason,'validation_error');
 assert.equal(rejected.status,'rejected');
 assert.ok(!('followup_draft' in rejected));
 console.log('PASS: the sample inquiry scores 90 and holds the reply. Incomplete intake is rejected.');
+
+const a = ops.api;
+const rendered = id => ops.get(id).innerHTML;
+a.loadScenario('baseline');
+a.generate('followup');
+assert.match(rendered('output'),/Evergreen Dental/);
+assert.doesNotMatch(rendered('output'),/Mesa Foods|operating signal|Retention content/);
+a.chooseLead(4,true);
+assert.match(rendered('output'),/Mesa Foods/);
+a.approveDraft();
+a.generate('followup');
+assert.equal(ops.get('approve').disabled,true);
+ops.get('output').focused=ops.get('output').revealed=false;
+a.queueApproval(0);
+assert.ok(ops.get('output').focused && ops.get('output').revealed);
+a.approveDraft();
+assert.doesNotMatch(rendered('approvals'),/Case-study post/);
+assert.match(rendered('contentRows'),/Approved/);
+assert.match(ops.get('s-content-note').textContent,/0 awaiting/);
+a.approveDraft();
+assert.equal((rendered('log').match(/Approved — Case-study post/g)||[]).length,1);
+a.queueApproval(0);
+assert.ok(ops.get('approve').disabled);
+a.approveDraft();
+assert.match(rendered('approvals'),/Evergreen proposal/);
+a.rejectDraft();
+assert.ok(!ops.get('revision').hidden);
+a.returnForChanges();
+assert.match(rendered('log'),/Confirm price/);
+assert.doesNotMatch(rendered('approvals'),/Evergreen proposal/);
+a.loadScenario('campaign');
+assert.doesNotMatch(rendered('log'),/Confirm price|Case-study post/);
+a.queueApproval(1); a.rejectDraft();
+ops.get('instruction').value='Correct <title>';
+a.returnForChanges();
+assert.match(rendered('contentRows'),/Correct &lt;title&gt;/);
+assert.match(ops.get('s-content-note').textContent,/1 awaiting/);
+a.loadScenario('baseline');
+assert.match(rendered('approvals'),/Case-study post/);
+console.log('PASS: selected recipient, isolated history, irreversible decisions within run, focus, revisions and pricing hold.');
+
+for(const value of ['-1','','not numeric','Infinity']){
+  trace.get('value').value=value;
+  trace.api.runFlow(false);
+  assert.equal(JSON.parse(trace.get('json').textContent).status,'rejected');
+}
+trace.get('value').value='0';
+trace.get('intent').value='1';
+trace.api.runFlow(false);
+assert.equal(JSON.parse(trace.get('json').textContent).status,'needs_review');
+trace.get('company').value='';
+trace.api.runFlow(false);
+assert.match(trace.get('json').textContent,/missing company/);
+const map=demo('opportunity-intelligence.html');
+for(const id of ['presence','capture','experience','search','ops','revenue'])map.get(id).value='3';
+map.get('industry').selectedIndex=1;
+map.api.assess();
+assert.equal(map.get('total').textContent,'100/100');
+assert.match(map.get('summary').textContent,/highest rating/);
+assert.match(map.get('priorities').innerHTML,/No gaps reported/);
+assert.match(map.get('summary').textContent,/job estimate/);
+map.get('industry').selectedIndex=4;
+map.get('capture').value='1';
+map.api.assess();
+assert.match(map.get('summary').textContent,/sponsor inquiry/);
+assert.match(map.get('summary').textContent,/Start with Lead Capture/);
+map.get('presence').value='1';
+map.api.assess();
+assert.match(map.get('summary').textContent,/tied/);
+map.api.resetForm();
+assert.equal(map.api.window.lastSummary,'');
+console.log('PASS: intake boundaries, industry-specific guidance, ties and full score.');
+
+const film=demo('systems-lab.html');
+const filmEl=film.get;
+filmEl('sky').onclick();
+assert.match(filmEl('film-note').textContent,/silhouette|sides/);
+filmEl('handle').onclick();
+assert.equal(filmEl('frames').dataset.stage,'found');
+assert.ok(filmEl('film-result').hidden);
+filmEl('film-action').onclick();
+assert.equal(filmEl('frames').dataset.stage,'fixed');
+assert.match(filmEl('frame-b')['aria-label'],/right/);
+assert.ok(filmEl('film-result').hidden);
+filmEl('film-action').onclick();
+assert.ok(!filmEl('film-result').hidden);
+filmEl('film-again').onclick();
+assert.equal(filmEl('frames').dataset.stage,'inspect');
+assert.ok(filmEl('film-result').hidden);
+const field=demo('field-to-search.html').get;
+for(const [idx,mask,phrase] of [[0,5,/laundry drain/i],[1,6,/private dining/i]]){
+  field('job').value=String(idx);
+  field('job').onchange();
+  for(let bits=0;bits<8;bits++){
+    for(let i=0;i<3;i++)field('claim-'+i).checked=!!(bits & (1<<i));
+    field('claim-0').onchange();
+    field('verify').onclick();
+    assert.equal(field('field-result').hidden,bits!==mask);
+    if(bits===mask) {
+      assert.match(field('page-copy').textContent,phrase);
+      assert.doesNotMatch(field('page-copy').textContent,/permanent fix|guaranteed|unit 8|confirmed set menu/i);
+    }
+  }
+}
+a.loadScenario('baseline');
+a.generate('followup');
+a.rejectDraft();
+ops.get('instruction').value='Offer a call tomorrow';
+a.returnForChanges();
+a.generate('followup');
+assert.equal(ops.get('editor').hidden,false);
+assert.equal(ops.get('approve').disabled,true);
+ops.get('body-edit').value='Can we call tomorrow? <sample>';
+a.previewReply();
+assert.match(rendered('output'),/tomorrow\? &lt;sample&gt;/);
+a.approveDraft();
+assert.match(rendered('log'),/tomorrow\? &lt;sample&gt;/);
+assert.ok(ops.get('draft-reply').disabled);
+for (const name of ['risk','baseline','campaign']) {
+  a.loadScenario(name);
+  const names=[...rendered('lead').matchAll(/<option[^>]*>([^<]*)<\/option>/g)].map(m=>m[1]);
+  assert.equal(names.length,Number(ops.get('s-leads').textContent));
+  for (const [index,company] of names.entries()){
+    a.chooseLead(index,true);
+    assert.ok(rendered('output').includes('Hello '+company+' team,'));
+    assert.doesNotMatch(rendered('output'), /operating signal|losing time at handoffs|three new inquiries|four-hour target/i);
+  }
+}
+console.log('PASS: video correction and approval, 16 evidence combinations, revisions and every scenario recipient.');

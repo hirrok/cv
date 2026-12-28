@@ -138,7 +138,7 @@
    byId('dismiss').focus({preventScroll:true});inspector.scrollTop=0;
  }
  document.addEventListener('click',e=>{
-   const a=e.target.closest('a[data-open]');if(!a||!byId('sheet-'+a.dataset.open))return;
+   const a=e.target.closest('a[data-open]');if(!a||a.dataset.open==='lab'||!byId('sheet-'+a.dataset.open))return;
    if(typeof inspector.showModal!=='function'||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
    if(a.dataset.open==='brief'){
      const selected=new URL(a.href).searchParams.get('service');

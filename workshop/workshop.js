@@ -111,29 +111,7 @@ const CASES=[
   "link": "cv.html"
  }
 ];
-const SYSTEMS=[
- [
-  "Growth Operations Command Center",
-  "growth-operations-command-center.html",
-  "Run a fictional operating week across leads, content, approvals, machine-prepared drafts and a human decision log — no external AI dependency."
- ],
- [
-  "Opportunity Intelligence",
-  "opportunity-intelligence.html",
-  "Turn observable business conditions into a transparent priority map across six operating dimensions."
- ],
- [
-  "Automation Value Model",
-  "roi-estimator.html",
-  "Compare low, base and high recovery assumptions, separating capacity value, savings and operating cost."
- ],
- [
-  "Automation Workflow Trace",
-  "automation-workflow-trace.html",
-  "Trace a simulated lead through intake, normalization, scoring, failure handling and an explicit human release gate."
- ]
-];
-const NAMES={journal:'Field journal',cv:'Typewritten career record',work:'Case files',lab:'Systems terminal',contact:'Correspondence'};
+const NAMES={journal:'Field journal',cv:'Typewritten career record',work:'Case files',contact:'Correspondence'};
 const limits={journal:JOURNAL.length,cv:CAREER.length,work:CASES.length};
 // Old workshop bookmarks point straight to the corresponding public page.
 const legacyRoutes=new Map([
@@ -145,18 +123,15 @@ const legacyRoutes=new Map([
  ['#contact','work.html#brief']
 ]);
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-const initial=()=>({journal:0,cv:0,work:0,projector:false,powered:false,gate:0,envelope:false});
+const initial=()=>({journal:0,cv:0,work:0,projector:false,envelope:false});
 function transition(s,action){const n={...s};if(/^work-pick-[0-9]+$/.test(action)){n.work=clamp(Number(action.slice(10)),0,limits.work-1);n.projector=false;return n}switch(action){
  case 'journal-next':case 'journal-prev':case 'cv-next':case 'cv-prev':case 'work-next':case 'work-prev':{const [key,dir]=action.split('-');n[key]=clamp(n[key]+(dir==='next'?1:-1),0,limits[key]-1);if(key==='work'&&n[key]!==s[key])n.projector=false;break;}
  case 'projector':n.projector=!n.projector;break;
- case 'power':n.powered=!n.powered;n.gate=0;break;
- case 'gate-next':if(n.powered)n.gate=clamp(n.gate+1,0,3);break;
- case 'gate-reset':n.gate=0;break;
  case 'envelope':n.envelope=!n.envelope;break;
  }return n}
 function legacyTarget(hash){return legacyRoutes.get(hash)??null}
 function stationIndex(scroll,width){return width>0?clamp(Math.round(scroll/width),0,2):1}
-if(typeof module!=='undefined'&&module.exports){module.exports={initial,transition,legacyTarget,stationIndex,limits,JOURNAL,CAREER,CASES,SYSTEMS};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={initial,transition,legacyTarget,stationIndex,limits,JOURNAL,CAREER,CASES};return;}
 const $=id=>document.getElementById(id);
 const redirect=legacyTarget(location.hash);if(redirect){location.replace(redirect);return;}
 addEventListener('hashchange',()=>{const target=legacyTarget(location.hash);if(target)location.replace(target)});
@@ -171,7 +146,6 @@ function hero(name,action,label,disabled=false){
 let overlay='';
 if(name==='journal')overlay='<div class="photo-ink journal-ink"><strong>'+JOURNAL[state.journal].label+'</strong></div>';
 if(name==='cv')overlay='<div class="photo-ink typed-ink"><strong>'+CAREER[state.cv].title+'</strong></div>';
-if(name==='lab'&&state.powered)overlay='<div class="screen-glow"><strong>LOCAL SYSTEMS</strong><small>'+gates[state.gate][0]+'</small><span class="cursor">▌</span></div>';
 if(name==='projector')overlay='<div class="projector-screen"><strong>'+CASES[state.work].title+'</strong></div>';
 if(name==='contact'&&state.envelope)overlay='<div class="envelope-card"><strong>HIRRO KUIZON</strong><small>Content &amp; creative production</small></div>';
 return '<div class="object-view '+name+'"><button type="button" class="object-photo physical-trigger" data-action="'+action+'" aria-label="'+label+'"'+(disabled?' disabled':'')+'><span aria-hidden="true" class="object-square">'+overlay.replaceAll('<div','<span').replaceAll('</div>','</span>')+'</span><span class="object-verb">'+label+'</span></button></div>'}
@@ -200,14 +174,6 @@ function paper(k,entry){
 function caseCard(){const c=CASES[state.work];const chooser='<label class="record-picker">Choose case <select id="case-picker" aria-label="Choose case">'+CASES.map((item,i)=>'<option value="'+i+'"'+(i===state.work?' selected':'')+'>'+item.short+'</option>').join('')+'</select></label>';let metrics=c.metrics.length?'<div class="metric-grid">'+c.metrics.map(m=>'<div><strong>'+m[0]+'</strong><small>'+m[1]+'</small></div>').join('')+'</div>':'';
 const artifact=c.cover?(state.projector?'<figure class="film-proof"><video controls playsinline muted preload="none" poster="'+c.cover+'" src="'+c.video+'" aria-label="Silent 20-second English-subtitled animation excerpt"></video><figcaption>20-second silent excerpt with English subtitles.</figcaption></figure>':'<figure class="film-proof"><img src="'+c.cover+'" alt="A colleague brings a question to the woman behind the desk" loading="lazy"><figcaption>Still from the independent animation.</figcaption></figure>'):'',recordLink=c.link?'<p><a href="'+c.link+'">'+({'case-studies/nvidia-geforce-ph.html':'Read the NVIDIA case study →','case-studies/recon-plumbing.html':'Read the RECON case study →','production.html':'Open the film page →','systems-lab.html':'Explore systems demonstrations →','cv.html':'Read the full CV →'}[c.link]||'Read more →')+'</a></p>':'';
 return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">'+(state.projector?'Projection / documented work':'Case files')+ '</h2>'+chooser+'<article id="physical-paper" class="'+(state.projector?'projection':'paper-document')+'">'+turnControl('work')+'<h3>'+c.title+'</h3><p class="meta">'+c.meta+ '</p>'+metrics+c.body+artifact+'<p class="meta">'+c.note+'</p>'+recordLink+(state.projector&&c.media?'<p><a href="'+c.media+'">Watch related public coverage ↗</a></p><p class="meta">External coverage, not presented as a film authored by Hirro.</p>':'')+'</article>'+controlsFor('work')+'</div>'}
-const gates=[
- ['STANDBY','Input: fictional campaign draft. No external services connected.','Prepare draft'],
- ['PREPARED','Machine preparation complete. Draft awaits human review.','Approve simulated review'],
- ['APPROVED','Review recorded. Release requires a separate deliberate action.','Simulate release'],
- ['SIMULATED RELEASE','A mock release state is recorded. No real publishing or transmission took place.','Complete']
-];
-function systemsList(){return '<div class="systems-list">'+SYSTEMS.map(([title,link,desc])=>'<article><h3><a href="'+link+'">'+title+'</a></h3><p>'+desc+'</p></article>').join('')+'<a href="systems-lab.html">Full systems lab &amp; archived experiments →</a><p class="meta">Archived experiments: Lead Qualifier and Content Pillar Architect have live AI calls disabled; Business Scorecard is rule-based.</p></div>'}
-function terminal(){const g=gates[state.gate];return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">Systems terminal</h2>'+ (state.powered?'<section class="terminal-sim"><h3>LOCAL CONTROL PANEL</h3><p class="meta">Interactive demonstration / fictional data</p><div class="terminal-status" role="status"><strong>'+g[0]+'</strong><p>'+g[1]+'</p></div><div class="terminal-actions">'+btn('gate-next',g[2],state.gate===3)+btn('gate-reset','Reset')+'</div></section>':'')+systemsList()+'</div>'}
 function correspondence(){return '<div class="object-content artifact"><h2 id="object-title" class="sr-only">Correspondence</h2>'+(state.envelope?'<article class="contact-card"><h3>Hirro Kuizon</h3><p>Content, growth &amp; AI-assisted creative production</p><p class="meta">Philippines · Remote · Part-time, contract and fractional engagements</p><p><a href="mailto:hirro.kuizon@gmail.com">hirro.kuizon@gmail.com</a></p><p><a href="https://www.linkedin.com/in/ngirro/">LinkedIn ↗</a> · <a href="cv.html">Read CV →</a></p></article>':'<div class="closed-envelope"><p>A letter waiting to be opened.</p><p>Open the envelope to reveal contact details.</p></div>')+'</div>'}
 function renderObject(focusAction,preferPhoto=false){if(!key)return;content.querySelectorAll('video').forEach(v=>v.pause());let body='';
 if(key==='journal'){
@@ -217,7 +183,6 @@ if(key==='journal'){
 }
 if(key==='cv')body=hero('cv',state.cv===limits.cv-1?'cv-prev':'cv-next',state.cv===limits.cv-1?'Roll paper back ←':'Feed the paper →')+paper('cv',CAREER[state.cv]);
 if(key==='work')body=hero(state.projector?'projector':'work','projector',state.projector?'Switch projector off':'Switch projector on')+caseCard();
-if(key==='lab')body=hero('lab','power',state.powered?'Power off':'Power on')+terminal();
 if(key==='contact')body=hero('contact','envelope',state.envelope?'Close envelope':'Open envelope')+correspondence();
 content.innerHTML=body;
 if(focusAction){const matches=[...content.querySelectorAll('[data-action]')].filter(el=>el.dataset.action===focusAction&&!el.disabled);const next=(preferPhoto?matches.find(el=>el.classList.contains('physical-trigger')):matches.find(el=>!el.classList.contains('physical-trigger')))||matches[0];if(next)next.focus({preventScroll:true});else $('close').focus({preventScroll:true});}

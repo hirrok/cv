@@ -1,34 +1,43 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Automation Value Model | Hirro Kuizon</title>
-<meta name="description" content="Transparent scenario model for estimating recovered capacity, direct labor savings and automation running cost.">
-<style>
-:root{color-scheme:dark;--bg:#0b0f12;--panel:#12191f;--panel2:#172028;--ink:#f5f7f8;--muted:#9fabb5;--line:#33404a;--accent:#c8f135;--warn:#f4c95d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Arial,Helvetica,sans-serif}a{color:inherit;text-underline-offset:.25em}button,input,select{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{width:min(1060px,calc(100% - 3rem));margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;text-decoration:none;letter-spacing:.06em}.back{color:var(--muted);font-size:.82rem;text-decoration:none}
-.hero{padding:3rem 0 2rem}.eyebrow{color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(2.3rem,5vw,4.4rem);line-height:1;letter-spacing:-.05em;margin:.7rem 0 1rem}.hero p{color:var(--muted);max-width:48rem;font-size:1.02rem}.note{font-size:.78rem;color:var(--muted);border-left:2px solid var(--accent);padding-left:.8rem;margin-top:1rem}
-.grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:1rem;padding-bottom:3rem}.panel{background:var(--panel);border:1px solid var(--line);padding:1.2rem}.panel-title{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}.field{margin-bottom:.9rem}.field label{display:flex;justify-content:space-between;gap:1rem;font-size:.72rem;color:var(--muted);margin-bottom:.35rem}.field input,.field select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:.65rem .75rem}.field small{color:var(--muted)}.btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:.65rem .8rem;cursor:pointer}.btn.primary{background:var(--accent);color:#0b0f12;border-color:var(--accent);font-weight:700;width:100%;margin-top:.4rem}.btn:hover{border-color:var(--accent)}
-.empty{min-height:430px;display:grid;place-items:center;text-align:center;color:var(--muted)}.result{display:none}.headline{border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1rem}.headline small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.headline strong{font-size:2.8rem;line-height:1;color:var(--accent);letter-spacing:-.055em}.headline p{font-size:.76rem;color:var(--muted);margin:.4rem 0 0}
-.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.scenario{background:var(--panel2);border:1px solid #28343d;padding:.8rem}.scenario b{font-size:.73rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.scenario strong{display:block;font-size:1.35rem;margin:.35rem 0}.scenario span{display:block;font-size:.72rem;color:var(--muted);margin-top:.18rem}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:.8rem}.metric{background:var(--panel2);border:1px solid #28343d;padding:.8rem}.metric small{color:var(--muted);display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em}.metric strong{font-size:1.08rem}
-.interpret{margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}.interpret h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:.2rem 0 .5rem}.interpret p{font-size:.8rem;color:#dce2e6}.controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}.assumptions{padding:1rem 0 2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.76rem}.assumptions b{color:var(--ink)}.footer{padding:1.5rem 0 3rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.75rem}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.empty{min-height:250px}}@media(max-width:600px){.scenarios,.metrics{grid-template-columns:1fr}.footer{flex-direction:column}.wrap{width:min(100% - 1.4rem,1060px)}}
-</style>
-<link rel="canonical" href="https://hirrok.github.io/cv/roi-estimator.html">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#191710">
+  <title>Automation cost and payback calculator · Systems Lab | Hirro Kuizon</title>
+  <meta name="description" content="Estimate time saved, first-year cost and simple payback. Compare three recovery assumptions and distinguish capacity from cash savings.">
+  <link rel="canonical" href="https://hirrok.github.io/cv/roi-estimator.html">
+  <meta property="og:title" content="Automation cost and payback calculator · Systems Lab">
+  <meta property="og:description" content="Estimate time saved, first-year cost and simple payback. Compare three recovery assumptions and distinguish capacity from cash savings.">
+  <meta property="og:url" content="https://hirrok.github.io/cv/roi-estimator.html">
+  <meta property="og:image" content="https://hirrok.github.io/cv/workshop/panorama.webp">
+  <link rel="stylesheet" href="lab/terminal.css?v=14.0">
+  <script src="lab/terminal.js?v=14.0" defer></script>
+  <script src="lab/cost.js?v=14.0" defer></script>
 </head>
-<body>
-<div class="wrap">
-<nav class="nav"><a class="brand" href="index.html">HIRRO KUIZON</a><a class="back" href="systems-lab.html">← Systems Lab</a></nav>
-<header class="hero"><div class="eyebrow">Systems Lab · Scenario Model</div><h1>Automation<br>Value Model</h1><p>Test low, base and high automation assumptions without pretending recovered time automatically becomes profit. The model separates capacity value, direct labor savings, implementation cost, and recurring run cost.</p><div class="note">This is a planning model, not a forecast. Default values are illustrative demo inputs. It only estimates direct savings when you provide a loaded hourly labor cost. Capacity value is not cash savings.</div></header>
-
-<main class="grid">
+<body data-program="cost">
+<a class="skip" href="#programs">Choose a program</a>
+<main class="station">
+  <div class="machine">
+    <header class="casing">
+      <a class="brand" href="systems-lab.html" aria-label="Systems Lab home"><span aria-hidden="true" class="stripe"></span>Systems Lab</a>
+      <span class="vents" aria-hidden="true"></span>
+      <a id="exit" class="off" href="index.html#station-2" aria-label="Power off and return to the workshop"><span aria-hidden="true">⏻</span> Workshop</a>
+    </header>
+    <div class="glass">
+      <div class="screen">
+        <div class="signal"><span>06 / Automation payback</span><small>Simulation</small></div>
+        <noscript>Enable JavaScript to run the exercises. Explore the examples and project briefs below.</noscript>
+        <div id="program">
+<h1>Is automation worth it?</h1>
+<p class="sub">Test the cost of one repetitive task. Use the sample figures or enter your own amounts in USD.</p>
+<section class="split utility">
 <section class="panel">
 <div class="panel-title">Inputs</div>
 <div class="field"><label for="revenue">Monthly revenue <small>USD</small></label><input id="revenue" type="number" min="0" value="2500"></div>
 <div class="field"><label for="team">Team size <small>people</small></label><input id="team" type="number" min="1" step="1" value="3"></div>
 <div class="field"><label for="hours">Repetitive task hours <small>team-wide / week</small></label><input id="hours" type="number" min="0" value="15"></div>
-<div class="field"><label for="labor">Loaded labor cost <small>USD / hour · optional</small></label><input id="labor" type="number" min="0" placeholder="e.g. 4"></div>
+<div class="field"><label for="labor">Loaded labor cost <small>USD / hour · optional</small></label><input id="labor" type="number" step="any" min="0" placeholder="e.g. 4"></div>
 <div class="field"><label for="setup">One-time implementation cost <small>USD</small></label><input id="setup" type="number" min="0" value="250"></div>
 <div class="field"><label for="monthly">Monthly tool / run cost <small>USD</small></label><input id="monthly" type="number" min="0" value="40"></div>
 <div class="field"><label for="base">Base recovery assumption <small>% of repetitive hours</small></label><input id="base" type="number" min="1" max="90" value="30"></div>
@@ -38,67 +47,47 @@
 
 <section class="panel">
 <div id="empty" class="empty"><div><strong>Model ready.</strong><br>Adjust the assumptions and compare three operating scenarios.</div></div>
-<div id="result" class="result" aria-live="polite">
-<div class="headline"><small>Base-case annual recovered capacity</small><strong id="headline">—</strong><p id="headlineNote"></p></div>
+<div id="result" tabindex="-1" class="result" aria-live="polite">
+<div class="headline"><small>Time recovered per year</small><strong id="headline">—</strong><p id="headlineNote"></p></div>
 <div class="scenarios" id="scenarios"></div>
 <div class="metrics">
-<div class="metric"><small>Revenue / team hour proxy</small><strong id="proxy">—</strong></div>
+<div class="metric"><small>Revenue per team hour</small><strong id="proxy">—</strong></div>
 <div class="metric"><small>Annual run cost</small><strong id="runCost">—</strong></div>
 <div class="metric"><small>First-year automation cost</small><strong id="firstCost">—</strong></div>
 <div class="metric"><small>Direct-savings payback</small><strong id="payback">Not estimated</strong></div>
 </div>
 <div class="interpret"><h2>Interpretation</h2><p id="interpret"></p><h2>Suggested experiment</h2><p id="experiment"></p></div>
-<div class="controls"><button class="btn" onclick="copySummary()">Copy executive summary</button><button class="btn" onclick="resetView()">Reset</button></div>
+<div class="row"><button class="btn" onclick="copySummary()">Copy summary</button><button data-save="result">Save report ↓</button><button class="btn" onclick="resetView()">Hide result</button></div>
 </div>
 </section>
+</section><details><summary>Check the assumptions</summary><p>52 weeks per year and 160 hours per person per month. Low and high cases use 60% and 140% of the base rate, capped at 90%. Capacity value multiplies recovered time by revenue per team hour. Payback uses setup cost divided by monthly labour savings less monthly tool costs. It requires real cost reductions.</p></details>
+        </div>
+        <output id="notice" role="status"></output>
+        <textarea id="manual-copy" rows="4" aria-label="Copy this report" readonly hidden></textarea>
+        <form id="console" autocomplete="off">
+          <label for="command"><span aria-hidden="true">HK&gt;</span><span class="sr">Terminal command</span></label>
+          <input id="command" name="command" maxlength="32" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Type help or tap a key" aria-describedby="feedback">
+          <button class="enter" aria-label="Run command">↵</button>
+        </form>
+        <output id="feedback" role="status"></output>
+      </div>
+    </div>
+    <div class="bank" id="programs" role="group" aria-label="Terminal programs">
+      <a class="key" href="systems-lab.html"><i>01</i><span>Video QA</span></a><a class="key" href="growth-operations-command-center.html"><i>02</i><span>Leads</span></a><a class="key" href="field-to-search.html"><i>03</i><span>Search</span></a>
+      <button class="key aux" id="more" aria-controls="tools" aria-expanded="false"><i>···</i><span>Tools</span></button>
+    </div>
+    <section class="drawer" id="tools" aria-label="Additional tools">
+      <a href="automation-workflow-trace.html"><i>04</i>Automation trace <span>↗</span></a><a href="opportunity-intelligence.html"><i>05</i>Opportunity assessment <span>↗</span></a><a href="roi-estimator.html" aria-current="page"><i>06</i>Automation payback <span>↗</span></a>
+    </section>
+  </div>
+  <section class="ticket" aria-label="Project offer">
+    <div><span class="stamp">Hirro Kuizon / Pilot</span><h2>A measured pilot</h2><p>I’ll time a repeatable task, compare the manual and proposed process, and flag costs that could make automation a poor fit.</p></div>
+    <div class="links">
+      <a class="hire" id="brief" href="work.html?service=operations&amp;pilot=audit#brief">Request a review →</a>
+      <a href="operations.html">See my workflow process ↗</a>
+    </div>
+  </section>
+  <footer><span>Local demo · No live AI calls or automatic sending</span><a href="index.html#station-2">Return to the workshop</a></footer>
 </main>
-
-<div class="assumptions"><b>Model law:</b> 52 weeks/year · 160 work hours/person/month · low/base/high recovery = 60% / 100% / 140% of your base assumption, capped at 90% · capacity value = recovered hours × current revenue-per-team-hour proxy · direct labor savings = recovered hours × loaded labor cost when supplied. Simple payback divides the one-time setup cost by monthly labor savings after monthly tool costs. It assumes those hours translate into actual savings.</div>
-<footer class="footer"><span>Built by Hirro Kuizon · deterministic scenario logic</span><span>Transparent assumptions · no hidden AI model</span></footer>
-</div>
-
-<script>
-const EXP={
-followup:'Pilot one standardized follow-up sequence for two weeks. Track response time, reply rate, manual review time, and qualified conversations.',
-content:'Automate one repeatable content step, not the whole pipeline. Compare production time and QA corrections against the current process.',
-reporting:'Automate one recurring report with fixed inputs and outputs. Measure preparation time, correction time, and stakeholder usefulness.',
-support:'Template the three most common inquiry responses with a clear escalation route. Measure handling time and customer resolution quality.',
-ops:'Automate one low-risk handoff or reminder. Track cycle time, missed tasks, and review burden before expanding.'
-};
-let last='';
-function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
-function num(id,optional=false){const v=document.getElementById(id).value.trim();if(v===''){if(optional)return null;throw new Error('Enter the required values, including any zero costs.')}const n=Number(v);if(!Number.isFinite(n)||n<0)throw new Error('Use valid non-negative numeric inputs.');return n}
-function run(){
- try{
-  const revenue=num('revenue'),team=num('team'),hours=num('hours'),labor=num('labor',true),setup=num('setup'),monthly=num('monthly'),base=num('base');
-  if(!Number.isInteger(team)||team<1)throw new Error('Team size must be a whole number of at least 1.');
-  if(base<1||base>90)throw new Error('Base recovery assumption must be between 1% and 90%.');
-  const teamWeekly=team*160*12/52;if(hours>teamWeekly)throw new Error('Repetitive weekly hours exceed the available team-hour capacity.');
-  const proxy=revenue/(team*160),runCost=monthly*12,firstCost=setup+runCost;
-  const rates=[Math.min(90,base*.6),base,Math.min(90,base*1.4)];
-  const names=['Low','Base','High'];
-  const rows=rates.map((r,i)=>{const recovered=hours*52*r/100;return {name:names[i],rate:r,recovered,capacity:recovered*proxy,direct:labor===null?null:recovered*labor}});
-  document.getElementById('headline').textContent=rows[1].recovered.toLocaleString('en-PH',{maximumFractionDigits:1})+' hrs';
-  document.getElementById('headlineNote').textContent=money(rows[1].capacity)+' capacity value proxy; this is not forecast revenue.';
-  document.getElementById('scenarios').innerHTML=rows.map(x=>`<div class="scenario"><b>${x.name} · ${x.rate.toFixed(0)}% recovery</b><strong>${x.recovered.toLocaleString('en-PH',{maximumFractionDigits:1})} hrs</strong><span>Capacity value: ${money(x.capacity)}</span><span>Direct labor savings: ${x.direct===null?'not estimated':money(x.direct)}</span></div>`).join('');
-  document.getElementById('proxy').textContent=money(proxy)+'/hr';document.getElementById('runCost').textContent=money(runCost);document.getElementById('firstCost').textContent=money(firstCost);
-  // First-year cost is a separate budget figure. Only setup is paid up front.
-  let pay='Not estimated';
-  if (labor !== null) {
-    const netMonthly = rows[1].direct / 12 - monthly;
-    pay = netMonthly > 0 ? (setup / netMonthly).toFixed(1) + ' months'
-                         : 'No positive direct-savings case';
-  }
-  document.getElementById('payback').textContent=pay;
-  const interpret=labor===null
-   ?'You have modeled recovered capacity but not direct cash savings. Treat the result as a workload hypothesis: the hours only create value if the team can redeploy them into useful work.'
-   :'The direct-savings case uses your loaded labor cost. Compare that saving against implementation and run cost, then validate the recovery rate with a bounded pilot before committing.';
-  document.getElementById('interpret').textContent=interpret;document.getElementById('experiment').textContent=EXP[document.getElementById('bottleneck').value];
-  last='Automation Value Model\nBase recovery: '+base+'%\nAnnual hours recovered: '+rows[1].recovered.toFixed(1)+'\nCapacity value proxy: '+money(rows[1].capacity)+'\nDirect labor savings: '+(rows[1].direct===null?'not estimated':money(rows[1].direct))+'\nFirst-year automation cost: '+money(firstCost)+'\nPayback: '+pay+'\n\nInterpretation: '+interpret+'\nExperiment: '+EXP[document.getElementById('bottleneck').value];
-  document.getElementById('empty').style.display='none';document.getElementById('result').style.display='block';
- }catch(e){resetView();alert(e.message)}
-}
-function copySummary(){if(!last)return;navigator.clipboard.writeText(last).then(()=>alert('Executive summary copied.')).catch(()=>alert('Copy unavailable in this browser.'))}
-function resetView(){last='';document.getElementById('result').style.display='none';document.getElementById('empty').style.display='grid'}
-</script>
-</body></html>
+</body>
+</html>

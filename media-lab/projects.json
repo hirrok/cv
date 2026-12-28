@@ -20,5 +20,16 @@
     "height": 676,
     "hook": "Double the memory. Keep two sticks.",
     "page": "product-spotlight.html"
+  },
+  {
+    "id": "the-callback",
+    "title": "The Callback",
+    "category": "Field training",
+    "duration": "00:12",
+    "cover": "media-lab/callback/cover.webp",
+    "width": 980,
+    "height": 552,
+    "hook": "Can one photo save a return trip?",
+    "page": "the-callback.html"
   }
 ]

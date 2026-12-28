@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>The Callback · Interactive Field Training | Hirro Kuizon</title>
+  <meta name="description" content="One photo stands between you and a return trip. Play a field service scenario, see the consequences of your shot and draft a training concept for your crew.">
+  <meta name="theme-color" content="#0b151b">
+  <link rel="canonical" href="https://hirrok.github.io/cv/the-callback.html">
+  <meta property="og:url" content="https://hirrok.github.io/cv/the-callback.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Callback · Interactive Field Training">
+  <meta property="og:description" content="Can one photo save a return trip? Try the interactive field training short by Hirro Kuizon.">
+  <meta property="og:image" content="https://hirrok.github.io/cv/media-lab/callback/van.webp">
+  <link rel="preload" href="media-lab/callback/van.webp" as="image">
+  <link rel="stylesheet" href="media-lab/callback/call.css?v=14.7">
+  <script defer src="media-lab/callback/exposures.js?v=14.7"></script>
+  <script defer src="media-lab/callback/camera.js?v=14.7"></script>
+  <script defer src="media-lab/callback/call.js?v=14.7"></script>
+  <script defer src="media-lab/callback/brief.js?v=14.7"></script>
+</head>
+<body data-state="cover">
+<svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="wave" viewBox="0 0 42 24"><path d="M2 10v4m5-8v12m5-15v18m5-13v8m5-5v2m5-11v20m5-16v12m5-9v6m4-4v2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3L21 12 6 21Z" fill="currentColor"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 5 18M3 4v6h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<main>
+<header class="bar">
+  <a class="pill" href="media-lab.html#the-callback"><svg class="flip" aria-hidden="true"><use href="#arrow"/></svg> Media Lab</a>
+  <button class="pill" id="sound" aria-pressed="true" aria-label="Sound">
+    <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="on" d="M16.5 8.5q3 3.5 0 7m3-10q5.5 6.5 0 13"/><path class="off" d="m17 10 5 5m-5 0 5-5"/></svg>
+    <span>Sound on</span>
+  </button>
+</header>
+<section id="cover" class="stage screen" aria-labelledby="title">
+  <div class="cover-art" aria-hidden="true"></div>
+  <div class="intro">
+    <p class="kicker"><svg aria-hidden="true"><use href="#wave"/></svg> Interactive field training</p>
+    <h1 id="title" tabindex="-1"><span>The</span> Callback</h1>
+    <p class="hook">You’re halfway home. Your supervisor wants proof you serviced the right unit.</p>
+    <div class="actions">
+      <button class="primary" id="start"><svg aria-hidden="true"><use href="#play"/></svg>Take the call</button>
+      <span class="meta">~1 min</span>
+    </div>
+    <noscript>Turn on JavaScript to play the scenario and build your brief.</noscript>
+    <p id="loading" role="status" hidden></p>
+  </div>
+  <footer><span class="meta">A short by Hirro Kuizon</span><a href="#inside">Behind the scenes <span aria-hidden="true">↓</span></a></footer>
+</section>
+<section id="film" class="stage screen" aria-label="The supervisor calls" hidden>
+  <canvas id="movie" aria-hidden="true"></canvas>
+  <div id="time" class="meta"></div>
+  <div id="subtitle" aria-live="polite"></div>
+  <div id="transport">
+    <button class="pill" id="pause">Pause</button><div class="rail" aria-hidden="true"><i></i></div><button id="skip" class="pill">Skip intro <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+</section>
+<section id="exercise" class="stage screen" hidden aria-labelledby="mission">
+  <div class="station">
+    <div class="order">
+      <div class="kicker" id="step">17:45 &nbsp; / &nbsp; Rooftop</div>
+      <h2 id="mission" tabindex="-1">Prove you serviced B-12.</h2>
+      <p id="task">Get the <b>B-12 plate</b> and its <b>orange seal</b> in one clear shot. Keep other IDs out.</p>
+    </div>
+    <div id="finder">
+      <canvas id="camera" width="1200" height="900" tabindex="0" aria-label="Simulated viewfinder. Use arrow keys to pan, plus and minus to zoom, Enter to take a photo."></canvas>
+      <canvas id="before" width="1200" height="900" hidden aria-label="Before service. Job 084, unit B-12."></canvas>
+      <canvas id="photo" width="1200" height="900" hidden aria-label="Your captured photo"></canvas>
+      <div class="guide" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="tools">
+      <div id="live">
+        <p class="instruction" id="hint">Tap to zoom in · Drag to frame · Pinch to zoom</p>
+        <div class="controls">
+          <div class="zoom">
+            <button id="minus" aria-label="Zoom out">−</button>
+            <output id="factor" aria-label="Zoom">1×</output>
+            <button id="plus" aria-label="Zoom in">+</button>
+          </div>
+          <button id="shutter" aria-label="Take photo"></button>
+          <button id="reset-view" class="plain"><svg aria-hidden="true"><use href="#reset"/></svg>Reset</button>
+        </div>
+        <p class="fine">Simulated camera · Your photo stays on this device</p>
+      </div>
+      <div id="review" hidden>
+        <button class="text-link" id="compare" aria-pressed="false"><svg aria-hidden="true"><use href="#reset"/></svg><span>Compare with before photo</span></button>
+        <div class="actions" id="decide">
+          <button id="retake" class="outline">Retake</button>
+          <button id="submit" class="primary">Submit photo <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <p class="fine">This is a simulation. Nothing is uploaded.</p>
+      </div>
+      <div id="verdict" hidden>
+        <div class="actions">
+          <button class="primary" id="again"></button>
+          <button class="outline" id="replay">Replay</button>
+        </div>
+        <a class="text-link" href="#brief">Build a free concept for your team <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="inside" class="info" aria-labelledby="inside-heading">
+  <p class="kicker">Behind the scenes</p>
+  <h2 id="inside-heading">What did the photo prove?</h2>
+  <div class="split">
+    <figure>
+      <img id="break-img" src="media-lab/callback/radio.webp" alt="Dispatch microphone inside the service van" width="1672" height="941" loading="lazy">
+      <canvas id="break-frame" width="1200" height="900" aria-label="An example showing how the ID and seal are checked" hidden></canvas>
+    </figure>
+    <div>
+      <div class="tabs" role="group" aria-label="Explore the production">
+        <button data-layer="0" aria-pressed="true">Story</button>
+        <button data-layer="1" aria-pressed="false">Camera</button>
+        <button data-layer="2" aria-pressed="false">Feedback</button>
+      </div>
+      <div aria-live="polite" id="explain">
+        <h3>Start with the cost.</h3>
+        <p>A radio call interrupts the drive home. We rewind to the moment a technician could have prevented a second trip. A 12-second opening puts the learner in that seat.</p>
+      </div>
+      <a class="text-link" href="#brief">Try it with your own scenario <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+  <p class="credit">An original Media Lab simulation by Hirro Kuizon. Fictional work order and acceptance criteria. AI-assisted illustration and voice performance. Camera staging in Gold Wing 3D.</p>
+</section>
+<section id="brief" class="info" aria-labelledby="brief-heading">
+  <p class="kicker">Free training concept</p>
+  <h2 id="brief-heading">What’s the most expensive mistake your new hires keep making?</h2>
+  <p>Turn one real mistake into a practice scene. Get a draft, a shot list and a supervisor’s checklist. Use it with your own team or share it with an agency client.</p>
+  <form id="concept">
+    <label>Team
+      <select id="team">
+        <option>Field service</option><option>Warehouse and logistics</option><option>Property management</option><option>Hospitality</option><option>Other</option>
+      </select>
+    </label>
+    <label>Recurring mistake
+      <textarea rows="2" maxlength="220" required id="mistake">The work photo leaves out the equipment ID.</textarea>
+    </label>
+    <label>What should they do instead?
+      <textarea rows="2" maxlength="220" required id="behavior">Show the right ID and the service seal in the same photo.</textarea>
+    </label>
+    <p class="fine">Use a fictional example. Leave out private details. Your draft stays in this tab until you choose to share it.</p>
+    <button class="primary" type="submit">Create my concept <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </form>
+  <div id="draft" hidden>
+    <h3 id="draft-heading" tabindex="-1">Your editable production brief</h3>
+    <textarea rows="12" id="copytext" aria-label="Edit your training concept"></textarea>
+    <div class="actions">
+      <button class="outline" id="download">Save .txt</button><button class="outline" id="copy">Copy</button>
+      <a class="primary" id="inquiry" href="mailto:hirro.kuizon@gmail.com">Discuss production <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <p class="fine" id="copy-status" role="status"></p>
+    <p class="fine">Discuss production opens a draft to Hirro for you to review and send. For a quote, include one approved procedure and the role of the person who will review the film. Interactive practice can be quoted separately.</p>
+  </div>
+</section>
+<footer class="end"><a href="media-lab.html#the-callback">← Media Lab</a><button id="top">Back to the short ↑</button></footer>
+</main>
+</body>
+</html>

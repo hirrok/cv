@@ -163,7 +163,7 @@ assert film.get("poster") == "workshop/office-scene.jpg"
 subprocess.run([sys.executable, str(root / "scripts/sync_media.py"), "--check"], check=True)
 media = pages["media-lab.html"]
 catalog = json.loads((root/'media-lab/projects.json').read_text(encoding='utf-8'))
-assert [item["id"] for item in catalog[:2]] == ['last-boat-home', 'product-spotlight']
+assert [item["id"] for item in catalog[:3]] == ['last-boat-home', 'product-spotlight', 'the-callback']
 for page in (media, home):
     gallery, = page.xpath("//section[@class='lab-gallery']")
     posters = gallery.xpath(".//div[@class='gallery-posters']/a[@class='lab-poster']")
@@ -201,6 +201,14 @@ assert boat.xpath("//a[@id='edit']/@href")==['cutting-room.html']
 for page in (boat,pages['cutting-room.html'],pages['behind-the-camera.html']):
     assert page.xpath("//script[starts-with(@src,'media-lab/boat.js') and @defer]")
 subprocess.run(['node',str(root / 'scripts/test-gallery.cjs')],check=True)
+callback = pages['the-callback.html']
+assert callback.xpath('//canvas[@id="camera"]') and callback.xpath('//canvas[@id="photo"]')
+assert callback.xpath('//form[@id="concept" and not(@action)]')
+for file in callback.xpath('//script/@src'):
+    subprocess.run(['node','--check',str(root / urlsplit(file).path)],check=True)
+for name in ['dispatch.mp3','back.mp3','clear.mp3','van.webp','lane.webp','sky.webp','roof.webp','radio.webp']:
+    assert (root / 'media-lab/callback' / name).stat().st_size > 0
+subprocess.run(['node',str(root / 'scripts/test-callback.cjs')],check=True)
 spotlight = pages['product-spotlight.html']
 assert spotlight.xpath('//a[@href="media-lab.html#product-spotlight"]')
 assert spotlight.xpath('//a[starts-with(@href,"component-studio.html?")]/@data-studio') == ['layers', 'camera']

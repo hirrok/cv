@@ -125,3 +125,12 @@
   .lab-poster:hover .poster-foot svg{transform:translateX(3px)}
 }
 @media(forced-colors:active){.lab-gallery .lab-poster{border:1px solid LinkText}.poster-foot svg{color:LinkText}}
+/* Three films share a row when each poster has room to breathe. */
+@media(min-width:760px){
+  .gallery-posters{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+  .lab-poster .poster-meta{letter-spacing:.04em;gap:7px;font-size:clamp(11px,1vw,13px)}
+  .lab-poster .poster-copy strong{font-size:clamp(23px,2.85vw,37px)}
+  .lab-poster .poster-foot{align-items:flex-start;gap:6px}
+  .lab-poster .poster-foot svg{width:clamp(20px,2vw,29px);margin-top:5px}
+  .lab-gallery .lab-poster{--pad:clamp(11px,1.4vw,19px)}
+}

@@ -29,9 +29,13 @@ Open the [shot workbench](behind-the-camera.html) from [Last Boat Home](last-boa
 
 The workbench loads only the selected camera’s three WebP sheets. Each contains twenty 768 × 432 pictures from the 3D renderer, arranged five across. The 2D vector drawing, birds and lighting are composited in the browser. The sound is synthesized locally. A shot card saves a PNG. The production link passes enumerated options to an editable brief. No picture, sound or visitor text is uploaded.
 
-## Media Lab · R14.6 Project Gallery
+## Media Lab · R14.7 Project Gallery
 
-The workshop and [Media Lab](media-lab.html) share one poster per project. [Last Boat Home](last-boat-home.html) includes Director’s Chair, Behind the Camera and The Cutting Room. [HABI PAIR 64](product-spotlight.html) includes Product Spotlight and Component Studio. Each tool returns to its project. Both projects link back to their own poster. The gallery works on a static server and loads no films.
+The workshop and [Media Lab](media-lab.html) share one poster per project. [Last Boat Home](last-boat-home.html) includes Director’s Chair, Behind the Camera and The Cutting Room. [HABI PAIR 64](product-spotlight.html) includes Product Spotlight and Component Studio. [The Callback](the-callback.html) puts a technician in charge of a job photo. Each tool returns to its project, and each project links back to its own poster. The gallery works on a static server and loads no films.
+
+The Callback runs a 12-second opening at 24 fps with three 48 kHz radio recordings, including both endings. The gallery time refers to the opening. The exercise is self-paced. Gold Wing 3D 2.5.2 supplied the 288 camera exposures in `media-lab/callback/exposures.js`. The stage uses painted layers, a portrait road composition, timed lighting, bird animation and captions. Audio starts with a tap. Reduced motion holds the three compositions.
+
+The simulated viewfinder and supervisor share a single coordinate system in `media-lab/callback/camera.js`. Frame a complete B-12 plate and its orange seal. The plate must span at least a sixth of the photo width and the B-21 plate must be outside. Try a wide shot, the wrong ID and a cropped shot, then tap the B-12 panel to get closer. Check the reference photo, rotate during review and retry. On a keyboard, focus the camera and use the arrows, plus, minus, Home and Enter. The draft, download and editable email work locally. No job photos, contact details or outcomes are sent to a server.
 
 To add an experiment, give it a dedicated HTML page, a WebP cover and a link back to `media-lab.html#id` using its permanent gallery ID. Add a record to [projects.json](media-lab/projects.json) in display order. Include the ID, title, category, duration in MM:SS, cover path, intrinsic width and height, one short hook and the page path. Add the destination to the sitemap. Run `python3 scripts/sync_media.py` to regenerate both views and commit the catalog with both HTML files. Use `python3 scripts/sync_media.py --check` for a read-only comparison.
 

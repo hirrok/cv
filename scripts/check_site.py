@@ -172,6 +172,22 @@ for page in (media, home):
     assert lab.xpath(".//video") == [screen]
     assert lab.xpath(".//*[@data-treatment]") and lab.xpath(".//footer/a[@data-open='brief']")
     assert not re.search(r'ibig[ -]sabihin|podcasts[.]apple|ml-shelf|who knows where the file|production[.]html|pilot=short|kt02-', html.tostring(lab, encoding="unicode"), re.I)
+    assert lab.xpath(".//a[@class='ml-next']/@href") == ['behind-the-camera.html']
+bench = pages['behind-the-camera.html']
+tabs = bench.xpath('//button[@role="tab"]')
+assert [t.get('aria-controls') for t in tabs] == ['panel-'+n for n in ('layers','motion','camera','sound')]
+assert all(bench.xpath('//section[@role="tabpanel" and @id=$name and @aria-labelledby=$tab]', name=t.get('aria-controls'), tab=t.get('id')) for t in tabs)
+assert bench.xpath('//@data-layer') == ['1','2','4','8']
+assert bench.xpath('//@data-pose') == ['0','12','18','30']
+assert bench.xpath('//@data-camera') == ['locked','film','push']
+assert bench.xpath('//input[@id="clock" and @min="0" and @max="59"]')
+assert bench.xpath('//a[@href="media-lab.html"]')
+for camera in bench.xpath('//@data-camera'):
+    for n in range(3):
+        atlas = root / f'media-lab/booth/{camera}{n}.webp'
+        with atlas.open('rb') as data:
+            assert data.read(12)[8:] == b'WEBP', atlas
+print("PASS: Behind the Camera entry points, control panels, 60-frame clock and harbor atlases.")
 for player in home.xpath("//video[not(parent::div[@class='ml-gate'])]"):
     assert player.get("src") == film.get("src") and player.get("poster") == film.get("poster")
     assert "controls" in player.attrib and "autoplay" not in player.attrib

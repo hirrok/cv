@@ -163,7 +163,7 @@ assert film.get("poster") == "workshop/office-scene.jpg"
 subprocess.run([sys.executable, str(root / "scripts/sync_media.py"), "--check"], check=True)
 media = pages["media-lab.html"]
 catalog = json.loads((root/'media-lab/projects.json').read_text(encoding='utf-8'))
-assert [item["id"] for item in catalog[:3]] == ['last-boat-home', 'product-spotlight', 'the-callback']
+assert [item["id"] for item in catalog[:3]] == ['the-callback', 'product-spotlight', 'last-boat-home']
 for page in (media, home):
     gallery, = page.xpath("//section[@class='lab-gallery']")
     posters = gallery.xpath(".//div[@class='gallery-posters']/a[@class='lab-poster']")
@@ -176,13 +176,17 @@ for page in (media, home):
     for link, item in zip(posters, catalog):
         assert link.xpath(".//strong/text()") == [item['title']]
         assert link.xpath(".//img/@src") == [item['cover']]
-        assert item['duration'] in link.text_content() and item['hook'] in link.text_content()
+        length = f"~{item['minutes']} min" if 'minutes' in item else item['duration'] + ' film'
+        assert length in link.text_content() and item['hook'] in link.text_content()
         for ref in (link.get("aria-labelledby")+' '+link.get("aria-describedby")).split():
             assert link.xpath('.//*[@id=$ref]',ref=ref)
         assert pages[item['page']].xpath("//a[@href=$uri]",uri='media-lab.html#'+item['id'])
+assert catalog[0]['minutes'] == 1 and catalog[0]['duration'] == '00:12'
+assert pages["case-studies/recon-plumbing.html"].xpath('//a[@href="../field-to-search.html"]')
+assert pages[programs[1]].xpath('//section[@class="ticket"]//a[@href="roi-estimator.html"]')
 assert media.xpath("//a[@href='index.html#station-0']")
 assert not media.xpath('//video | //script | //link[@rel="preload" and @as="video"]')
-assert home.xpath("//template[@id='sheet-media']//h2/text()")==['Media Lab']
+assert home.xpath("//template[@id='sheet-media']//h2/text()")==['Project Gallery']
 boat = pages['last-boat-home.html']
 assert boat.xpath("//a[@href='media-lab.html#last-boat-home']")
 screen, = boat.xpath("//div[@class='ml-gate']/video")

@@ -16,8 +16,17 @@ def poster(index, entry):
     for key, pattern in [('page', r'[a-z0-9-]+\.html'), ('cover', r'media-lab/(?:[a-z0-9-]+/)*[a-z0-9-]+\.webp')]:
         if not re.fullmatch(pattern, entry[key]) or not (root/entry[key]).is_file():
             raise ValueError('Missing gallery destination or cover for '+entry['id'])
-    if not re.fullmatch(r'\d\d:[0-5]\d', entry['duration']):
+    # A short opening film can lead to a longer interactive task.
+    if 'duration' in entry and not re.fullmatch(r'\d\d:[0-5]\d', entry['duration']):
         raise ValueError('Invalid film duration')
+    if 'minutes' in entry:
+        if type(entry['minutes']) is not int or not 1 <= entry['minutes'] <= 60:
+            raise ValueError('Invalid task time')
+        length = f"~{entry['minutes']} min"
+    elif 'duration' in entry:
+        length = entry['duration'] + ' film'
+    else:
+        raise ValueError('Missing film duration or task time')
     for dimension in ('width', 'height'):
         if type(entry[dimension]) is not int or entry[dimension] < 1:
             raise ValueError('Invalid cover dimensions')
@@ -26,7 +35,7 @@ def poster(index, entry):
     e = {k: escape(str(v), quote=True) for k, v in entry.items()}
     loading = 'decoding="async"' if index <= 2 else 'loading="lazy" decoding="async"'
     return f'''    <a class="lab-poster" id="{e['id']}" href="{e['page']}" aria-labelledby="{e['id']}-name" aria-describedby="{e['id']}-meta {e['id']}-hook">
-      <span class="poster-meta" id="{e['id']}-meta"><span>{index:02d} &nbsp;/&nbsp; {e['category']}</span><i aria-hidden="true"></i><span>{e['duration']}</span></span>
+      <span class="poster-meta" id="{e['id']}-meta"><span>{index:02d} &nbsp;/&nbsp; {e['category']}</span><i aria-hidden="true"></i><span>{length}</span></span>
       <span class="poster-frame"><img src="{e['cover']}" width="{e['width']}" height="{e['height']}" alt="" {loading}></span>
       <span class="poster-foot">
         <span class="poster-copy"><strong id="{e['id']}-name">{e['title']}</strong><span id="{e['id']}-hook">{e['hook']}</span></span>
@@ -61,4 +70,4 @@ for dest, value in [(media, new), (home, workshop)]:
             raise SystemExit('Run python3 scripts/sync_media.py to refresh '+dest.name)
         dest.write_text(value, encoding='utf-8')
 if check:
-    print(f'PASS · Both Media Lab galleries match all {len(catalog)} published projects.')
+    print(f'PASS · Both Project Gallery views match all {len(catalog)} published projects.')

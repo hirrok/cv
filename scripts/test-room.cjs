@@ -20,6 +20,10 @@ class Element {
     return !!event.defaultPrevented;
   }
   setAttribute(k, v) { this.attributes[k] = v; }
+  removeAttribute(k) { delete this.attributes[k]; }
+  getBoundingClientRect() { return { top: 80, bottom: 240 }; }
+  closest() { return null; }
+  prepend() {}
   getAttribute(k) { return this.attributes[k]; }
   scrollTo({left}) { this.scrollLeft = left; }
   focus() { focused = this; }
@@ -28,8 +32,23 @@ class Element {
   replaceChildren() { this.children = {}; }
   append() {}
   click() { this.onclick(); }
-  querySelector(k) { return this.children[k] ??= new Element(); }
-  querySelectorAll(k) { return k === 'video' && this.children.video ? [this.children.video] : []; }
+  querySelector(k) {
+    const value = k === '[data-goal]' ? 'place' : k === '[data-format]' ? 'wide' : '';
+    return this.children[k] ??= new Element({value});
+  }
+  querySelectorAll(k) {
+    if (k === 'video' && this.children['.ml']) {
+      const lab = this.children['.ml'];
+      return [lab.querySelector('.ml-gate video'), lab.querySelector('.ml-poster video')];
+    }
+    if (k === '.ml-keys [data-cut]') return ['ticket','traveler'].map(cut => {
+      const key = this.querySelector('key-' + cut);
+      key.dataset.cut = cut;
+      key.setAttribute('href', 'media-lab/' + cut + '.mp4');
+      return key;
+    });
+    return [];
+  }
   play() { this.playing = true; return Promise.resolve(); }
   pause() { this.playing = false; }
 }
@@ -42,7 +61,12 @@ room.clientWidth = 390;
 room.scrollWidth = room.clientWidth * 3;
 const stations = [0, 1, 2].map(i => new Element({id: 'station-' + i, offsetLeft: i * room.clientWidth, offsetWidth: room.clientWidth}));
 room.querySelectorAll = s => s === '.place' ? stations : [];
-vm.runInNewContext(fs.readFileSync(__dirname + '/../workshop/room.js', 'utf8'), {
+document.body = {classList:{contains: () => false}};
+document.createElement = () => new Element();
+document.createTextNode = text => text;
+const media = fs.readFileSync(__dirname + '/../media-lab/projection.js', 'utf8');
+vm.runInNewContext(media + '\n' + fs.readFileSync(__dirname + '/../workshop/room.js', 'utf8'), {
+  URLSearchParams,
   document, window, location, URL, setTimeout, clearTimeout,
   requestAnimationFrame: fn => fn(), cancelAnimationFrame() {},
   matchMedia: q => q.includes('aspect-ratio') ? wide : {matches: false}
@@ -114,11 +138,20 @@ assert.equal(document.fire('keydown', {key: 'ArrowRight'}), false);
 inspector.scrollTop = 80;
 follow('work');
 follow('media', 'media-lab.html');
-const video = get('object').querySelector('video');
-get('object').querySelector('.start').click();
+const lab = get('object').querySelector('.ml');
+const video = lab.querySelector('.ml-poster video');
+const spot = lab.querySelector('.ml-gate video');
+assert.equal(spot.src, undefined);
+lab.querySelector('.ml-poster button').fire('click');
 assert.ok(video.playing && video.controls);
+lab.querySelector('key-traveler').fire('click');
+assert.ok(spot.playing && spot.controls && !video.playing);
+assert.equal(spot.src, 'media-lab/traveler.mp4');
+lab.querySelector('key-ticket').fire('click');
+assert.equal(spot.src, 'media-lab/ticket.mp4');
 get('back').click();
 assert.equal(video.playing, false);
+assert.equal(spot.playing, false);
 assert.equal(inspector.dataset.view, 'work');
 get('back').click();
 assert.equal(inspector.scrollTop, 80);

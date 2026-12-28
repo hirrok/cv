@@ -8,7 +8,8 @@ const js = readFileSync(path.join(__dirname, '../workshop/brief.js'), 'utf8');
 const options = Object.fromEntries(Array.from(markup.matchAll(/<option value="(\w+)"[^>]*>([^<]+)/g),
   ([,value,text]) => [value,text]));
 
-async function test(topic,code='',match) {
+const media = readFileSync(path.join(__dirname, '../media-lab/projection.js'), 'utf8');
+async function test(topic,code='',match,origin='') {
   const nodes = new Map();
   for (const [,id] of markup.matchAll(/\bid="([^"]+)"/g)) {
     nodes.set(id, {
@@ -23,9 +24,9 @@ async function test(topic,code='',match) {
   const recipient = markup.match(/id="recipient" href="([^"]+)"/)[1];
   get('recipient').getAttribute = () => recipient;
   const navigator = {};
-  vm.runInNewContext(js, {
+  vm.runInNewContext(media+'\n'+js, {
     URLSearchParams, navigator, LabEvents:{labels:{pre:'04',campaign:'05',payback:'06'},count(){}}, location: { search: '?service='+topic+'&pilot='+code },
-    window: { addEventListener(){} }, document: { getElementById: get }
+    window: { addEventListener(){} }, document: { getElementById: get, body:{classList:{contains(){return false;}}} }
   });
   const chosen = options[topic] ? topic : 'other';
   assert.equal(get('service').value, chosen);
@@ -39,7 +40,10 @@ async function test(topic,code='',match) {
   const link = new URL(get('draft').href);
   assert.equal(link.protocol + link.pathname, recipient);
   const source=({pre:'04',campaign:'05',payback:'06'})[code];
-  if(match && source) {
+  if(origin) {
+    assert.equal(link.searchParams.get('subject'), origin+' / '+options[chosen]);
+    assert.ok(link.searchParams.get('body').includes(origin));
+  } else if(match && source) {
     assert.equal(link.searchParams.get('subject'), 'Systems Lab · '+source+' / '+options[chosen]);
     assert.ok(link.searchParams.get('body').includes('Systems Lab · '+source));
   } else assert.equal(link.searchParams.get('subject'), options[chosen]);
@@ -55,7 +59,21 @@ async function test(topic,code='',match) {
   assert.equal(copied, body);
   assert.equal(get('manual').hidden, true);
 }
+const mediaPlans=[];
+for(const [cut,letter,opening] of [['ticket','A','detail'],['traveler','B','reaction']]){
+  for(const [goal,subject] of [['place','destination'],['product','product'],['service','service']]){
+    for(const [format,aspect] of [['wide','16:9'],['tall','9:16']]){
+      mediaPlans.push(test('production','media&cut='+cut+'&goal='+goal+'&format='+format,
+        new RegExp(subject+'.*'+aspect+'.*'+opening+'-first'),'Media Lab · Director’s Chair · Cut '+letter));
+    }
+  }
+}
 Promise.all([
+  ...mediaPlans,
+  test('production','short',/office story/,'Media Lab · Independent short'),
+  test('operations','short'), test('production','media&cut=toString&goal=place&format=tall'),
+  test('production','media&cut=traveler&goal=__proto__&format=tall'),
+  test('production','media&cut=traveler&goal=service&format=wide%20junk'),
   ...[...Object.keys(options),'unknown'].map(key=>test(key)),
   test('production','pre',/storyboard/),test('fractional','campaign',/creative comparison/),
   test('operations','payback',/automation case/),test('operations','campaign'),

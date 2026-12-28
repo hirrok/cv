@@ -24,7 +24,7 @@ async function test(topic,code='',match) {
   get('recipient').getAttribute = () => recipient;
   const navigator = {};
   vm.runInNewContext(js, {
-    URLSearchParams, navigator, location: { search: '?service='+topic+'&pilot='+code },
+    URLSearchParams, navigator, LabEvents:{labels:{pre:'04',campaign:'05',payback:'06'},count(){}}, location: { search: '?service='+topic+'&pilot='+code },
     window: { addEventListener(){} }, document: { getElementById: get }
   });
   const chosen = options[topic] ? topic : 'other';
@@ -38,7 +38,11 @@ async function test(topic,code='',match) {
   get('composer').input();
   const link = new URL(get('draft').href);
   assert.equal(link.protocol + link.pathname, recipient);
-  assert.equal(link.searchParams.get('subject'), options[chosen]);
+  const source=({pre:'04',campaign:'05',payback:'06'})[code];
+  if(match && source) {
+    assert.equal(link.searchParams.get('subject'), 'Systems Lab · '+source+' / '+options[chosen]);
+    assert.ok(link.searchParams.get('body').includes('Systems Lab · '+source));
+  } else assert.equal(link.searchParams.get('subject'), options[chosen]);
   const body = link.searchParams.get('body');
   for (const id of ['scope','timeline','budget']) assert.ok(body.includes(get(id).value));
   assert.equal(link.searchParams.size, 2);
@@ -53,6 +57,8 @@ async function test(topic,code='',match) {
 }
 Promise.all([
   ...[...Object.keys(options),'unknown'].map(key=>test(key)),
+  test('production','pre',/storyboard/),test('fractional','campaign',/creative comparison/),
+  test('operations','payback',/automation case/),test('operations','campaign'),
   test('production','film',/continuity/),test('operations','leads',/routing/),
   test('operations','search',/search page/),test('operations','audit',/bottleneck/),
   test('operations','film'),test('other','search'),test('operations','toString')

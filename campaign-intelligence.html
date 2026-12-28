@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#191710">
+  <title>Campaign intelligence and ad performance · Systems Lab | Hirro Kuizon</title>
+  <meta name="description" content="Compare three fictional video ads, choose where to test the next budget and download a recommendation based on qualified inquiries or bookings.">
+  <link rel="canonical" href="https://hirrok.github.io/cv/campaign-intelligence.html">
+  <meta property="og:title" content="Campaign intelligence and ad performance · Systems Lab">
+  <meta property="og:description" content="Compare three fictional video ads, choose where to test the next budget and download a recommendation based on qualified inquiries or bookings.">
+  <meta property="og:url" content="https://hirrok.github.io/cv/campaign-intelligence.html">
+  <meta property="og:image" content="https://hirrok.github.io/cv/workshop/panorama.webp">
+  <link rel="stylesheet" href="lab/terminal.css?v=14.1">
+  <script src="lab/events.js?v=14.1" defer></script>
+  <script src="lab/terminal.js?v=14.1" defer></script>
+  <link rel="stylesheet" href="lab/studio.css?v=14.1">
+  <script src="lab/boards.js?v=14.1" defer></script>
+  <script src="lab/campaign.js?v=14.1" defer></script>
+</head>
+<body data-program="campaign">
+<a class="skip" href="#programs">Choose a program</a>
+<main class="station">
+  <div class="machine">
+    <header class="casing">
+      <a class="brand" href="systems-lab.html" aria-label="Systems Lab home"><span aria-hidden="true" class="stripe"></span>Systems Lab</a>
+      <span class="vents" aria-hidden="true"></span>
+      <a id="exit" class="off" href="index.html#station-2" aria-label="Power off and return to the workshop"><span aria-hidden="true">⏻</span> Workshop</a>
+    </header>
+    <div class="glass">
+      <div class="screen">
+        <div class="signal"><span>05 / Campaign intelligence</span><small>Simulation</small></div>
+        <noscript>Enable JavaScript to run the exercises. Explore the examples and project briefs below.</noscript>
+        <div id="program">
+<section class="campaign">
+  <h1>Which ad gets the next ₱6,000?</h1>
+  <p class="sub">Isla House tested three video openings for one week. Pick a goal, then back one ad for the next test.</p>
+  <div class="pick" id="objective" role="group" aria-label="Campaign goal">
+    <button data-goal="leads" aria-pressed="true">Qualified leads</button>
+    <button data-goal="stays" aria-pressed="false">Bookings</button>
+  </div>
+  <div class="creatives" id="ads" role="group" aria-label="Choose one video opening"></div>
+  <p id="goal-note" class="minor"></p>
+  <div class="row"><button id="allocate" class="primary">Test my choice →</button><button id="reset-ads" class="quiet">Reset</button></div>
+  <p id="decision" role="status"></p>
+  <section id="verdict" class="result" tabindex="-1" hidden>
+    <h2 id="finding"></h2>
+    <div id="comparison" class="comparison"></div>
+    <p id="effect" class="prompt"></p>
+    <p id="next-test"></p>
+    <details><summary>Read the executive report</summary><pre id="report"></pre></details>
+    <div class="row"><button class="primary" data-save="report">Save report ↓</button><button id="copy-ads">Copy report</button></div>
+    <a class="text-link" href="#offer">Discuss a campaign review →</a>
+  </section>
+  <details><summary>How the test works</summary>
+    <p>All figures are fictional. Each video used the same offer and audience. Engagement is the share of views that led to a reaction, comment or share. A qualified lead provided dates and party size. A booking required a deposit.</p>
+    <p>Cost per result equals spend divided by the selected outcome. The illustration assumes the same cost on another ₱6,000 and rounds to whole results. Audience fatigue, uneven delivery and small samples can change the outcome.</p>
+  </details>
+</section>
+        </div>
+        <output id="notice" role="status"></output>
+        <textarea id="manual-copy" rows="4" aria-label="Copy this report" readonly hidden></textarea>
+        <form id="console" autocomplete="off">
+          <label for="command"><span aria-hidden="true">HK&gt;</span><span class="sr">Terminal command</span></label>
+          <input id="command" name="command" maxlength="32" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Type help or tap a key" aria-describedby="feedback">
+          <button class="enter" aria-label="Run command">↵</button>
+        </form>
+        <output id="feedback" role="status"></output>
+      </div>
+    </div>
+    <div class="bank" id="programs" role="group" aria-label="Terminal programs">
+      <a class="key" href="systems-lab.html"><i>01</i><span>Video QA</span></a>
+      <a class="key" href="growth-operations-command-center.html"><i>02</i><span>Leads</span></a>
+      <a class="key" href="field-to-search.html"><i>03</i><span>Search</span></a>
+      <button class="key aux" id="more" aria-controls="tools" aria-expanded="false"><i>···</i><span>Tools</span></button>
+    </div>
+    <section class="drawer" id="tools" aria-label="Additional tools">
+      <a href="pre-production.html"><i>04</i>Pre-production <span aria-hidden="true">↗</span></a>
+      <a href="campaign-intelligence.html" aria-current="page"><i>05</i>Campaign intelligence <span aria-hidden="true">↗</span></a>
+      <a href="roi-estimator.html"><i>06</i>Automation payback <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+  <section class="ticket" id="offer" aria-label="Project offer">
+    <div><span class="stamp">Hirro Kuizon / Pilot</span><h2>A second look at your ads</h2><p>Send a campaign goal and an anonymized results table. I’ll compare the creatives, identify the strongest evidence and propose the next test.</p></div>
+    <div class="links">
+      <a class="hire" id="brief" href="work.html?service=fractional&amp;pilot=campaign#brief">Review my campaign →</a>
+      <a href="case-studies/nvidia-geforce-ph.html">See my NVIDIA case study ↗</a>
+    </div>
+  </section>
+  <footer><span>Local demo · No live AI calls or automatic sending</span><a href="index.html#station-2">Return to the workshop</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/* Supplemental glass layouts for programs 04 to 06 */
+:is(.prep,.campaign,.cost) :is(button,select){line-height:1.25}
+:is(.prep,.campaign,.cost) h1{margin-bottom:.45em}
+:is(.prep,.campaign,.cost) pre{font-size:.91rem}
+:is(.prep,.campaign,.cost) .result{border-top:1px dashed var(--line);padding-top:16px}
+:is(#decision,#warning,#empty):not(:empty){color:var(--amber);margin:.85rem 0 0}
+:is(#decision,#warning):empty{display:none}
+:is(#warning,#decision,.prep #direction,.cost #basis,.campaign #goal-note){font-size:.9rem}
+.pick,.case-select,.readout,.line{display:flex;align-items:center;gap:9px}
+.pick button{flex:1;font-size:.94rem;padding:6px 10px}
+.screen button[aria-pressed=true]{color:var(--amber);background:#3f4024;border-color:var(--amber);box-shadow:inset 0 0 13px #feac3421}
+.screen button[aria-pressed=true]:hover{color:var(--amber);background:#48492c}
+.prep #script{margin:10px 0 15px}
+.prep select{background:#0d211a}
+.bay{display:grid;grid-template-columns:minmax(0,3.6fr) minmax(0,1fr);gap:14px}
+.bay svg,.poster svg{width:100%;height:auto;display:block}
+.viewer,.creative .poster,.reel button{border:1px solid var(--line);background:#091e17;color:#9bf2b5;border-radius:4px;overflow:hidden}
+.viewer{align-self:center}
+.viewer figcaption{display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:6px;font-size:.87rem;line-height:1.3;color:var(--muted)}
+#play{padding:5px 8px 5px 0;border:0;background:transparent;color:var(--ink);text-align:left}
+#play:hover{text-decoration:underline}
+#play:focus-visible{outline-offset:-3px}
+#clock{font-variant-numeric:tabular-nums}
+#monitor svg{filter:drop-shadow(0 0 3px #88ffaa33)}
+#monitor{overflow:hidden;background:radial-gradient(ellipse,#23503755,transparent)}
+.scrub{height:3px;position:relative;background:#264433}
+#elapsed{display:block;height:100%;background:var(--amber)}
+.reel{display:grid;gap:7px;grid-template-rows:repeat(3,minmax(0,1fr))}
+.reel button{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0;text-align:left}
+.reel svg{height:100%;min-height:0;background:#0a1a14}
+.reel button:hover svg{color:var(--soft)}
+.reel span{font-size:.76rem;display:block;padding:4px 6px;letter-spacing:.04em}
+.prep #direction{min-height:2.85em;margin:.75rem 0}
+.prep .cuts{gap:16px}
+.prep legend{margin-bottom:8px;font-size:.92rem}
+#constraint{margin:14px 0 4px}
+#problem{margin:0 0 8px}
+.creatives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+button.creative{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:.95rem;text-align:left;padding:9px;align-items:stretch}
+.creative strong{padding-block:5px}
+.creative strong::after{content:"";display:inline-block;width:10px;height:10px;border:1px solid currentColor;float:right;border-radius:50%;margin-top:.18em}
+.creative[aria-pressed=true] strong::after{background:currentColor;box-shadow:inset 0 0 0 2px #213529}
+.creative .poster{border:0}
+.ad-data{display:grid;font-size:.82rem;gap:5px}
+.ad-data>span,.line{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.ad-data b{font-weight:700}
+.line,.comparison small{font-size:.87rem}
+.scale{height:7px;margin:6px 0 12px;background:#081913;border-radius:1px}
+.scale i{display:block;height:100%;background:#8ac29a}
+.comparison>div:first-child .scale i,.scenarios-base .scale i{background:var(--amber)}
+.comparison small,#example-note{color:var(--muted)}
+.case-select{align-items:flex-start;gap:16px}
+.case-select>div:first-child{flex:1;min-width:0}
+.case-select>div:last-child{width:24%;min-width:86px}
+.cost .inputs{gap:0 22px}
+#assumptions[open]{padding-bottom:10px}
+.readout{padding:16px 0;align-items:flex-start;justify-content:space-around;border-bottom:1px solid var(--line);margin-bottom:10px}
+.readout>div{flex:1}
+.readout strong{display:block;color:var(--amber);font-size:clamp(1.12rem,2.7vw,1.8rem);line-height:1.25}
+.readout .meta{font-size:.74rem}
+#basis{color:var(--muted);margin:10px 0 18px}
+.cost .metric{font-size:1rem;padding:8px 0}
+.cost .metric small{font-size:.9rem}
+#scenarios{display:grid;gap:7px;margin-bottom:10px}
+#scenarios small{font-size:.82rem;color:var(--muted)}
+#scenarios .scale{margin:3px 0}
+.cost .result{padding-top:0;margin-top:3px}
+#offer{scroll-margin-top:24px}
+.ticket .share{color:#392a1a;margin:12px 0 0;font-size:.91rem;border-top:1px dotted #937853}
+.ticket .share input{color-scheme:light;accent-color:#2b503a}
+.ticket .share input:focus-visible{outline-color:#b3470b}
+#share-note{display:block;font-size:.83rem}
+@media(prefers-reduced-motion:no-preference){
+  #monitor .slide-view{transform-origin:center;animation:push-in var(--duration) ease-in-out var(--offset) both paused}
+  #monitor .curl{animation:rise 2s alternate infinite ease-in-out paused}
+  #monitor.running :is(.slide-view,.curl){animation-play-state:running}
+  @keyframes push-in{from{transform:scale(1.03) translateX(1%)}to{transform:scale(1.17) translateX(-2%)}}
+  @keyframes rise{to{transform:translateY(-8px);opacity:.58}}
+}
+@media(max-width:760px){
+  .bay{display:block}
+  .viewer figcaption{font-size:.78rem;padding:0 9px}
+  .reel{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;margin-top:9px;gap:6px}
+  .reel svg{height:auto}
+  .reel span{font-size:.72rem;text-align:center;padding:4px 2px;letter-spacing:0}
+  .prep #direction{min-height:3.95em;margin:8px 0}
+  .prep .cuts{grid-template-columns:1fr 1fr;gap:10px}
+  .prep .cuts .pick{gap:4px}
+  .prep .cuts button{padding:4px 1px;font-size:.84rem}
+  .pick{gap:6px;align-items:stretch}
+  .pick button{padding:5px 6px;font-size:.87rem}
+  .prep select{padding:.45rem}
+  .prep legend{margin-bottom:5px}
+  .creatives{grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0}
+  button.creative{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.25fr);grid-template-rows:auto auto;gap:0 10px;align-items:center;padding:8px 10px}
+  .creative strong{grid-row:1;grid-column:1;padding:0 0 4px;font-size:.82rem;align-self:end}
+  .creative strong::after{display:none}
+  .creative .poster{grid-row:2;align-self:start}
+  .ad-data{grid-column:2;grid-row:1 / -1;font-size:.8rem;gap:3px}
+  #scenarios .line,.comparison .line{font-size:.82rem}
+  .case-select{gap:8px}
+  .case-select select{padding:.48rem .32rem}
+  #example-note,#scenarios small{font-size:.8rem}
+  .cost .metric{display:flex;gap:3px 10px}
+  .readout{padding:12px 0}
+  .readout .meta{letter-spacing:0;font-size:.7rem}
+  .cost #assumptions .field{margin-bottom:9px}
+  .ticket .share{font-size:.87rem}
+}
+@media(max-width:385px){
+  .viewer figcaption{padding:0 6px;font-size:.71rem;gap:2px}
+  .prep .cuts button{font-size:.75rem}
+  .prep .cuts{gap:7px}
+  #play{padding-right:0}
+  .reel span{font-size:.66rem}
+  .creative strong{font-size:.74rem}
+  .ad-data{font-size:.735rem}
+  button.creative{padding:7px 6px}
+  .case-select{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:6px}
+  .case-select>div:last-child{width:100%;min-width:0}
+  .readout{flex-wrap:wrap}
+  .readout .meta{font-size:.66rem;min-height:2.7em}
+}
+/* Leave the assumptions control in reach after the form collapses. */
+.cost #result{scroll-margin-top:6rem}
+.cost #empty{scroll-margin-top:8rem}

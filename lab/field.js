@@ -55,6 +55,7 @@
       'Review — Confirm the facts and permission to publish. Keep private details out of the copy.',
       'Measure — Compare relevant search clicks and '+job.metric+' over two equal 28-day periods. Check seasonality before drawing conclusions.'
     ].join('\n\n');
+    Lab.complete();
     result.hidden=false;
     get('verify').disabled=true;
     result.focus();

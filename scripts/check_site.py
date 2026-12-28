@@ -39,24 +39,32 @@ for name, page in pages.items():
             assert unquote(url.fragment) in pages[path].xpath("//@id"), (name, target)
         count += 1
 
-for name in ("growth-operations-command-center", "opportunity-intelligence", "roi-estimator",
-             "automation-workflow-trace"):
-    assert "systems-lab.html" in pages[name + ".html"].xpath("//a/@href"), name
-print(f"PASS: {count} references in {len(pages)} pages and Systems Lab return links.")
-
 programs = ['systems-lab.html', 'growth-operations-command-center.html', 'field-to-search.html',
-            'automation-workflow-trace.html', 'opportunity-intelligence.html', 'roi-estimator.html']
-for item in programs:
+            'pre-production.html', 'campaign-intelligence.html', 'roi-estimator.html']
+trace = 'automation-workflow-trace.html'
+pilots = ['production&pilot=film','operations&pilot=leads','operations&pilot=search',
+          'production&pilot=pre','fractional&pilot=campaign','operations&pilot=payback']
+for item,pilot in zip(programs+[trace], pilots+[pilots[1]],strict=True):
     terminal = pages[item]
     assert terminal.xpath('//*[@id="programs"]/a/@href | //*[@id="tools"]/a/@href') == programs
-    assert terminal.xpath('//a[@aria-current="page"]/@href') == [item]
+    if item == trace:
+        assert terminal.xpath('//a[@aria-current="location"]/@href') == [programs[1]]
+        assert trace in pages[programs[1]].xpath('//*[@id="program"]//a/@href')
+    else:
+        assert terminal.xpath('//a[@aria-current="page"]/@href') == [item]
     assert terminal.xpath('//*[@id="exit"]/@href') == ['index.html#station-2']
     assert terminal.xpath('//*[@id="command"]') and len(terminal.xpath('//h1')) == 1
-    pilot = 'production&pilot=film' if item == programs[0] else 'operations&pilot=' + ('search' if item == programs[2] else ('audit' if item in programs[4:] else 'leads'))
     assert terminal.xpath('//*[@id="brief"]/@href') == ['work.html?service=' + pilot + '#brief']
     assert not terminal.xpath('//nav | //script[starts-with(@src,"http")]')
-    assert not set(terminal.xpath('//a/@href')).intersection(['lead-qualifier.html','content-pillar-architect.html','business-scorecard.html'])
-print("PASS: six linked terminal programs, station return and service-specific pilot briefs.")
+    assert not set(terminal.xpath('//a/@href')).intersection(['lead-qualifier.html','content-pillar-architect.html','business-scorecard.html','opportunity-intelligence.html'])
+    assert terminal.xpath('//script/@src')[:2] == ['lab/events.js?v=14.1','lab/terminal.js?v=14.1']
+    assert all(target in terminal.xpath('//@id') for target in terminal.xpath('//@data-save'))
+retired = pages['opportunity-intelligence.html']
+assert retired.xpath('//meta[@name="robots" and contains(@content,"noindex")]')
+assert programs[4] in retired.xpath('//a/@href')
+assert not any('opportunity-intelligence.html' in page.xpath('//a/@href') for page in pages.values())
+print(f"PASS: {count} references in {len(pages)} pages and Systems Lab return links.")
+print("PASS: six terminal programs, nested trace, assessment redirect and service-specific pilot briefs.")
 assert pages["cv.html"].xpath("//*[@id='experience']/h2/text()") == ["Professional experience"]
 assert pages["work.html"].xpath("//*[@id='case-studies']//h2/a/@href") == ["case-studies/nvidia-geforce-ph.html"]
 for slug, service in [("nvidia-geforce-ph", "fractional"), ("recon-plumbing", "operations")]:

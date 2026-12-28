@@ -199,3 +199,42 @@
 .ml .ml-next+.ml-next{border-top:0;margin-top:0}
 .ml .ml-edit .ml-negative{transform:rotate(2.5deg)}
 .ml .ml-edit .ml-negative img{filter:none}
+
+/* Product Spotlight. Only the cover loads in the screening room. */
+.ml a.ml-spotlight{
+ --spot:#13110e;--pad:clamp(17px,4vw,34px);
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:center;isolation:isolate;
+ background:var(--spot);margin:clamp(22px,3.3vw,36px) 0 8px;border:1px solid var(--fine);
+ color:#fff3dc;text-decoration:none;overflow:hidden
+}
+.ml-spot-cap,.ml-spot-spec{font:normal 12px/1.4 var(--label);letter-spacing:.105em;text-transform:uppercase;color:var(--metal)}
+.ml-spot-cap{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:0 var(--pad);padding:19px 0 16px}
+.ml-spot-cap span{flex:1;height:5px;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 11px);opacity:.63}
+.ml-spot-cover{position:relative;display:block;overflow:hidden}
+.ml-spot-cover img{display:block;width:100%;height:auto}
+.ml-spot-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--spot),transparent 23%,transparent 93%,#17130e55)}
+.ml-spot-copy{display:block;position:relative;padding:0 var(--pad) 23px}
+.ml-spot-spec{display:block}
+.ml-spot-copy strong{display:block;font:normal clamp(31px,9.5vw,46px)/1.13 var(--book);margin:7px 0 5px;letter-spacing:-.035em}
+.ml-spot-line{display:block;font:normal clamp(14px,3.9vw,17px)/1.45 Arial,sans-serif;color:#e2dacd}
+.ml-spot-go{border-top:1px solid var(--fine);margin-top:19px;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:normal 21px/1.2 var(--book);color:var(--metal)}
+.ml-spot-go span{font-size:24px;line-height:1}
+.ml-spotlight:is(:focus-visible,:hover) .ml-spot-go{color:#fff4da}
+.ml a.ml-spotlight:is(:focus-visible,:hover){border-color:var(--metal)}
+@media(max-width:540px){
+ .ml-spot-cap,.ml-spot-spec{font-size:clamp(10px,2.85vw,12px);letter-spacing:.07em}
+ .ml-spot-cap{gap:9px}
+ .ml-spot-go{font-size:19px}
+}
+@media(min-width:820px){
+ .ml a.ml-spotlight{grid-template-columns:53% minmax(0,1fr)}
+ .ml-spot-cap{border-bottom:1px solid var(--fine)}
+ .ml-spot-cover:after{background:linear-gradient(90deg,transparent 81%,var(--spot))}
+ .ml-spot-copy{padding-block:24px}
+ .ml-spot-copy strong{font-size:clamp(31px,4.1vw,49px)}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .ml-spot-cover img,.ml-spot-go span{transition:transform .48s ease}
+ .ml-spotlight:hover .ml-spot-cover img{transform:scale(1.04)}
+ .ml-spotlight:hover .ml-spot-go span{transform:translateX(4px)}
+}

@@ -202,8 +202,13 @@ function change(next,start=false){
  if(mode==='film')play(start);
  update();
 }
+let spotlightBack=null;
+function updateSpotlightBack(){
+ if(spotlightBack)spotlightBack.href='product-spotlight.html?shot='+states.shots+'&light='+states.lights+'#studio';
+}
 function choose(id,i){
  states[id]=i;
+ if(id==='shots'||id==='lights')updateSpotlightBack();
 
  buttons(id).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
  $('saveStatus').textContent='';
@@ -309,5 +314,24 @@ function estimate(){
 $('calculator').oninput=estimate;
 $('estimate').onclick=()=>{estimate();$('calculator').showModal()};
 $('endCalc').onclick=()=>$('calculator').close();
-change('product');
+// The direct address still opens Product and returns to Media Lab.
+// A Spotlight entry may select a preset and one of two fixed return anchors.
+const query=window.location ? new URLSearchParams(window.location.search) : null;
+let initial='product';
+if(query && query.get('from')==='spotlight'){
+ const view=query.get('view');
+ if(view==='layers'||view==='camera')initial=view;
+ if(initial==='camera'){
+  for(const id of ['shots','lights']){
+   const value=query.get(id==='shots'?'shot':'light');
+   if(/^[012]$/.test(value))choose(id,Number(value));
+  }
+ }
+ const back=document.querySelector('.back');
+ if(initial==='camera'){spotlightBack=back;updateSpotlightBack()}
+ else back.href='product-spotlight.html#'+(initial==='layers'?'upgrade':'studio');
+ back.setAttribute('aria-label','Back to Product Spotlight');
+ back.lastChild.textContent='Product Spotlight';
+}
+change(initial);
 })();

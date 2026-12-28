@@ -2,7 +2,7 @@
 
 ## R12 · approved workshop layout
 
-The desk opens first. Tap the photographs on the archive wall for Media Lab, the typewriter for the CV, the storyboard for case studies and the brass paperweight for Classic or direct links. On narrow screens, swipe or use a side tab to reach the journal, computer and envelope. The keyboard index appears on focus.
+The desk opens first. Tap the photographs on the archive wall for the Project Gallery, the typewriter for the CV, the storyboard for case studies and the brass paperweight for Classic or direct links. On narrow screens, swipe or use a side tab to reach the journal, computer and envelope. The keyboard index appears on focus.
 
 The first view uses normal links enhanced by room.js. The close-up photographs lead into the journal pages, typewriter, five case records, projector, terminal and correspondence controls in workshop.js. Sounds start muted and can be enabled inside the detailed views.
 
@@ -14,7 +14,7 @@ The paperweight sits across the lower edge of the storyboard paper. Keep the eng
 
 ## R13.4 · journal and media
 
-The green notebook opens the Field Journal. Check that the welcome note is the only post, with no page-turn controls or next-note link. Compare the notebook text with the standalone welcome. Old AI Core bookmarks should land on the journal. The photographs open Media Lab for the short film and Ibig Sabihin. Test the listening guide and both episode links. The previous podcast address should go straight to that guide. The retired animation article still leads to the journal index. Keep all redirects out of the sitemap.
+The green notebook opens the Field Journal. Check that the welcome note is the only post, with no page-turn controls or next-note link. Compare the notebook text with the standalone welcome. Old AI Core bookmarks should land on the journal. The photographs now open the Project Gallery. The radio retains its own podcast destination. Test the listening guide and both episode links. The previous podcast address should go straight to that guide. The retired animation article still leads to the journal index. Keep all redirects out of the sitemap.
 
 ## R13.5 · continuous room motion (locked)
 
@@ -39,6 +39,14 @@ On the archive shelf, tap the brass play button on the old camera to open @orrih
 ## Publication
 
 The existing independent 20-second silent excerpt has English subtitles. Its descriptive label is “Silent office animation”. The still is a frame from the same file. Keep the film distinct from confidential client work. Use only approved project names and credits.
+
+## R15.0 · Gallery and computer
+
+The approved R14.7 snapshot remains on `release/r14-7-approved-20261229`. The wall opens The Callback, The Red Folder, Isla House, HABI PAIR 64 and Last Boat Home. Verify the hooks and poster art on both the wall and the standalone page, then return to the right poster from each project.
+
+Tap the computer once. Inspect the signed receipt, cite 450 and rewind. Check the empty receipt entry before holding the reply. Build and edit the handoff, test the copy fallback and save a local draft. The mail link should only open a draft.
+
+In Isla House, play all 27 seconds with and without ambient sound. Switch cuts, scrub and return after rotating. Pick an ad, switch from qualified leads to paid bookings and verify that the lowest cost changes from Room 07 to Weekend. The storyboard should reflect the chosen location for the key. Print the board and check the downloaded plain text. A changed selection must leave edited text intact until a rebuild is confirmed.
 
 ## Checks
 

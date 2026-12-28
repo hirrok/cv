@@ -17,6 +17,10 @@
     byId('mail-hint').textContent = !ready?'Add some text to continue.':long?
       'The email will open with a short introduction. Attach your saved plan before sending.':
       'Opens an email draft for your review. Remove any confidential details before sending.';
+    if(panel.dataset.stale==='true'){
+      email.hidden=true;
+      byId('mail-hint').textContent='This earlier draft is still editable. Build again to update.';
+    }
     status.textContent = '';
   }
   box.addEventListener('input',()=>{edited = true;sync()});
@@ -46,10 +50,12 @@
   }
   // Keep manual edits if the visitor revisits their choices.
   window.projectPlan = function(text){
-    if (previous===text){show();return}
-    if (edited && !window.confirm('Replace your edited plan with the new one?'))return;
-    previous = text;
-    box.value = text;edited = false;
-    sync();show();
+    if(previous!==text){
+      if(edited && !window.confirm('Replace your edited plan with the new one?'))return false;
+      previous = text;
+      box.value = text;edited = false;
+    }
+    panel.dataset.stale='false';
+    sync();show();return true;
   };
 })();

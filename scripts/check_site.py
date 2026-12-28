@@ -163,7 +163,7 @@ assert film.get("poster") == "workshop/office-scene.jpg"
 subprocess.run([sys.executable, str(root / "scripts/sync_media.py"), "--check"], check=True)
 media = pages["media-lab.html"]
 catalog = json.loads((root/'media-lab/projects.json').read_text(encoding='utf-8'))
-assert [item["id"] for item in catalog] == ['the-callback', 'red-folder', 'product-spotlight', 'last-boat-home']
+assert [item["id"] for item in catalog] == ['the-callback', 'red-folder', 'isla-house', 'product-spotlight', 'last-boat-home']
 for page in (media, home):
     gallery, = page.xpath("//section[@class='lab-gallery']")
     posters = gallery.xpath(".//div[@class='gallery-posters']/a[@class='lab-poster']")
@@ -375,3 +375,19 @@ for name, kind in [('production.html','VideoObject'),(article_path,'Article')]:
 print(f"PASS: journal, film metadata and {len(public)} public pages in the sitemap.")
 
 subprocess.run(['node', str(root/'scripts/test-folder.cjs')], check=True)
+isla = pages['isla-house.html']
+for attr in ('data-pick', 'data-ad'):
+    assert isla.xpath(f'//button/@{attr}') == ['0', '1', '2']
+assert isla.xpath('//button/@data-goal') == ['leads', 'stays']
+for name in ('isla-house.html', 'campaign-intelligence.html'):
+    assert pages[name].xpath('//script[starts-with(@src,"lab/isla-data.js") and @defer]')
+for name in ('isla-house.html', 'red-folder.html'):
+    doc = pages[name]
+    assert doc.xpath('//form[@data-plan and not(@action)]')
+    assert not doc.xpath('//script[starts-with(@src,"http")] | //iframe | //input[@type="file"]')
+    assert doc.xpath('//a[@id="plan-mail" and @href="mailto:hirro.kuizon@gmail.com"]')
+    assert doc.xpath('//textarea[@id="plan-text"]')
+assert 'pre-production.html?project=stay' in isla.xpath('//a/@href')
+assert 'isla-house.html' in pages['pre-production.html'].xpath('//a/@href')
+for name in ('test-isla.cjs', 'test-studio.cjs'):
+    subprocess.run(['node', str(root / 'scripts' / name)], check=True)

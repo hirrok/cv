@@ -23,6 +23,17 @@
     "page": "red-folder.html"
   },
   {
+    "id": "isla-house",
+    "title": "Isla House",
+    "category": "Ad strategy",
+    "minutes": 2,
+    "cover": "media-lab/isla/bay.webp",
+    "width": 820,
+    "height": 460,
+    "hook": "Which ad earns the next ₱6,000?",
+    "page": "isla-house.html"
+  },
+  {
     "id": "product-spotlight",
     "title": "HABI PAIR 64",
     "category": "Product",

@@ -151,5 +151,12 @@
     Lab.reveal(el('plan'));
     Lab.complete();
   };
+  if (typeof location!=='undefined' && new URLSearchParams(location.search).get('project')==='stay'){
+    el('project').value='stay';
+    const link=el('exit');
+    link.href='isla-house.html';
+    link.textContent='← Isla House';
+    link.setAttribute('aria-label','Return to Isla House');
+  }
   reset();
 })();

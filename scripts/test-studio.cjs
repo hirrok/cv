@@ -27,7 +27,7 @@ function runPage(file,key) {
   const exports=[];
   const context={Lab:{complete(){},clearExport(){},reveal(){},download:(...args)=>exports.push(args)},
     cancelAnimationFrame(){},document:{getElementById:get,addEventListener(){},querySelectorAll:()=>choices(html,'shot')}};
-  vm.runInNewContext(src('lab/boards.js')+'\n'+src('lab/'+key+'.js'),context);
+  vm.runInNewContext(src('lab/boards.js')+'\n'+src('lab/isla-data.js')+'\n'+src('lab/'+key+'.js'),context);
   return {get,exports};
 }
 const pre=runPage('pre-production.html','pre'), p=pre.get;

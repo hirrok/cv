@@ -70,9 +70,17 @@
   };
   $('reset').onclick=()=>{view('intro');$('title').focus({preventScroll:true});window.scrollTo(0,0)};
   $('play-again').onclick=()=>start(1);
+  $('handoff-form').oninput=()=>{
+    if($('plan-result').hidden)return;
+    $('plan-result').dataset.stale='true';
+    $('plan-mail').hidden=true;
+    $('mail-hint').textContent='Build a new handoff to include your changes.';
+    $('plan-title').textContent='Earlier draft · Rebuild to update';
+    $('plan-status').textContent='';
+  };
   $('handoff-form').onsubmit=e=>{
     e.preventDefault();
     const values=['question','record','reviewer'].map(id=>$(id).value.trim()||$(id).placeholder);
-    projectPlan(Archive.plan(...values));
+    if(projectPlan(Archive.plan(...values)))$('plan-title').textContent='Your handoff plan';
   };
 })();

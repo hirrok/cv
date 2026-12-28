@@ -2,12 +2,7 @@
   'use strict';
   const el=id=>document.getElementById(id);
   const money=n=>'₱'+n.toLocaleString('en-US',{maximumFractionDigits:2});
-  const budget=6000;
-  const ads=[
-    {name:'A · The bay',art:'place',spend:9000,views:85000,engagement:7.8,leads:18,stays:3},
-    {name:'B · Room 07',art:'detail',spend:6000,views:24000,engagement:4.5,leads:24,stays:4},
-    {name:'C · Weekend',art:'end',spend:7200,views:18000,engagement:3.2,leads:12,stays:6}
-  ];
+  const {budget,ads}=IslaData;
   const goals={
     leads:{label:'qualified lead',plural:'qualified leads',note:'A qualified lead includes dates and party size.',next:'Keep the room key opening. Test one change to the date request and check whether the extra leads pay deposits.'},
     stays:{label:'booking',plural:'bookings',note:'A booking requires a paid deposit.',next:'Keep the weekend offer. Test two opening lines with the same room rate and compare cost per new deposit.'}

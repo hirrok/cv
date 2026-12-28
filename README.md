@@ -29,6 +29,12 @@ Open the [shot workbench](behind-the-camera.html) from [Last Boat Home](last-boa
 
 The workbench loads only the selected camera’s three WebP sheets. Each contains twenty 768 × 432 pictures from the 3D renderer, arranged five across. The 2D vector drawing, birds and lighting are composited in the browser. The sound is synthesized locally. A shot card saves a PNG. The production link passes enumerated options to an editable brief. No picture, sound or visitor text is uploaded.
 
+## R15.0 · Isla House
+
+[Isla House](isla-house.html) puts three nine-second, user-started motion spots alongside a seven-day fictional campaign. The bay, Room 07 and Weekend use four AI-assisted stills, animated typography, procedural reflections and optional synthesized ambience. Sound starts off. Tap a thumbnail, use the transport to pause or scrub, or run all three. The transcript covers the selected cut. Reduced motion removes the reflections and text transitions. Playback pauses when you leave the page.
+
+The gallery and archived calculator read the same sample from `lab/isla-data.js`. The ₱6,000 allocation compares observed cost per result. Room 07 wins on qualified inquiries and Weekend on deposits. A projection assumes unchanged rates. Neither a causal conclusion nor a client result is implied. Choose another control, solve the room-access constraint on B, print a storyboard and edit the split test plan. The older 15-second pre-production tool also accepts `?project=stay`.
+
 ## R14.8 · Project Gallery
 
 The workshop and [Project Gallery](media-lab.html) share one poster per project. [Last Boat Home](last-boat-home.html) includes Director’s Chair, Behind the Camera and The Cutting Room. [HABI PAIR 64](product-spotlight.html) includes Product Spotlight and Component Studio. [The Callback](the-callback.html) puts a technician in charge of a job photo. Each tool returns to its project, and each project links back to its own poster. The gallery works on a static server and loads no films.

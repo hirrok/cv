@@ -165,18 +165,18 @@
   .gallery-page .gallery-mark,.gallery-head .gallery-rule{display:none}
   .lab-gallery .gallery-exit{margin-left:auto;font-size:12px}
   #inspect .gallery-head{padding-right:44px}
-  .gallery-posters{gap:14px}
+  .gallery-posters{gap:10px}
   .lab-gallery .lab-poster:not(:first-child){
     display:grid;grid-template-columns:34% minmax(0,1fr);grid-template-rows:auto 1fr;
   }
-  .lab-poster:not(:first-child) .poster-frame{grid-area:1/1/3/2;height:100%;min-height:117px;aspect-ratio:auto}
+  .lab-poster:not(:first-child) .poster-frame{grid-area:1/1/3/2;height:100%;min-height:99px;aspect-ratio:auto}
   .lab-poster:not(:first-child) .poster-frame::after{background:linear-gradient(270deg,#19161133,transparent 20%)}
-  .lab-poster:not(:first-child) .poster-foot{align-items:center;gap:6px;padding:0 10px 12px 13px}
-  .lab-poster:not(:first-child) .poster-meta{padding:12px 10px 7px 13px;font-size:10px;letter-spacing:0;gap:4px;white-space:normal}
+  .lab-poster:not(:first-child) .poster-foot{align-items:center;gap:6px;padding:0 10px 9px 13px}
+  .lab-poster:not(:first-child) .poster-meta{padding:9px 10px 5px 13px;font-size:10px;letter-spacing:0;gap:4px;white-space:normal}
   .lab-poster:not(:first-child) .poster-meta i{min-width:0}
   .lab-poster:not(:first-child) .poster-meta span:last-child{white-space:nowrap}
   .lab-poster:not(:first-child) .poster-copy strong{font-size:clamp(21px,5.9vw,30px)}
-  .lab-poster:not(:first-child) .poster-copy>span{font-size:clamp(13px,3.5vw,15px);line-height:1.3}
+  .lab-poster:not(:first-child) .poster-copy>span{margin-top:3px;font-size:clamp(13px,3.5vw,15px);line-height:1.3}
   .lab-poster:not(:first-child) .poster-foot svg{width:18px}
 }
 @media(max-width:384px){
@@ -184,4 +184,20 @@
   .lab-poster:not(:first-child) .poster-foot svg,.lab-poster:not(:first-child) .poster-meta i{display:none}
   .lab-poster:not(:first-child) .poster-meta{font-size:9px}
   #inspect:has(.back:not(:disabled)) .gallery-heading h2{font-size:24px}
+}
+
+/* Balance a five-project wall at common landscape and phone heights. */
+@media(min-width:760px) {
+  .gallery-posters:has(:nth-child(5):last-child) .poster-frame{max-height:clamp(112px,18svh,206px)}
+  #inspect .lab-gallery{padding-block:clamp(16px,2.2svh,28px)}
+  #inspect .gallery-head{margin-bottom:22px}
+  #inspect .poster-foot{padding-bottom:14px}
+  #inspect #last-boat-home img,#last-boat-home img{object-position:50% 36%}
+}
+@media(max-width:759px) {
+  #inspect .poster-frame{aspect-ratio:2.48}
+  .lab-poster:first-child .poster-frame{aspect-ratio:2.48}
+  .lab-poster:not(:first-child) .poster-frame{aspect-ratio:auto}
+  #inspect .lab-poster:not(:first-child) .poster-frame{aspect-ratio:auto}
+  #inspect .lab-gallery{padding-block:10px 14px}
 }

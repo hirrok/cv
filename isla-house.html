@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Isla House · Play the campaign | Hirro Kuizon</title>
+  <meta name="description" content="Watch three nine-second island hotel ads. Compare qualified leads with paid bookings and decide where the next ₱6,000 goes. Build a campaign test and shot plan.">
+  <meta name="theme-color" content="#f9f3e6">
+  <link rel="canonical" href="https://hirrok.github.io/cv/isla-house.html">
+  <meta property="og:url" content="https://hirrok.github.io/cv/isla-house.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Isla House · A playable ad campaign">
+  <meta property="og:description" content="Three ads. One island. Which would you back with ₱6,000?">
+  <meta property="og:image" content="https://hirrok.github.io/cv/media-lab/isla/bay.webp">
+  <link rel="stylesheet" href="media-lab/desk.css?v=14.9">
+  <link rel="stylesheet" href="media-lab/isla/isla.css?v=15.0">
+  <script defer src="media-lab/takeaway.js?v=15.0"></script>
+  <script defer src="lab/isla-data.js?v=15.0"></script>
+  <script defer src="media-lab/isla/cuts.js?v=15.0"></script>
+  <script defer src="media-lab/isla/projector.js?v=15.0"></script>
+  <script defer src="media-lab/isla/campaign.js?v=15.0"></script>
+<noscript><style>form[data-plan],#screening,#budget,.intro-type .row{display:none!important}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <symbol id="island" viewBox="0 0 76 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <path d="M19 25a19 19 0 0 1 38 0M25 25a13 13 0 0 1 26 0M31 25a7 7 0 0 1 14 0M2 28q9-5 18 0t18 0t18 0t18 0M9 34q6-3 12 0t16 0t17 0t13 0M22 40q7 3 15 0t16 0"/>
+  </symbol>
+</defs></svg>
+<main class="wrap" id="top">
+  <header class="head">
+    <a href="media-lab.html#isla-house">Gallery</a>
+    <span>Campaign simulation</span>
+    <a href="index.html#station-0">Workshop ↗</a>
+  </header>
+  <section class="isla-title">
+    <h1><svg aria-hidden="true"><use href="#island"/></svg>Isla House</h1>
+    <p>Which ad gets the next <b>₱6,000?</b></p>
+  </section>
+  <noscript>Enable JavaScript to play the three spots and compare results. <a href="work.html?service=fractional&amp;pilot=campaign#brief">Discuss a campaign</a>.</noscript>
+  <section id="screening" aria-label="Screen the campaign">
+    <div class="player">
+      <div id="film" data-plate="bay">
+        <div id="art">
+          <img src="media-lab/isla/bay.webp" alt="A white outrigger in a sheltered turquoise bay" width="820" height="460" fetchpriority="high">
+          <img src="media-lab/isla/key.webp" alt="The brass key to room 07" width="820" height="460" hidden>
+          <img src="media-lab/isla/room.webp" alt="Linen curtains frame an open view of the bay" width="820" height="460" hidden>
+          <img src="media-lab/isla/sundown.webp" alt="Two citrus drinks at sunset on the balcony" width="820" height="460" hidden>
+        </div>
+        <canvas width="820" height="460" id="glints" aria-hidden="true"></canvas>
+        <div class="shade"></div>
+        <div id="type" aria-hidden="true" hidden>
+          <svg><use href="#island"/></svg>
+          <span id="line"></span><span id="invitation"></span>
+        </div>
+        <button id="poster" aria-label="Play The bay"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M12 6l19 12-19 12z"/></svg></button>
+        <span id="slate" class="meta">A / The bay</span>
+      </div>
+      <div class="transport">
+        <button id="play" aria-label="Play ad">Play</button>
+        <input type="range" id="seek" min="0" max="9" step="0.05" value="0" aria-label="Position in seconds">
+        <span id="elapsed">0 / 9 s</span>
+        <button id="sound" aria-pressed="false" aria-label="Ambient sound">Sound off</button>
+      </div>
+    </div>
+    <div class="reels">
+      <div class="reel-top"><h2 class="meta">01 / Watch the ads</h2><button id="all">Play all · 27 s</button></div>
+      <div id="ads" role="group" aria-label="Play an ad">
+        <button data-ad="0" aria-pressed="true"><img src="media-lab/isla/bay.webp" alt=""><span><small>Cut A</small>The bay</span></button>
+        <button data-ad="1" aria-pressed="false"><img src="media-lab/isla/key.webp" alt=""><span><small>Cut B</small>Room 07</span></button>
+        <button data-ad="2" aria-pressed="false"><img src="media-lab/isla/sundown.webp" alt=""><span><small>Cut C</small>Weekend</span></button>
+      </div>
+      <span id="now" role="status" class="sr"></span>
+      <details><summary>Shot notes and transcript</summary><ol id="transcript"></ol></details>
+    </div>
+  </section>
+  <section id="budget" aria-labelledby="budget-title">
+    <div class="stage-top">
+      <div><p class="meta">02 / Decide what counts</p>
+        <h2 id="budget-title">A full inbox or a full house?</h2>
+      </div>
+      <div class="goal" role="group" aria-label="Campaign objective">
+        <button data-goal="leads" aria-pressed="true">Qualified leads</button>
+        <button data-goal="stays" aria-pressed="false">Paid bookings</button>
+      </div>
+    </div>
+    <p id="target" class="muted"></p>
+    <div class="choose">
+      <div class="table-wrap">
+        <table aria-label="Fictional seven-day results" id="results">
+          <thead><tr><th scope="col">7 days</th><th scope="col">A <span>The bay</span></th><th scope="col">B <span>Room 07</span></th><th scope="col">C <span>Weekend</span></th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+        <p class="fine">Fictional hotel and sample results. No real bookings or ad spend.</p>
+      </div>
+      <div id="bet">
+        <p class="meta">03 / Your call</p>
+        <h3 id="ask">Where would you put ₱6,000?</h3>
+        <div id="picks" role="group" aria-labelledby="ask">
+          <button data-pick="0" aria-pressed="false">A<span>The bay</span></button>
+          <button data-pick="1" aria-pressed="false">B<span>Room 07</span></button>
+          <button data-pick="2" aria-pressed="false">C<span>Weekend</span></button>
+        </div>
+        <p class="fine">Pick an ad to see the cost per result. Switch the goal to test your choice again.</p>
+      </div>
+    </div>
+    <article id="reveal" hidden aria-labelledby="verdict">
+      <div>
+        <p id="match" class="meta"></p>
+        <h3 id="verdict" tabindex="-1"></h3>
+        <p id="detail"></p>
+        <div class="row">
+          <button id="switch"></button>
+          <a href="#test" class="btn prime">Plan the next test ↓</a>
+        </div>
+      </div>
+      <div>
+        <p class="meta" id="rate"></p>
+        <div id="bars"></div>
+        <p class="fine">Estimated counts assume unchanged rates. The small sample cannot establish what caused the difference or predict a return.</p>
+      </div>
+    </article>
+  </section>
+  <section class="plan" id="test" hidden>
+    <div>
+      <p class="meta">04 / From decision to production</p>
+      <h2>Change one thing.</h2>
+      <p class="lead muted" id="test-prompt"></p>
+      <p class="fine">Use sample details. Save the editable plan before leaving. Your text stays here until you choose to share it.</p>
+    </div>
+    <form id="test-form" data-plan="Isla House / Campaign test" data-file="Isla-House-test" autocomplete="off">
+      <label for="control">Ad to develop</label>
+      <select id="control"><option value="0">A · The bay</option><option value="1">B · Room 07</option><option value="2">C · Weekend</option></select>
+      <label for="variant">New opening line to test</label>
+      <input id="variant" maxlength="85" placeholder="Keep the rest of the ad identical">
+      <div id="location">
+        <label for="setup">Room occupied. Where can we film the key?</label>
+        <select id="setup"><option value="desk">At the check-in desk</option><option value="window">On the lobby window ledge</option></select>
+      </div>
+      <button type="submit" class="prime">Build my test plan ↓</button>
+    </form>
+  </section>
+  <section id="board" hidden aria-label="Printable storyboard">
+    <div class="stage-top"><div><p class="meta">Isla House / 9 seconds / 16:9</p><h3 id="board-name"></h3></div><button id="print">Print storyboard</button></div>
+    <div id="frames"></div>
+    <p id="board-note" class="fine"></p>
+  </section>
+<section id="plan-result" hidden>
+  <h3 id="plan-title" tabindex="-1">Your campaign test</h3>
+  <label for="plan-text" class="edit-label">Edit before sharing</label>
+  <textarea class="edit" id="plan-text" rows="13" maxlength="4000" autocomplete="off" spellcheck="true"></textarea>
+  <div class="row">
+    <button id="plan-copy" type="button">Copy</button>
+    <button id="plan-save" type="button">Save .txt</button>
+    <a class="btn prime" id="plan-mail" href="mailto:hirro.kuizon@gmail.com">Discuss a campaign →</a>
+  </div>
+  <p class="fine" id="mail-hint"></p>
+  <p id="plan-status" class="fine" role="status"></p>
+</section>
+  <section class="credits">
+    <p class="meta">Production notes</p>
+    <p>Original motion studies using AI-assisted stills, animated type and locally synthesized ambience. The campaign is a simulation by Hirro Kuizon.</p>
+    <a href="pre-production.html?project=stay">Plan a longer 15-second shoot →</a>
+  </section>
+  <footer class="base"><a href="media-lab.html#isla-house">← Gallery</a><span>Hirro Kuizon / Isla House</span><a href="#top">Top ↑</a></footer>
+</main>
+</body>
+</html>

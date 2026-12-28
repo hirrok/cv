@@ -8,7 +8,8 @@ const js = readFileSync(path.join(__dirname, '../workshop/brief.js'), 'utf8');
 const options = Object.fromEntries(Array.from(markup.matchAll(/<option value="(\w+)"[^>]*>([^<]+)/g),
   ([,value,text]) => [value,text]));
 
-const media = readFileSync(path.join(__dirname, '../media-lab/projection.js'), 'utf8');
+const media = ['campaign','projection']
+  .map(name=>readFileSync(path.join(__dirname,'../media-lab/'+name+'.js'),'utf8')).join('\n');
 async function test(topic,code='',match,origin='') {
   const nodes = new Map();
   for (const [,id] of markup.matchAll(/\bid="([^"]+)"/g)) {
@@ -31,6 +32,7 @@ async function test(topic,code='',match,origin='') {
   const chosen = options[topic] ? topic : 'other';
   assert.equal(get('service').value, chosen);
   assert.equal(get('composer').hidden, false);
+  assert.ok(get('scope').value.length <= 540);
   if(match)assert.match(get('scope').value,match);
   else assert.equal(get('scope').value,'');
   get('scope').value = 'Launch • A&B + 50% #1';
@@ -76,7 +78,22 @@ for(const [desk,subject] of Object.entries({layers:'Compositing',motion:'Cel ani
       'Media Lab · '+subject));
   }
 }
+const editPlans=[];
+const labOrigin='Media Lab · The Cutting Room';
+for(const [gate,ratio] of Object.entries({w:'16:9',v:'9:16',s:'1:1'}))
+  for(const duration of ['6','15'])
+    for(const [opening,who] of Object.entries({m:'Traveler',t:'Ticket'}))
+      for(const [card,line] of Object.entries({r:'Home by sundown',c:'See sailing times',b:'Book your crossing'}))
+        editPlans.push(test('production','edit&cuts='+gate+duration+opening+card,
+          new RegExp(ratio+'.*'+duration+'s.*'+who+' first.*'+line),labOrigin));
+for(const bad of ['', 'w6mc.w6mc','v6tc.','v16mb','x6tb','w6mx','__proto__','v6mb&cuts=v6mc',
+                  'w6tc.v15tc.v6mr.s6tc.s6tr.w15tb.v6mb','w6mc&pilot=film','s6mr%20text'])
+  editPlans.push(test('production','edit&cuts='+bad));
 Promise.all([
+  ...editPlans,
+  test('production','edit&cuts=v15mc.s15tc.w15mc.w15tc.s15mc.v15tc',
+      /9:16.*1:1.*16:9.*16:9.*1:1.*9:16.*See sailing times/s,labOrigin),
+  test('operations','edit&cuts=w6mr'),
   ...mediaPlans, ...scenePlans,
   test('production','scene&frame=0&stack=board&mix=0&desk=motion&camera=film',
     /00:00.*Storyboard.*Silent/s,'Media Lab · Cel animation'),

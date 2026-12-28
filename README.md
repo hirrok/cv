@@ -10,6 +10,14 @@ The homepage uses illustrated links to the CV, case studies, Media Lab, Field Jo
 
 The wall photographs open the [Media Lab](media-lab.html) Director’s Chair. The AM radio above the SLR opens [Ibig Sabihin on Apple Podcasts](https://podcasts.apple.com/ph/podcast/ibig-sabihin/id1696273985). The SLR opens YouTube. The [Ibig Sabihin listening guide](media-lab/ibig-sabihin.html) links to both podcast episodes. The former journal address redirects old bookmarks. Keep redirects out of the sitemap.
 
+## The Cutting Room · R14.4
+
+Open [The Cutting Room](cutting-room.html) from the wall photographs or the Media Lab. It carries the Director’s Chair opening and format into the edit. The four selectors offer 36 versions of *Last Boat Home*. Each has its own framing, shot order, timing and end card. Select a still to play from that shot. Changing the message previews the final card. Play starts at the opening.
+
+Serve over HTTP. Each shape loads one bundle in `media-lab/cuts/` on first use. The browser assembles the chosen native H.264/AAC preview from the shared data. The edits run at 24 fps. The 960 × 540, 540 × 960 and 720 × 720 previews are smaller than the proposed delivery sizes in the plan.
+
+Add up to six distinct cuts. The plan stays in this tab when session storage is available and in memory otherwise. The PDF and copy actions work locally. Only the selected edit codes go to the editable production inquiry. Run `node scripts/test-cutting.cjs`, `node scripts/test-brief.cjs` and `python3 scripts/check_site.py` after changes.
+
 ## Behind the Camera · R14.3
 
 Both Media Lab views lead to the [shot workbench](behind-the-camera.html). It opens on Mara’s glance from *Last Boat Home*. The two complete films and the room stay independent of the editor. Serve over HTTP for image export. A browser that blocks canvas export in a local checkout can still save shot notes.
@@ -27,7 +35,7 @@ The wall photographs and [Media Lab](media-lab.html) show the same player. Edit 
 
 *Last Boat Home* is an original fictional ad for Tala Bay Island Ferries. Both H.264/AAC files run 15 seconds at 24 fps. The first pair of shots changes order, including the horn and paper cues. The MP4s load only on request. The [office animation](production.html) and podcast guide keep their existing URLs for bookmarks.
 
-Choose an opening, then open **Make one for my brand**. The two openings, three goals and two delivery formats produce 12 treatments. Vertical is a proposal for a commissioned version. Both example films are landscape. Selecting **Request a quote** passes only built-in options to the inquiry. No contact information enters the URL. Visitors choose whether to send their drafts. To check all variants and distinguish their mail subjects from Systems Lab, run `node scripts/test-brief.cjs`.
+Choose an opening, then open **Make one for my brand**. The two openings, three goals and two delivery formats produce 12 treatments. Both Director’s Chair examples are landscape. The Cutting Room previews landscape, vertical and square versions. Selecting **Request a quote** passes only built-in options to the inquiry. No contact information enters the URL. Visitors choose whether to send their drafts. To check all variants and distinguish their mail subjects from Systems Lab, run `node scripts/test-brief.cjs`.
 
 ## Field Journal
 

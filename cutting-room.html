@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>The Cutting Room · Edit an animated ad | Hirro Kuizon</title>
+  <meta name="description" content="Recut Last Boat Home as a six-second bumper or a 15-second commercial. Preview landscape, vertical and square versions and save a campaign delivery plan.">
+  <meta name="theme-color" content="#181410">
+  <link rel="canonical" href="https://hirrok.github.io/cv/cutting-room.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Cutting Room · Last Boat Home">
+  <meta property="og:description" content="Pick the opening, reframe the action and choose the last line of an animated ad.">
+  <meta property="og:url" content="https://hirrok.github.io/cv/cutting-room.html">
+  <meta property="og:image" content="https://hirrok.github.io/cv/media-lab/mara.webp">
+  <link rel="stylesheet" href="media-lab/cutting.css?v=14.4">
+  <script src="media-lab/campaign.js?v=14.4" defer></script>
+  <script src="media-lab/delivery.js?v=14.4" defer></script>
+  <script src="media-lab/cutting.js?v=14.4" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M5 2.8v18.4L21 12z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M3.5 10a8.6 8.6 0 1 1 .8 6M3 4v6h6"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M2 9h5l5-5v16l-5-5H2zM16 9l6 6m-6 0 6-6"/></symbol>
+  <symbol id="loud" viewBox="0 0 24 24"><path d="M2 9h5l5-5v16l-5-5H2zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zm9 0v5h5M9 12h6m-6 4h6"/></symbol>
+  <symbol id="reel" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="40"/>
+    <circle cx="50" cy="50" r="11"/><circle cx="50" cy="50" r="6"/><circle cx="50" cy="50" r="2"/>
+    <g fill="currentColor" stroke="none"><circle cx="50" cy="24" r="11"/><circle cx="50" cy="76" r="11"/><circle cx="27.48" cy="37" r="11"/><circle cx="72.52" cy="37" r="11"/><circle cx="27.48" cy="63" r="11"/><circle cx="72.52" cy="63" r="11"/></g>
+  </symbol>
+</svg>
+<main>
+  <header>
+    <svg class="crest" viewBox="0 0 80 72" aria-hidden="true">
+      <use href="#reel" x="1" y="1" width="61" height="61" stroke-width="2.5"/>
+      <path d="M30 61h46M3 69h73M8 64.8h66" stroke-width="1.6" />
+      <path d="M6 65h68" stroke-dasharray="3 4" stroke-width="3"/>
+    </svg>
+    <div><span class="caps">Last Boat Home <b>/</b> Edit suite</span><h1>The Cutting Room</h1></div>
+    <a class="exit" href="media-lab.html">← Media Lab</a>
+  </header>
+  <section id="fallback">
+    <img src="media-lab/mara.webp" width="1120" height="630" alt="Mara looks out across Tala Bay.">
+    <h2>One story, three screens</h2>
+    <p>Cut a ferry ad for a widescreen player, a phone or a square feed. Switch openings, try a six-second version and save a delivery plan for your own campaign.</p>
+    <p>This editor needs JavaScript. You can also <a href="media-lab/traveler.mp4">watch the film</a> or <a href="work.html?service=production#brief">start a brief</a>.</p>
+  </section>
+  <section id="desk" aria-label="Campaign editor" hidden>
+    <div class="console">
+      <div id="viewer">
+        <div id="mask">
+          <svg class="spool" aria-hidden="true"><use href="#reel"/></svg>
+          <svg class="spool" aria-hidden="true"><use href="#reel"/></svg>
+          <div id="gate">
+            <video id="movie" playsinline muted preload="none" disablepictureinpicture aria-label="Last Boat Home, a fictional ferry ad" aria-describedby="story"></video>
+            <div id="poster" class="print" aria-hidden="true"></div>
+            <button id="glass" aria-label="Play preview"></button>
+          </div>
+          <span role="status" id="loading" hidden></span>
+        </div>
+        <div class="transport">
+          <button id="run" class="round" aria-label="Play cut"><svg aria-hidden="true"><use href="#play"/></svg></button>
+          <time id="elapsed">00:00</time>
+          <input type="range" id="seek" min="0" max="359" value="0" step="1" aria-label="Scrub through the cut">
+          <time id="runtime">00:15</time>
+          <button id="audio" aria-label="Sound" aria-pressed="false"><svg aria-hidden="true"><use href="#mute"/></svg></button>
+          <button id="expandView" aria-label="Expand preview" aria-expanded="false"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+      </div>
+      <div class="perfs" id="strip" role="group" aria-label="Play from a shot"></div>
+      <div class="readout"><span id="status">Ready</span><span id="shot"></span></div>
+    </div>
+    <form aria-label="Edit choices" id="choices" autocomplete="off">
+      <div class="panel-top"><h2>Shape your cut</h2><button id="reset" type="button"><svg aria-hidden="true"><use href="#replay"/></svg>Reset</button></div>
+      <fieldset><legend>Format</legend>
+        <div class="keys formats">
+          <label><input type="radio" name="format" value="w" checked><span><i></i>16:9<small>Landscape</small></span></label>
+          <label><input type="radio" name="format" value="v"><span><i></i>9:16<small>Vertical</small></span></label>
+          <label><input type="radio" name="format" value="s"><span><i></i>1:1<small>Square</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Duration</legend>
+        <div class="keys">
+          <label><input type="radio" name="length" value="6"><span>6s <em>Bumper</em></span></label>
+          <label><input type="radio" name="length" value="15" checked><span>15s <em>Commercial</em></span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Opening shot</legend>
+        <div class="keys">
+          <label><input type="radio" name="hook" value="t"><span><img alt="" src="media-lab/pass.webp">Ticket</span></label>
+          <label><input type="radio" name="hook" value="m" checked><span><img alt="" src="media-lab/mara.webp">Traveler</span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Message</legend>
+        <div class="keys goals">
+          <label><input type="radio" name="message" value="r" checked><span>Awareness</span></label>
+          <label><input type="radio" name="message" value="c"><span>Consideration</span></label>
+          <label><input type="radio" name="message" value="b"><span>Booking</span></label>
+        </div>
+      </fieldset>
+      <div class="last-line"><span class="caps">End card</span><q id="message"></q></div>
+    </form>
+  </section>
+  <footer id="actions" hidden>
+    <div><span class="caps">Hirro Kuizon &nbsp; / &nbsp; Media Lab</span><p>Keep up to six cuts in a free campaign delivery plan.</p></div>
+    <button id="viewPlan" aria-haspopup="dialog" hidden></button>
+    <button id="add" class="gold" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#doc"/></svg><span>Add cut to plan</span><b>→</b></button>
+  </footer>
+  <p id="story" class="sr">Mara looks up at the ferry horn. Her ticket shows the last trip to Isla Tala. The ferry sails past the pier as the waves break. In the long cut Mara smiles on deck. The closing line changes with your campaign goal.</p>
+  <output class="sr" id="announce" aria-live="polite"></output>
+</main>
+<dialog id="plan" aria-labelledby="planTitle">
+  <div class="letter">
+    <div class="mast"><span class="caps">Media Lab &nbsp; / &nbsp; Last Boat Home</span><button id="closePlan" aria-label="Close plan" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <h2 id="planTitle">Campaign delivery plan</h2>
+    <p id="summary" role="status"></p>
+    <div id="list"></div>
+    <button id="another">+ Make another cut</button>
+    <div id="needs"></div>
+    <div class="exports">
+      <a id="save" download="Campaign-Delivery-Plan.pdf">Save PDF ↓</a>
+      <button id="copy">Copy plan</button>
+    </div>
+    <output id="notice" aria-live="polite"></output>
+    <textarea hidden readonly id="manual" rows="5" aria-label="Delivery plan text"></textarea>
+    <a class="gold" href="work.html?service=production#brief" id="quote">Produce this campaign for my brand →</a>
+    <p class="fine">Review an editable brief before sending anything.</p>
+  </div>
+</dialog>
+</body>
+</html>

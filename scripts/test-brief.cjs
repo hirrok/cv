@@ -8,7 +8,7 @@ const js = readFileSync(path.join(__dirname, '../workshop/brief.js'), 'utf8');
 const options = Object.fromEntries(Array.from(markup.matchAll(/<option value="(\w+)"[^>]*>([^<]+)/g),
   ([,value,text]) => [value,text]));
 
-async function test(topic) {
+async function test(topic,code='',match) {
   const nodes = new Map();
   for (const [,id] of markup.matchAll(/\bid="([^"]+)"/g)) {
     nodes.set(id, {
@@ -24,12 +24,14 @@ async function test(topic) {
   get('recipient').getAttribute = () => recipient;
   const navigator = {};
   vm.runInNewContext(js, {
-    URLSearchParams, navigator, location: { search: '?service='+topic },
+    URLSearchParams, navigator, location: { search: '?service='+topic+'&pilot='+code },
     window: { addEventListener(){} }, document: { getElementById: get }
   });
   const chosen = options[topic] ? topic : 'other';
   assert.equal(get('service').value, chosen);
   assert.equal(get('composer').hidden, false);
+  if(match)assert.match(get('scope').value,match);
+  else assert.equal(get('scope').value,'');
   get('scope').value = 'Launch • A&B + 50% #1';
   get('timeline').value = 'April';
   get('budget').value = 'PHP 100';
@@ -49,5 +51,10 @@ async function test(topic) {
   assert.equal(copied, body);
   assert.equal(get('manual').hidden, true);
 }
-Promise.all([...Object.keys(options), 'unknown'].map(test))
+Promise.all([
+  ...[...Object.keys(options),'unknown'].map(key=>test(key)),
+  test('production','film',/continuity/),test('operations','leads',/routing/),
+  test('operations','search',/search page/),test('operations','audit',/bottleneck/),
+  test('operations','film'),test('other','search'),test('operations','toString')
+])
   .then(() => console.log('PASS: draft selection, recipient, special characters and both copy paths.'));

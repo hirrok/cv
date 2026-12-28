@@ -20,23 +20,24 @@ To add an AI Core note, copy the welcome page in `journal/`, remove `data-kind="
 
 Run `python3 scripts/sync_journal.py` to refresh the HTML metadata, structured data, index cards, workshop links, fallback text, page turns and sitemap. Keep the generated changes with the article. Refresh the workshop script version in `index.html` when the deck changes. The release checks use `--check` to catch stale copies. Pages remain static and work without JavaScript.
 
-## Systems Lab
+## Systems Lab · R14.0
 
-Current featured artifacts:
+The computer is a native link into [Systems Lab](systems-lab.html). The top power key returns to the systems bench. Common styles, the command interpreter and local export controls live in `lab/`. Keep the three case keys, command labels and the Tools drawer in sync across all six pages.
 
-- `growth-operations-command-center.html`: flagship recruiter-safe operating-system demonstration using local mock data, simulated machine preparation, explicit approval gates and an activity log.
-- `opportunity-intelligence.html`: deterministic structured assessment across six operating dimensions with transparent scoring and priority actions.
-- `roi-estimator.html`: hardened Automation Value Model comparing low/base/high recovery assumptions while separating capacity value, direct labor savings and automation cost.
+| Program | Input and outcome |
+| --- | --- |
+| [01 · Video](systems-lab.html) | Compare two shots, correct the mug handle and approve a 15-second editor handoff. |
+| [02 · Leads](growth-operations-command-center.html) | Choose an inquiry, revise a draft and handle the weekly queue. Use `?week=risk` to open the at-risk scenario. A quote awaiting pricing can only be returned. |
+| [03 · Search](field-to-search.html) | Select two supported claims to produce a search brief for a fictional service job or restaurant. |
+| [04 · Trace](automation-workflow-trace.html) | Test intake validation, scoring, JSON and a simulated CRM handoff. |
+| [05 · Audit](opportunity-intelligence.html) | Rate six areas. Industry changes the suggested test. The tool explains ties and skips fully rated categories. |
+| [06 · Payback](roi-estimator.html) | Compare time and costs. Payback assumes actual savings after recurring costs. |
 
-- `automation-workflow-trace.html`: deterministic workflow architecture demonstration covering intake, JSON normalization, scoring, failure handling, auditability and human release control.
+Use digits 1–6 outside form fields or type a program name in the command line. Type `help` for commands. Buttons and direct links cover the same routes. Entered data lives in the page. Changing scenarios resets the week. Exports are plain text created locally. Human decisions in demos have no external effect.
 
-Earlier experiments remain available for URL continuity:
+Each pilot links to an editable inquiry in [Selected work](work.html#brief). A service and an allowlisted pilot ID prefill the scope. No free text or estimate is passed through the URL. The independent film and RECON case are separate portfolio evidence. Keep all sample records fictional.
 
-- `business-scorecard.html`
-- `lead-qualifier.html`
-- `content-pillar-architect.html`
-
-The two earlier LLM-wrapper experiments are explicitly archived, marked `noindex`, and have live external model calls disabled. They are preserved as historical prototypes and are not current recruiter proof.
+Previous experiments retain their direct URLs for bookmarks. The two archived model demos remain disabled.
 
 ## Updating the CV
 

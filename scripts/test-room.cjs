@@ -125,7 +125,12 @@ assert.equal(inspector.scrollTop, 80);
 get('dismiss').click();
 assert.equal(focused, plate);
 
-for (const page of ['cv', 'journal', 'lab', 'contact']) {
+follow('lab', 'systems-lab.html', false);
+assert.ok(!inspector.open);
+location.hash = '#station-2';
+window.fire('hashchange');
+assert.equal(room.scrollLeft, 856);
+for (const page of ['cv', 'journal', 'contact']) {
   const obj = follow(page);
   get('dismiss').click();
   assert.equal(focused, obj);

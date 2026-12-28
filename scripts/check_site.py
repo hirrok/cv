@@ -44,10 +44,19 @@ for name in ("growth-operations-command-center", "opportunity-intelligence", "ro
     assert "systems-lab.html" in pages[name + ".html"].xpath("//a/@href"), name
 print(f"PASS: {count} references in {len(pages)} pages and Systems Lab return links.")
 
-lab = pages["systems-lab.html"]
-for label, href in [("Selected work", "work.html"), ("Experience", "cv.html#experience"),
-                    ("Contact", "work.html#brief")]:
-    assert lab.xpath(f"//nav/a[normalize-space(.)='{label}']/@href") == [href]
+programs = ['systems-lab.html', 'growth-operations-command-center.html', 'field-to-search.html',
+            'automation-workflow-trace.html', 'opportunity-intelligence.html', 'roi-estimator.html']
+for item in programs:
+    terminal = pages[item]
+    assert terminal.xpath('//*[@id="programs"]/a/@href | //*[@id="tools"]/a/@href') == programs
+    assert terminal.xpath('//a[@aria-current="page"]/@href') == [item]
+    assert terminal.xpath('//*[@id="exit"]/@href') == ['index.html#station-2']
+    assert terminal.xpath('//*[@id="command"]') and len(terminal.xpath('//h1')) == 1
+    pilot = 'production&pilot=film' if item == programs[0] else 'operations&pilot=' + ('search' if item == programs[2] else ('audit' if item in programs[4:] else 'leads'))
+    assert terminal.xpath('//*[@id="brief"]/@href') == ['work.html?service=' + pilot + '#brief']
+    assert not terminal.xpath('//nav | //script[starts-with(@src,"http")]')
+    assert not set(terminal.xpath('//a/@href')).intersection(['lead-qualifier.html','content-pillar-architect.html','business-scorecard.html'])
+print("PASS: six linked terminal programs, station return and service-specific pilot briefs.")
 assert pages["cv.html"].xpath("//*[@id='experience']/h2/text()") == ["Professional experience"]
 assert pages["work.html"].xpath("//*[@id='case-studies']//h2/a/@href") == ["case-studies/nvidia-geforce-ph.html"]
 for slug, service in [("nvidia-geforce-ph", "fractional"), ("recon-plumbing", "operations")]:
@@ -109,7 +118,11 @@ for page, url in routes.items():
     link, = home.xpath(f"//main//a[@data-open='{page}' and @href='{url}' and @aria-label]")
     # Every clickable object gets one visible marker, including the engraved index.
     assert len(link.xpath('descendant-or-self::*[contains(concat(" ", normalize-space(@class), " "), " pin ")]')) == 1, page
-    assert len(home.xpath(f"//template[@id='sheet-{page}']//h2")) == 1
+    if page == "lab":
+        assert not home.xpath("//template[@id='sheet-lab']")
+        assert home.xpath("//*[@id='inspect-lab']//a[@href='systems-lab.html']")
+    else:
+        assert len(home.xpath(f"//template[@id='sheet-{page}']//h2")) == 1
     assert all(href == url for href in home.xpath(f"//a[@data-open='{page}']/@href")), page
 for index_id in ("sheet-index", "inspect-index"):
     index_links = home.xpath(f"//*[@id='{index_id}']//a/@href")
@@ -119,7 +132,7 @@ for index_id in ("sheet-index", "inspect-index"):
 assert home.xpath("//template[@id='sheet-index']//a[@data-open='contact']")
 assert home.xpath("//*[@id='inspect-contact']//a[@href='work.html#brief']")
 assert len(home.xpath("//template[@id='sheet-brief']//*[@id='draft']")) == 1
-assert all(home.xpath(f"//template[@id='sheet-{page}']") for page in home.xpath("//@data-open"))
+assert all(home.xpath(f"//template[@id='sheet-{page}']") for page in home.xpath("//@data-open") if page != "lab")
 for name in ('index.html', 'work.html', 'classic.html'):
     assert {'journal.html', 'media-lab.html'} <= set(pages[name].xpath('//a/@href'))
 services = set(pages["work.html"].xpath("//select[@id='service']/option/@value"))

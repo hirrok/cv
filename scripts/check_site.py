@@ -112,16 +112,24 @@ for i, items in enumerate([['journal','media'], ['cv','work','index'], ['lab','c
     panel = home.xpath(f"//section[@id='station-{i}']//div[@class='station-art']//a/@data-open")
     assert panel == items, (i, panel)
 assert home.xpath("//main//a[@data-open='media' and contains(@aria-label,'Wall photographs')]")
-# The camera is the sole external scene link. It bypasses the workshop dialogs.
-camera, = home.xpath("//main//a[not(@data-open)]")
-assert camera.xpath("ancestor::section[@id='station-0']")
-assert {"slr", "pin"} <= set(camera.get("class", "").split())
+# The two objects on the archive shelf open distinct destinations without a dialog.
+external = home.xpath("//main//a[not(@data-open)]")
+assert len(external) == 2
+camera, = (link for link in external if "slr" in link.get("class", "").split())
+radio, = (link for link in external if "radio" in link.get("class", "").split())
+assert radio != camera
+for link in external:
+    assert link.xpath("ancestor::section[@id='station-0']")
+    assert "pin" in link.get("class", "").split()
+    assert link.get("target") == "_blank" and {"noopener", "noreferrer"} <= set(link.get("rel", "").split())
+    assert home.xpath("//*[@id='inspect-index']//a/@href").count(link.get("href")) == 1
 assert "YouTube" in camera.get("aria-label", "") and "@orrihirro" in camera.get("aria-label", "")
 channel = urlsplit(camera.get("href"))
 assert (channel.scheme, channel.netloc, channel.path) == ("https", "youtube.com", "/@orrihirro")
-assert camera.get("target") == "_blank" and "noopener" in camera.get("rel", "").split()
-assert camera.get("href") in home.xpath("//*[@id='inspect-index']//a/@href")
-print("PASS: one direct YouTube link on the archive SLR and a matching fallback.")
+assert all(word in radio.get("aria-label", "") for word in ["AM radio", "Ibig Sabihin", "Apple Podcasts"])
+assert radio.get("href") == "https://podcasts.apple.com/ph/podcast/ibig-sabihin/id1696273985"
+assert (root / "workshop/archive-radio.webp").is_file()
+print("PASS: one AM radio for Apple Podcasts and one SLR for YouTube, with matching fallbacks.")
 for page, url in routes.items():
     link, = home.xpath(f"//main//a[@data-open='{page}' and @href='{url}' and @aria-label]")
     # Every clickable object gets one visible marker, including the engraved index.
@@ -160,11 +168,13 @@ for page in (media, home):
     assert screen.get("preload") == "none" and not screen.get("src")
     assert "playsinline" in screen.attrib and "autoplay" not in screen.attrib
     assert page.xpath("//div[@class='ml-keys']/a/@href") == ["media-lab/ticket.mp4", "media-lab/traveler.mp4"]
-    assert page.xpath("//div[@class='ml-poster']/video/@src") == [film.get("src")]
+    lab, = page.xpath("//section[@class='ml']")
+    assert lab.xpath(".//video") == [screen]
+    assert lab.xpath(".//*[@data-treatment]") and lab.xpath(".//footer/a[@data-open='brief']")
+    assert not re.search(r'ibig[ -]sabihin|podcasts[.]apple|ml-shelf|who knows where the file|production[.]html|pilot=short|kt02-', html.tostring(lab, encoding="unicode"), re.I)
 for player in home.xpath("//video[not(parent::div[@class='ml-gate'])]"):
     assert player.get("src") == film.get("src") and player.get("poster") == film.get("poster")
     assert "controls" in player.attrib and "autoplay" not in player.attrib
-assert film.get("poster") == media.xpath("//div[@class='ml-poster']/video/@poster")[0]
 assert "controls" in film.attrib and "autoplay" not in film.attrib
 print("PASS: workshop objects, service routing and original film assets.")
 
@@ -238,11 +248,11 @@ for name in entries:
 print(f"PASS: {len(entries)} published, matching notebook, journal and article metadata.")
 
 article_path = 'media-lab/ibig-sabihin.html'
-for name in ['index.html','work.html','media-lab.html']:
-    assert article_path in pages[name].xpath('//a/@href'), name
-assert home.xpath('//template[@id="sheet-media"]//a[@href="media-lab/ibig-sabihin.html"]')
+for name in ['work.html', 'media-lab.html']:
+    assert article_path not in pages[name].xpath('//a/@href'), name
+    assert 'Ibig Sabihin' not in pages[name].getroot().text_content()
 assert not home.xpath('//template[@id="sheet-media"]//a[@data-open="journal"]')
-assert '../media-lab.html' in pages[article_path].xpath('//article//a/@href')
+assert '../index.html#station-0' in pages[article_path].xpath('//article//a/@href')
 assert 'Field Journal' not in pages[article_path].getroot().text_content()
 for old, target in [('journal/ai-generated-navigation.html','journal.html'),
                     ('journal/ai-video-previsualization.html','journal.html'),
@@ -263,9 +273,8 @@ apple = 'https://podcasts.apple.com/ph/podcast/'
 listen_urls = pages[article_path].xpath('//article//a[starts-with(@href,"'+apple+'")]/@href')
 assert len(set(listen_urls)) == 3
 assert {urlsplit(url).query for url in listen_urls} == {'i=1000687277584','i=1000637603661',''}
-assert listen_urls[-1] in home.xpath('//template[@id="sheet-media"]//a/@href')
-assert listen_urls[-1] in pages['media-lab.html'].xpath('//a/@href')
-assert 'production.html' in pages['media-lab.html'].xpath('//a/@href')
+assert radio.get('href') in listen_urls
+assert 'production.html' not in media.xpath('//a/@href')
 for name, kind in [('production.html','VideoObject'),(article_path,'Article')]:
     doc = pages[name]
     item = json.loads(doc.xpath('//script[@type="application/ld+json"]/text()')[0])

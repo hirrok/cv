@@ -83,8 +83,8 @@ const CASES=[
  },
  {
   "title": "Silent office animation",
-  "short": "Media Lab",
-  "meta": "Media Lab · Independent short",
+  "short": "Office animation",
+  "meta": "Independent short",
   "body": "<p>An independent animated story about preserving institutional knowledge when an experienced employee retires.</p>",
   "metrics": [],
   "note": "The original footage is unchanged.",

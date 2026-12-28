@@ -33,13 +33,14 @@ class Element {
   append() {}
   click() { this.onclick(); }
   querySelector(k) {
+    assert.doesNotMatch(k, /ml-poster|ml-small/, 'The screening room has a single player');
     const value = k === '[data-goal]' ? 'place' : k === '[data-format]' ? 'wide' : '';
     return this.children[k] ??= new Element({value});
   }
   querySelectorAll(k) {
     if (k === 'video' && this.children['.ml']) {
       const lab = this.children['.ml'];
-      return [lab.querySelector('.ml-gate video'), lab.querySelector('.ml-poster video')];
+      return [lab.querySelector('.ml-gate video')];
     }
     if (k === '.ml-keys [data-cut]') return ['ticket','traveler'].map(cut => {
       const key = this.querySelector('key-' + cut);
@@ -139,18 +140,14 @@ inspector.scrollTop = 80;
 follow('work');
 follow('media', 'media-lab.html');
 const lab = get('object').querySelector('.ml');
-const video = lab.querySelector('.ml-poster video');
 const spot = lab.querySelector('.ml-gate video');
 assert.equal(spot.src, undefined);
-lab.querySelector('.ml-poster button').fire('click');
-assert.ok(video.playing && video.controls);
 lab.querySelector('key-traveler').fire('click');
-assert.ok(spot.playing && spot.controls && !video.playing);
+assert.ok(spot.playing && spot.controls);
 assert.equal(spot.src, 'media-lab/traveler.mp4');
 lab.querySelector('key-ticket').fire('click');
 assert.equal(spot.src, 'media-lab/ticket.mp4');
 get('back').click();
-assert.equal(video.playing, false);
 assert.equal(spot.playing, false);
 assert.equal(inspector.dataset.view, 'work');
 get('back').click();

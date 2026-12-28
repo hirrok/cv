@@ -68,8 +68,24 @@ for(const [cut,letter,opening] of [['ticket','A','detail'],['traveler','B','reac
     }
   }
 }
+const scenePlans = [];
+for(const [desk,subject] of Object.entries({layers:'Compositing',motion:'Cel animation',camera:'Camera direction',sound:'Sound design'})){
+  for(const [mode,lens] of Object.entries({film:'Film cut',locked:'Locked',push:'Push in'})){
+    scenePlans.push(test('production','scene&frame=36&stack=15&mix=4&desk='+desk+'&camera='+mode,
+      new RegExp('01:12 at 24 fps.*'+lens+'.*Harbor, Line art, Cel color, Light & air.*Sound · Horn','s'),
+      'Media Lab · '+subject));
+  }
+}
 Promise.all([
-  ...mediaPlans,
+  ...mediaPlans, ...scenePlans,
+  test('production','scene&frame=0&stack=board&mix=0&desk=motion&camera=film',
+    /00:00.*Storyboard.*Silent/s,'Media Lab · Cel animation'),
+  test('production','scene&frame=60&stack=8&mix=4&desk=motion&camera=film'),
+  test('production','scene&frame=14&stack=16&mix=4&desk=layers&camera=push'),
+  test('production','scene&frame=14&stack=3&mix=0&desk=unknown&camera=push'),
+  test('production','scene&frame=14&stack=3&mix=16&desk=sound&camera=push'),
+  test('production','scene&frame=14&stack=3&mix=4&desk=sound&camera=toString'),
+  test('operations','scene&frame=14&stack=3&mix=4&desk=sound&camera=film'),
   test('production','short',/office story/,'Independent short'),
   test('operations','short'), test('production','media&cut=toString&goal=place&format=tall'),
   test('production','media&cut=traveler&goal=__proto__&format=tall'),

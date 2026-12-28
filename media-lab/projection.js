@@ -53,9 +53,36 @@ const MediaLab = (() => {
     const seed='Please quote a 15-second '+item.name.toLowerCase()+' ad in '+size+' with a '+pick.hook.replace(' ','-')+' opening, like cut '+pick.letter+' of Last Boat Home. Include a storyboard, animation, sound and an alternate opening.\n\nMy brand and audience: ';
     return {title,promise:item.promise,beats,framing,needs:item.needs,seed};
   }
+  // Only the selected built-in recipe is carried into a production draft.
+  function scene(params){
+    const cameras={film:'Film cut',locked:'Locked',push:'Push in'};
+    const views={layers:'Compositing',motion:'Cel animation',camera:'Camera direction',sound:'Sound design'};
+    const camera=params.get('camera'),view=params.get('desk'),at=params.get('frame');
+    const stack=params.get('stack'),sound=params.get('mix');
+    if(!Object.hasOwn(cameras,camera)||!Object.hasOwn(views,view)||
+      !/^(?:[0-9]|[1-5][0-9])$/.test(at)||!/^(?:[0-9]|1[0-5]|board)$/.test(stack)||
+      !/^(?:[0-9]|1[0-5])$/.test(sound))return null;
+    const list=(bits,words)=>words.filter((_,i)=>Number(bits)&(1<<i)).join(', ');
+    const layers=stack==='board'?'Storyboard':list(stack,['Harbor','Line art','Cel color','Light & air'])||'Blank sheet';
+    const mix=list(sound,['Wind','Waves','Horn','Paper'])||'Silent';
+    const time='0'+Math.floor(at/24)+':'+String(at%24).padStart(2,'0');
+    const subject=views[view],lens=cameras[camera];
+    const asks={
+      layers:'Please include a layered scene breakdown and a finished composite.',
+      motion:'Please include a storyboard, pencil test and finished 2D character animation.',
+      camera:'Please include a camera comparison for the same performance.',
+      sound:'Please include an effects mix and separate Foley tracks.'
+    };
+    const seed=['Please quote a short animated scene for my brand, like the glance in Last Boat Home.',
+      asks[view],'','Reference frame '+time+' at 24 fps','Camera · '+lens,'Picture · '+layers,
+      'Sound · '+mix,'','Brand, audience and delivery date: '].join('\n');
+    return {label:'Media Lab · '+subject,key:['scene',view,camera,stack,sound,at].join('-'),
+      subject,lens,layers,mix,time,seed};
+  }
   // Only enumerated options are passed. Visitor text is never part of the URL.
   function inquiry(params){
     if(params.get('service')!=='production')return null;
+    if(params.get('pilot')==='scene')return scene(params);
     if(params.get('pilot')==='short')return {
       key:'media-short',label:'Independent short',
       seed:'I’d like to discuss a short animation like the office story. Please include a shot plan and a captioned cut.\n\nMy story and audience: '

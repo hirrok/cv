@@ -176,3 +176,23 @@
 
 .ml video:not([controls])::-webkit-media-controls-start-playback-button {display:none}
 .ml-offer summary {scroll-margin-top:62px}
+/* Only the print is fetched here. The 3D plates load inside the workbench. */
+.ml a.ml-next{
+ display:flex;align-items:center;gap:clamp(12px,2.5vw,26px);margin-top:22px;padding:17px 0;
+ border-block:1px solid var(--fine);text-decoration:none
+}
+.ml-next strong{display:block;margin-top:4px;font:normal clamp(26px,3.7vw,38px)/1.12 var(--book)}
+.ml-next .ml-k{display:block}
+.ml-next .ml-hook{display:block;font-size:14px;margin-top:6px;color:var(--dim)}
+.ml-negative{width:clamp(90px,20%,172px);background:repeating-linear-gradient(to right,#d1aa77 0 5px,#130f0b 5px 11px);padding-block:5px;flex:none;transform:rotate(-3deg);box-shadow:0 3px 9px #0008}
+.ml-negative img{width:100%;height:auto;display:block;filter:sepia(.52);border-block:4px solid #120f0c}
+.ml-arrow{font-size:28px;color:var(--metal);margin-left:auto}
+.ml-next:hover .ml-negative img{filter:none}
+@media(max-width:600px){
+ .ml a.ml-next{gap:10px}
+ .ml-next strong{font-size:23px}
+ .ml-next .ml-k{font-size:10px;letter-spacing:.09em}
+ .ml-next .ml-hook{font-size:12px}
+ .ml-negative{width:24%}
+ .ml-arrow{font-size:19px}
+}

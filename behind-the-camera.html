@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Behind the Camera · An interactive animation studio | Hirro Kuizon</title>
+  <meta name="description" content="Rebuild a shot of Last Boat Home with Hirro Kuizon. Combine cel animation and a 3D harbor, direct the camera, mix the sound and save a shot card.">
+  <meta name="theme-color" content="#181410">
+  <link rel="canonical" href="https://hirrok.github.io/cv/behind-the-camera.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Behind the Camera · Last Boat Home">
+  <meta property="og:description" content="Take apart a 2.5-second animated scene and direct it yourself.">
+  <meta property="og:url" content="https://hirrok.github.io/cv/behind-the-camera.html">
+  <meta property="og:image" content="https://hirrok.github.io/cv/media-lab/mara.webp">
+  <link rel="stylesheet" href="workshop/workshop.css?v=R11">
+  <link rel="stylesheet" href="media-lab/table.css?v=14.3">
+  <script src="media-lab/art.js?v=14.3" defer></script>
+  <script src="media-lab/mix.js?v=14.3" defer></script>
+  <script src="media-lab/projection.js?v=14.3" defer></script>
+  <script src="media-lab/table.js?v=14.3" defer></script>
+</head>
+<body class="bt">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="defs">
+ <defs>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 15 16 3l5 5L9 20l-7 2Z M4 15l5 5m4-14 5 5M3 21l3-1"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="cine" viewBox="0 0 24 24"><rect x="2" y="10" width="14" height="11" rx="1"/><circle cx="6" cy="6" r="3.4"/><circle cx="13" cy="6" r="3.4"/><path d="M16 14l6-3v9l-6-3M5 13h4"/></symbol>
+  <symbol id="audio" viewBox="0 0 24 24"><path d="M2 10v4m4-9v14m4-17v20m4-14v8m4-12v16m4-10v4"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z M16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+  <symbol id="quiet" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z M16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3l15 9-15 9Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7Z" fill="currentColor"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z" fill="currentColor"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 16h18M4 14l6-6 7 7m-2-2 3-3 3 3"/><circle cx="16" cy="7.5" r="1"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+ </defs>
+</svg>
+<main class="desk">
+ <header class="titles">
+  <svg class="bt-stamp" viewBox="0 0 64 56" aria-hidden="true">
+   <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <circle cx="16" cy="15" r="12"/><circle cx="42" cy="15" r="12"/><circle cx="16" cy="15" r="3"/><circle cx="42" cy="15" r="3"/>
+    <path d="M16 3h26M4 28h43v23H4zM47 36l13-7v21l-13-7M9 33h24M9 38h13M1 55h51"/>
+   </g>
+  </svg>
+  <div><div class="kicker">Last Boat Home <span> / </span> The glance</div><h1>Behind the Camera</h1></div>
+  <a class="return" href="media-lab.html">← Media Lab</a>
+ </header>
+ <section class="machine" aria-label="Shot workbench">
+  <div class="monitor">
+   <div class="gate">
+    <img id="still" src="media-lab/mara.webp" alt="Mara looks up from her ticket at the sunset over the harbor." width="1120" height="630">
+    <canvas id="picture" width="1280" height="720" hidden role="img" aria-label="Mara hears a ferry horn, blinks and looks up."></canvas>
+    <button id="gatePlay" class="gate-hit" aria-label="Play shot" hidden tabindex="-1"></button>
+    <span class="flag" id="flag" role="status" hidden></span>
+   </div>
+   <div id="transport" class="transport" hidden>
+    <button class="go" id="run" aria-label="Play shot"><svg><use href="#play"/></svg></button>
+    <button id="backFrame" aria-label="Previous frame"><svg><use href="#prev"/></svg></button>
+    <label class="rail"><span class="sr-only">Frame in a 60-frame shot</span><input type="range" id="clock" min="0" max="59" value="36" step="1"></label>
+    <button id="forwardFrame" aria-label="Next frame"><svg><use href="#next"/></svg></button>
+    <output id="tc" title="Seconds and frames" aria-label="Time in seconds and frames" aria-live="off">01:12</output>
+    <button id="speakerKey" aria-label="Enable sound" aria-pressed="false"><svg><use href="#quiet"/></svg></button>
+   </div>
+   <div class="readout" id="readout" hidden>
+    <span><b class="lamp"></b> <span id="beat">Hold</span></span><span>2.5 sec &nbsp;·&nbsp; 24 fps</span>
+    <button class="link" id="restore"><svg><use href="#reset"/></svg> Reset</button>
+   </div>
+  </div>
+  <div class="console" id="console" hidden>
+   <div class="bank" role="tablist" aria-label="Studio controls">
+    <button role="tab" id="tab-layers" aria-selected="true" aria-controls="panel-layers"><svg><use href="#layers"/></svg>Layers</button>
+    <button role="tab" id="tab-motion" aria-selected="false" tabindex="-1" aria-controls="panel-motion"><svg><use href="#pencil"/></svg>Motion</button>
+    <button role="tab" id="tab-camera" aria-selected="false" tabindex="-1" aria-controls="panel-camera"><svg><use href="#cine"/></svg>Camera</button>
+    <button role="tab" id="tab-sound" aria-selected="false" tabindex="-1" aria-controls="panel-sound"><svg><use href="#audio"/></svg>Sound</button>
+   </div>
+   <section class="panel" id="panel-layers" role="tabpanel" aria-labelledby="tab-layers">
+    <div class="section-title"><h2>Compositing table</h2><button class="link" id="build">Clear layers</button></div>
+    <p id="layerCue">Tap Cel color to reveal the ink.</p>
+    <div class="passes">
+     <button data-layer="1" aria-pressed="true"><canvas width="144" height="81"></canvas><span>Harbor<small>3D environment</small></span><i></i></button>
+     <button data-layer="2" aria-pressed="true"><canvas width="144" height="81"></canvas><span>Line art<small>2D drawing</small></span><i></i></button>
+     <button data-layer="4" aria-pressed="true"><canvas width="144" height="81"></canvas><span>Cel color<small>Paint &amp; shade</small></span><i></i></button>
+     <button data-layer="8" aria-pressed="true"><canvas width="144" height="81"></canvas><span>Light &amp; air<small>Glow, gulls, dust</small></span><i></i></button>
+    </div>
+   </section>
+   <section class="panel" id="panel-motion" role="tabpanel" aria-labelledby="tab-motion" hidden>
+    <div class="section-title"><h2>Animation desk</h2><span class="bt-tag">2D cels</span></div>
+    <p>Trace the glance from four poses to 30 drawings.</p>
+    <div class="take">
+     <button data-pass="boards">Boards</button><button data-pass="pencil">Pencils</button><button data-pass="color">Final</button>
+    </div>
+    <div class="poses">
+     <button data-pose="0"><canvas width="192" height="108"></canvas>Wait</button><button data-pose="12"><canvas width="192" height="108"></canvas>Blink</button>
+     <button data-pose="18"><canvas width="192" height="108"></canvas>Look up</button><button data-pose="30"><canvas width="192" height="108"></canvas>Hold</button>
+    </div>
+    <p class="note" id="exposure"></p>
+   </section>
+   <section class="panel" id="panel-camera" role="tabpanel" aria-labelledby="tab-camera" hidden>
+    <div class="section-title"><h2>Camera room</h2><button class="link" id="guides" aria-pressed="false">+ Guides</button></div>
+    <p>Same glance. How close should we get?</p>
+    <div class="lens">
+     <button data-camera="locked"><canvas width="180" height="102"></canvas><span>Locked<small>Let the gesture lead.</small></span></button>
+     <button data-camera="film"><canvas width="180" height="102"></canvas><span>Film cut<small>Ease back with the breeze.</small></span></button>
+     <button data-camera="push"><canvas width="180" height="102"></canvas><span>Push in<small>Move in as she looks up.</small></span></button>
+    </div>
+   </section>
+   <section class="panel" id="panel-sound" role="tabpanel" aria-labelledby="tab-sound" hidden>
+    <div class="section-title"><h2>Sound booth</h2><button id="listen" class="link">Play mix</button></div>
+    <p>Tap to mute. Solo isolates one track.</p>
+    <div class="channels"></div>
+    <p class="note">Paper borrows the rustle from the ticket shot.</p>
+   </section>
+  </div>
+  <div id="fallback">
+   <h2>Inside the shot</h2>
+   <p>The ferry horn sounds. Mara blinks and looks up. Her hair and scarf move against a 3D harbor. Her performance is drawn in 2D, one drawing for every two frames.</p>
+   <p><a href="media-lab/traveler.mp4">Watch the traveler cut</a></p>
+   <p><a href="work.html?service=production#brief">Start a production brief</a></p>
+  </div>
+ </section>
+ <footer class="offer" id="offer" hidden>
+  <div><span class="kicker">Hirro Kuizon &nbsp; / &nbsp; Media Lab</span><p>Keep your frame or use it to start a brief.</p></div>
+  <button class="cardKey" id="makeCard" aria-haspopup="dialog"><svg><use href="#card"/></svg>Shot card</button>
+  <a class="quote" href="work.html?service=production#brief">Make a scene like this <span>→</span></a>
+ </footer>
+ <div class="sr-only" id="action" role="status"></div>
+</main>
+<dialog id="print" aria-labelledby="card-title">
+ <div><h2 id="card-title">Your shot card</h2><button id="close" aria-label="Close shot card">×</button></div>
+ <img id="proof" alt="Your selected frame with camera, drawing, layer and sound settings.">
+ <p id="saveTip">Keep the image or start an editable brief with these settings.</p>
+ <div><a id="save" download="Last-Boat-Home.png">Save PNG ↓</a><a class="quote" href="work.html?service=production#brief">Start brief →</a></div>
+</dialog>
+</body>
+</html>

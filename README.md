@@ -10,6 +10,17 @@ The homepage uses illustrated links to the CV, case studies, Media Lab, Field Jo
 
 The wall photographs open the [Media Lab](media-lab.html) Director’s Chair. The AM radio above the SLR opens [Ibig Sabihin on Apple Podcasts](https://podcasts.apple.com/ph/podcast/ibig-sabihin/id1696273985). The SLR opens YouTube. The [Ibig Sabihin listening guide](media-lab/ibig-sabihin.html) links to both podcast episodes. The former journal address redirects old bookmarks. Keep redirects out of the sitemap.
 
+## Behind the Camera · R14.3
+
+Both Media Lab views lead to the [shot workbench](behind-the-camera.html). It opens on Mara’s glance from *Last Boat Home*. The two complete films and the room stay independent of the editor. Serve over HTTP for image export. A browser that blocks canvas export in a local checkout can still save shot notes.
+
+- **Layers** toggles the harbor, ink, cel color and atmosphere. Clear the stack and use **Add next** to rebuild it.
+- **Motion** compares a four-pose study, the pencil pass and the final shot. The 2D performance holds each drawing for two frames. The environment runs at 24 fps.
+- **Camera** compares the original move with a locked view and a push-in. Pause on a frame to preserve it across lenses. Framing guides stay out of exports.
+- **Sound** lets visitors audition wind, waves and ferry horn separately. The paper cue borrows a rustle from the ticket shot. Visits start muted. The monitor can be muted independently of the selected mix.
+
+The workbench loads only the selected camera’s three WebP sheets. Each contains twenty 768 × 432 pictures from the 3D renderer, arranged five across. The 2D vector drawing, birds and lighting are composited in the browser. The sound is synthesized locally. A shot card saves a PNG. The production link passes enumerated options to an editable brief. No picture, sound or visitor text is uploaded.
+
 ## Media Lab · R14.2.1
 
 The wall photographs and [Media Lab](media-lab.html) show the same player. Edit the marked projection block on the standalone page, then run `python3 scripts/sync_media.py` to update the dialog. Run `python3 scripts/check_site.py` to catch drift. The theater works on a static server without a build step.

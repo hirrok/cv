@@ -1,5 +1,5 @@
-/* The same fitted projection console is used on the shelf and at the direct URL. */
-.ml-page,#inspect[data-view=media] {
+/* Last Boat Home · Director’s Chair and the two filmmaking tools. */
+.ml-page {
   color-scheme:dark;
   background:radial-gradient(ellipse at 25% 0%,#3b2a1c,transparent 57%),#151410;
   color:#f9e9cd;
@@ -7,14 +7,12 @@
 }
 .ml-page { min-height:100vh; padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(14px,env(safe-area-inset-left)) }
 .ml-skip:not(:focus) { position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden }
-#inspect[data-view=media] {width:min(96vw,1150px);border-color:#998061}
 .ml {
   --metal:#edc387; --fine:#9b805774; --dim:#d4c5ad; --book:Georgia,'Times New Roman',serif;
   --label:var(--ribbon,'Courier New',monospace);
   color:#ffeed4; margin:auto; max-width:1104px; padding:clamp(16px,3.4vw,52px) 0 28px;
   font:16px/1.53 var(--label); overflow-wrap:anywhere;
 }
-#inspect .ml { padding:16px clamp(12px,2.7vw,32px) 24px }
 .ml [hidden]{display:none!important}
 .ml :is(article,figure,h1,h2,h3,h4,p,button,ul,ol,li) {padding:0;margin:0}
 .ml :is(a,button,summary,select) {color:inherit;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -24,16 +22,9 @@
 .ml-mast,.ml-base,.ml-meter,.ml-actions,.ml-keys a,.ml summary {display:flex;align-items:center}
 .ml-mast {gap:18px;margin:0 0 clamp(20px,3vw,36px)}
 .ml-rule {height:5px;flex:1;border-block:1px solid var(--fine)}
-.ml-mark {width:clamp(44px,5.6vw,76px);color:var(--metal);transform:rotate(-8deg);flex-shrink:0}
 .ml-k,.ml-meter,.ml-sub,.ml-strip figcaption {font:normal 12px/1.4 var(--label);color:var(--metal);letter-spacing:.12em;text-transform:uppercase}
-.ml-mast .ml-k {font-size:13px;letter-spacing:.2em;display:block}
-.ml .ml-mast :is(h1,h2) {font:normal clamp(36px,5vw,61px)/1.04 var(--book);letter-spacing:-.045em;color:#fff0d9}
-.ml-mast .ml-exit {font-size:14px;min-height:44px;display:flex;align-items:center;text-decoration:none;color:var(--metal)}
-#inspect .ml-exit {display:none}
-#inspect .ml-mast {padding:0 48px 0 0;margin-bottom:17px}
-#inspect:has(.back:not(:disabled)) .ml-mast {padding-left:84px}
-#inspect .ml-mast h2 {font-size:clamp(29px,4vw,42px)}
-#inspect .ml-mark {max-width:55px}
+.ml .ml-mast h1 {font:normal clamp(23px,5vw,43px)/1.08 var(--book);letter-spacing:-.036em;color:#fff0d9;text-align:right}
+.ml-mast .ml-exit {flex:none;font-size:14px;min-height:44px;display:flex;align-items:center;text-decoration:none;color:var(--metal)}
 .ml .ml-unit {
   background:radial-gradient(ellipse at 75% 0,#43342a61,transparent 70%),linear-gradient(116deg,#29241d,#1c1916);
   padding:clamp(14px,2.25vw,30px);border:1px solid #987955;outline:1px solid #563e25;outline-offset:-6px;
@@ -150,16 +141,14 @@
   .ml-offer summary {display:grid;grid-template-columns:1fr auto;gap:0 6px}
   .ml-offer summary:after {grid-column:2;grid-row:1/3}
   .ml-offer summary {justify-content:space-between;padding-inline:11px}
-  #inspect:has(.back:not(:disabled)) .ml-mark {display:none}
   .ml .ml-panel :is(h2,h3) {margin:6px 0}
   .ml details.ml-breakdown {margin-top:12px}
 }
 @media(max-width:385px){
   .ml-keys a {font-size:16px;padding:8px 6px;gap:4px}
   .ml-keys i {display:none}
-  .ml .ml-mast .ml-k,.ml .ml-exit {font-size:11px}
+  .ml .ml-exit {font-size:11px}
   .ml .ml-offer summary {font-size:18px}
-  .ml-mark {width:37px}
 }
 @media(max-width:345px){
   .ml-keys {grid-template-columns:1fr}
@@ -168,9 +157,7 @@
   .ml-strip figcaption {display:none}
 }
 @media(prefers-reduced-motion:no-preference){
-  .ml-mark,.ml-cover .ml-circle,.ml-keys a {transition:filter .2s,transform .28s}
-  .ml[data-playing] .ml-mark {animation:ml-turn 5s linear infinite}
-  @keyframes ml-turn {to {transform:rotate(352deg)}}
+  .ml-cover .ml-circle,.ml-keys a {transition:filter .2s,transform .28s}
   .ml-keys a:active {transform:translateY(2px)}
 }
 
@@ -199,42 +186,3 @@
 .ml .ml-next+.ml-next{border-top:0;margin-top:0}
 .ml .ml-edit .ml-negative{transform:rotate(2.5deg)}
 .ml .ml-edit .ml-negative img{filter:none}
-
-/* Product Spotlight. Only the cover loads in the screening room. */
-.ml a.ml-spotlight{
- --spot:#13110e;--pad:clamp(17px,4vw,34px);
- display:grid;grid-template-columns:minmax(0,1fr);align-items:center;isolation:isolate;
- background:var(--spot);margin:clamp(22px,3.3vw,36px) 0 8px;border:1px solid var(--fine);
- color:#fff3dc;text-decoration:none;overflow:hidden
-}
-.ml-spot-cap,.ml-spot-spec{font:normal 12px/1.4 var(--label);letter-spacing:.105em;text-transform:uppercase;color:var(--metal)}
-.ml-spot-cap{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:0 var(--pad);padding:19px 0 16px}
-.ml-spot-cap span{flex:1;height:5px;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 11px);opacity:.63}
-.ml-spot-cover{position:relative;display:block;overflow:hidden}
-.ml-spot-cover img{display:block;width:100%;height:auto}
-.ml-spot-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--spot),transparent 23%,transparent 93%,#17130e55)}
-.ml-spot-copy{display:block;position:relative;padding:0 var(--pad) 23px}
-.ml-spot-spec{display:block}
-.ml-spot-copy strong{display:block;font:normal clamp(31px,9.5vw,46px)/1.13 var(--book);margin:7px 0 5px;letter-spacing:-.035em}
-.ml-spot-line{display:block;font:normal clamp(14px,3.9vw,17px)/1.45 Arial,sans-serif;color:#e2dacd}
-.ml-spot-go{border-top:1px solid var(--fine);margin-top:19px;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:normal 21px/1.2 var(--book);color:var(--metal)}
-.ml-spot-go span{font-size:24px;line-height:1}
-.ml-spotlight:is(:focus-visible,:hover) .ml-spot-go{color:#fff4da}
-.ml a.ml-spotlight:is(:focus-visible,:hover){border-color:var(--metal)}
-@media(max-width:540px){
- .ml-spot-cap,.ml-spot-spec{font-size:clamp(10px,2.85vw,12px);letter-spacing:.07em}
- .ml-spot-cap{gap:9px}
- .ml-spot-go{font-size:19px}
-}
-@media(min-width:820px){
- .ml a.ml-spotlight{grid-template-columns:53% minmax(0,1fr)}
- .ml-spot-cap{border-bottom:1px solid var(--fine)}
- .ml-spot-cover:after{background:linear-gradient(90deg,transparent 81%,var(--spot))}
- .ml-spot-copy{padding-block:24px}
- .ml-spot-copy strong{font-size:clamp(31px,4.1vw,49px)}
-}
-@media(prefers-reduced-motion:no-preference) and (hover:hover){
- .ml-spot-cover img,.ml-spot-go span{transition:transform .48s ease}
- .ml-spotlight:hover .ml-spot-cover img{transform:scale(1.04)}
- .ml-spotlight:hover .ml-spot-go span{transform:translateX(4px)}
-}

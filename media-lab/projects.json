@@ -1,0 +1,24 @@
+[
+  {
+    "id": "last-boat-home",
+    "title": "Last Boat Home",
+    "category": "Animated ad",
+    "duration": "00:15",
+    "cover": "media-lab/mara.webp",
+    "width": 1120,
+    "height": 630,
+    "hook": "Which opening makes you stay?",
+    "page": "last-boat-home.html"
+  },
+  {
+    "id": "product-spotlight",
+    "title": "HABI PAIR 64",
+    "category": "Product Spotlight",
+    "duration": "01:00",
+    "cover": "media-lab/habi/cover.webp",
+    "width": 1200,
+    "height": 676,
+    "hook": "Double the memory. Keep two sticks.",
+    "page": "product-spotlight.html"
+  }
+]

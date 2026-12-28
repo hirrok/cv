@@ -8,11 +8,11 @@ Serve locally with `python -m http.server 8000`. There is no build step.
 
 The homepage uses illustrated links to the CV, case studies, Media Lab, Field Journal, Systems Lab, contact and Classic. The brass paperweight on the drawing opens the index. The archive, desk and bench support touch scrolling and keyboard movement. Direct links remain usable without a dialog. The project brief stays on the visitor’s device.
 
-The wall photographs open the [Media Lab](media-lab.html) Director’s Chair. The AM radio above the SLR opens [Ibig Sabihin on Apple Podcasts](https://podcasts.apple.com/ph/podcast/ibig-sabihin/id1696273985). The SLR opens YouTube. The [Ibig Sabihin listening guide](media-lab/ibig-sabihin.html) links to both podcast episodes. The former journal address redirects old bookmarks. Keep redirects out of the sitemap.
+The wall photographs open the [Media Lab](media-lab.html) project gallery. The AM radio above the SLR opens [Ibig Sabihin on Apple Podcasts](https://podcasts.apple.com/ph/podcast/ibig-sabihin/id1696273985). The SLR opens YouTube. The [Ibig Sabihin listening guide](media-lab/ibig-sabihin.html) links to both podcast episodes. The former journal address redirects old bookmarks. Keep redirects out of the sitemap.
 
 ## The Cutting Room · R14.4
 
-Open [The Cutting Room](cutting-room.html) from the wall photographs or the Media Lab. It carries the Director’s Chair opening and format into the edit. The four selectors offer 36 versions of *Last Boat Home*. Each has its own framing, shot order, timing and end card. Select a still to play from that shot. Changing the message previews the final card. Play starts at the opening.
+Open [The Cutting Room](cutting-room.html) from [Last Boat Home](last-boat-home.html). It carries the Director’s Chair opening and format into the edit. The four selectors offer 36 versions of *Last Boat Home*. Each has its own framing, shot order, timing and end card. Select a still to play from that shot. Changing the message previews the final card. Play starts at the opening.
 
 Serve over HTTP. Each shape loads one bundle in `media-lab/cuts/` on first use. The browser assembles the chosen native H.264/AAC preview from the shared data. The edits run at 24 fps. The 960 × 540, 540 × 960 and 720 × 720 previews are smaller than the proposed delivery sizes in the plan.
 
@@ -20,7 +20,7 @@ Add up to six distinct cuts. The plan stays in this tab when session storage is 
 
 ## Behind the Camera · R14.3
 
-Both Media Lab views lead to the [shot workbench](behind-the-camera.html). It opens on Mara’s glance from *Last Boat Home*. The two complete films and the room stay independent of the editor. Serve over HTTP for image export. A browser that blocks canvas export in a local checkout can still save shot notes.
+Open the [shot workbench](behind-the-camera.html) from [Last Boat Home](last-boat-home.html). It opens on Mara’s glance from *Last Boat Home*. The two complete films and the room stay independent of the editor. Serve over HTTP for image export. A browser that blocks canvas export in a local checkout can still save shot notes.
 
 - **Layers** toggles the harbor, ink, cel color and atmosphere. Clear the stack and use **Add next** to rebuild it.
 - **Motion** compares a four-pose study, the pencil pass and the final shot. The 2D performance holds each drawing for two frames. The environment runs at 24 fps.
@@ -29,9 +29,15 @@ Both Media Lab views lead to the [shot workbench](behind-the-camera.html). It op
 
 The workbench loads only the selected camera’s three WebP sheets. Each contains twenty 768 × 432 pictures from the 3D renderer, arranged five across. The 2D vector drawing, birds and lighting are composited in the browser. The sound is synthesized locally. A shot card saves a PNG. The production link passes enumerated options to an editable brief. No picture, sound or visitor text is uploaded.
 
-## Media Lab · R14.2.1
+## Media Lab · R14.6 Project Gallery
 
-The wall photographs and [Media Lab](media-lab.html) show the same player. Edit the marked projection block on the standalone page, then run `python3 scripts/sync_media.py` to update the dialog. Run `python3 scripts/check_site.py` to catch drift. The theater works on a static server without a build step.
+The workshop and [Media Lab](media-lab.html) share one poster per project. [Last Boat Home](last-boat-home.html) includes Director’s Chair, Behind the Camera and The Cutting Room. [HABI PAIR 64](product-spotlight.html) includes Product Spotlight and Component Studio. Each tool returns to its project. Both projects link back to their own poster. The gallery works on a static server and loads no films.
+
+To add an experiment, give it a dedicated HTML page, a WebP cover and a link back to `media-lab.html#id` using its permanent gallery ID. Add a record to [projects.json](media-lab/projects.json) in display order. Include the ID, title, category, duration in MM:SS, cover path, intrinsic width and height, one short hook and the page path. Add the destination to the sitemap. Run `python3 scripts/sync_media.py` to regenerate both views and commit the catalog with both HTML files. Use `python3 scripts/sync_media.py --check` for a read-only comparison.
+
+Run `python3 scripts/check_site.py` and `node scripts/test-brief.cjs` in a full checkout. Check both gallery entrances on a phone, rotate it, visit each tool and follow its return link. Verify the selected opening, treatment and camera settings and that returning keeps playback stopped.
+
+### Last Boat Home
 
 *Last Boat Home* is an original fictional ad for Tala Bay Island Ferries. Both H.264/AAC files run 15 seconds at 24 fps. The first pair of shots changes order, including the horn and paper cues. The MP4s load only on request. The [office animation](production.html) and podcast guide keep their existing URLs for bookmarks.
 
@@ -107,6 +113,6 @@ The page includes an interactive turntable with an image fallback, a 37-position
 
 ### R14.5c · Product Spotlight
 
-Both Media Lab views feature [HABI PAIR 64](product-spotlight.html) below the two filmmaking tools. The Spotlight page shows the approved 60-second film, compares 32 GB with 64 GB and explains a fictional replacement-first trade-in. The camera opens the existing studio with the selected angle and light. A direct visit to Component Studio still opens its Product view. Contact options draft production inquiries locally.
+The [HABI PAIR 64](product-spotlight.html) poster opens Product Spotlight. The Spotlight page shows the approved 60-second film, compares 32 GB with 64 GB and explains a fictional replacement-first trade-in. The camera opens the existing studio with the selected angle and light. A direct visit to Component Studio still opens its Product view. Contact options draft production inquiries locally.
 
-Edit the feature in the marked block of `media-lab.html`, then run `python3 scripts/sync_media.py`. The Spotlight uses the existing HABI images, geometry, fonts, films and inspection terms. Run `node scripts/test-spotlight.cjs` for focused checks and `python3 scripts/check_site.py` in a complete checkout. On a phone, check both entry points, film framing, the studio round trip and the local brief.
+The Spotlight uses the existing HABI images, geometry, fonts, films and inspection terms. Run `node scripts/test-spotlight.cjs` for focused checks and `python3 scripts/check_site.py` in a complete checkout. On a phone, check both entry points, film framing, the studio round trip and the local brief.

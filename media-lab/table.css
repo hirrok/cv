@@ -259,3 +259,11 @@
 }
 @media(max-width:345px){.bt .readout .link svg{display:none}.bt .readout .link{justify-content:flex-end}}
 @media(max-height:550px) and (orientation:landscape){.bt .readout{display:none}}
+
+/* Keep the return control legible next to the tool name on a phone. */
+.bt .return[data-boat-return]{min-height:44px;gap:6px;white-space:nowrap}
+.bt .return[data-boat-return] span+span{display:none}
+@media(max-width:580px){
+ .bt .return[data-boat-return] span:first-child{display:none}
+ .bt .return[data-boat-return] span+span{display:inline}
+}

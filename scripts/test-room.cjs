@@ -33,21 +33,11 @@ class Element {
   append() {}
   click() { this.onclick(); }
   querySelector(k) {
-    assert.doesNotMatch(k, /ml-poster|ml-small/, 'The screening room has a single player');
-    const value = k === '[data-goal]' ? 'place' : k === '[data-format]' ? 'wide' : '';
+    const value = '';
     return this.children[k] ??= new Element({value});
   }
   querySelectorAll(k) {
-    if (k === 'video' && this.children['.ml']) {
-      const lab = this.children['.ml'];
-      return [lab.querySelector('.ml-gate video')];
-    }
-    if (k === '.ml-keys [data-cut]') return ['ticket','traveler'].map(cut => {
-      const key = this.querySelector('key-' + cut);
-      key.dataset.cut = cut;
-      key.setAttribute('href', 'media-lab/' + cut + '.mp4');
-      return key;
-    });
+    if (k === 'video' && this.children.video) return [this.children.video];
     return [];
   }
   play() { this.playing = true; return Promise.resolve(); }
@@ -65,8 +55,12 @@ room.querySelectorAll = s => s === '.place' ? stations : [];
 document.body = {classList:{contains: () => false}};
 document.createElement = () => new Element();
 document.createTextNode = text => text;
-const media = fs.readFileSync(__dirname + '/../media-lab/projection.js', 'utf8');
-vm.runInNewContext(media + '\n' + fs.readFileSync(__dirname + '/../workshop/room.js', 'utf8'), {
+const markup = fs.readFileSync(__dirname + '/../index.html', 'utf8');
+const gallery = markup.match(/<template id="sheet-media">([\s\S]*?)<\/template>/)[1];
+const catalog = JSON.parse(fs.readFileSync(__dirname + '/../media-lab/projects.json', 'utf8'));
+get('sheet-media').content.cloneNode = () => new Element({html: gallery});
+get('object').append = fragment => { get('object').fragment = fragment; };
+vm.runInNewContext(fs.readFileSync(__dirname + '/../workshop/room.js', 'utf8'), {
   URLSearchParams,
   document, window, location, URL, setTimeout, clearTimeout,
   requestAnimationFrame: fn => fn(), cancelAnimationFrame() {},
@@ -138,17 +132,22 @@ assert.ok(get('back').disabled);
 assert.equal(document.fire('keydown', {key: 'ArrowRight'}), false);
 inspector.scrollTop = 80;
 follow('work');
+// Switching sheets stops any playing clip. The gallery itself has no player.
+const clip = get('object').querySelector('video');
+clip.play();
 follow('media', 'media-lab.html');
-const lab = get('object').querySelector('.ml');
-const spot = lab.querySelector('.ml-gate video');
-assert.equal(spot.src, undefined);
-lab.querySelector('key-traveler').fire('click');
-assert.ok(spot.playing && spot.controls);
-assert.equal(spot.src, 'media-lab/traveler.mp4');
-lab.querySelector('key-ticket').fire('click');
-assert.equal(spot.src, 'media-lab/ticket.mp4');
+assert.equal(clip.playing, false);
+const sheet = get('object').fragment.html;
+assert.equal(sheet, gallery);
+assert.doesNotMatch(sheet, /<(video|audio|iframe)\b|data-cut=|data-open=/);
+const posters = [...sheet.matchAll(/<a\b[^>]*class="lab-poster"[^>]*href="([^"]+)"/g)];
+assert.deepEqual(posters.map(m => m[1]), catalog.map(p => p.page));
+for (const [, href] of posters) {
+  const target = new Element({href});
+  target.closest = selector => selector === 'a[href]' ? target : null;
+  assert.equal(document.fire('click', {target}), false, href + ' uses normal navigation');
+}
 get('back').click();
-assert.equal(spot.playing, false);
 assert.equal(inspector.dataset.view, 'work');
 get('back').click();
 assert.equal(inspector.scrollTop, 80);
@@ -213,5 +212,5 @@ for (const [width, step, center, end] of [[375,406,406,812], [768,620,546,1092]]
   assert.equal(room.scrollLeft, 0);
 }
 console.log('PASS: shared panorama snap points on tall phones and portrait tablets.');
-console.log('PASS: room controls, object discovery, media pause, Back, focus, brief drafts, native links and wide layout.');
+console.log('PASS: room controls, object discovery, media pause, gallery posters, Back, focus, brief drafts, native links and wide layout.');
 require('./test-ambience.cjs');

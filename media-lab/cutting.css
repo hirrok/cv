@@ -306,3 +306,11 @@ dialog :focus-visible{outline-color:#884624}
  input:checked+span,.gold{outline:2px solid Highlight}
  .print{forced-color-adjust:none}
 }
+
+/* Keep the return control legible next to the tool name on a phone. */
+.exit[data-boat-return]{min-height:44px;gap:6px;white-space:nowrap}
+.exit[data-boat-return] span+span{display:none}
+@media(max-width:580px){
+ .exit[data-boat-return] span:first-child{display:none}
+ .exit[data-boat-return] span+span{display:inline}
+}

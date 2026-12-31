@@ -110,7 +110,7 @@ To rebuild the PDF, install ReportLab, lxml and Liberation Sans. Set `CV_FONT_DI
 
 ## Release checks
 
-The read-only [Portfolio checks](.github/workflows/portfolio.yml) workflow runs on pull requests to `main`. Run the same tests from the repo root with Node 20+, Python 3, lxml and Poppler utilities.
+The read-only [Portfolio checks](.github/workflows/portfolio.yml) workflow runs on pull requests to `main` and again on every push to `main`. GitHub Pages publishes `main` without waiting for it, so open a pull request and merge once the checks pass. Run the same tests from the repo root with Node 20+, Python 3, lxml and Poppler utilities.
 
 ```sh
 node workshop/test-logic.cjs
@@ -119,6 +119,10 @@ node scripts/test-brief.cjs
 python3 scripts/check_site.py
 python3 -B scripts/test_counts.py
 ```
+
+To undo a release, revert its commit on `main`. Pages then publishes the previous version.
+
+When a stylesheet, script or image changes, give it a new `?v=` value and use that value on every page that loads it. The checks fail if two pages ask for different versions, or if a career figure in `cv.html` is missing from the home page, `workshop/workshop.js` or Classic.
 
 These checks cover the workshop controls, native content, public indexing, demo calculations, inquiry drafts, local destinations, and PDF text and links. Check the live download, touch and keyboard navigation, film playback, and narrow screens in a browser after deployment.
 

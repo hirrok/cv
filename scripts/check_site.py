@@ -114,6 +114,31 @@ for name in ["classic.html", "index.html"]:
 print(f"PASS: full web CV text, two pages, {len(actual)} unique public links and role parity.")
 
 
+# cv.html is the master for career facts. A figure changed there must change in every copy.
+figures = r"\d[\d,.]*[KM%](?!\w)|\d{1,3}(?:,\d{3})+|\d+(?= search clicks)"
+facts = set(re.findall(figures, cv.find(".//main").text_content()))
+assert {"51K", "224.5K", "30K", "135K", "639", "47,814", "1.34%"} <= facts, facts
+records = {name: " ".join(pages[name].find("body").itertext()) for name in ("index.html", "classic.html")}
+records["workshop/workshop.js"] = (root / "workshop/workshop.js").read_text(encoding="utf-8")
+for name, record in records.items():
+    # Classic has never listed the Instagram audience.
+    for fact in facts - ({"22K"} if name == "classic.html" else set()):
+        assert re.search(r"(?<![\d.,])" + re.escape(fact) + r"(?!\w)", record), f"{name} is missing {fact} from cv.html"
+print(f"PASS: {len(facts)} career figures match across the CV, home page and Classic.")
+
+# One file must have one version tag, or a returning visitor can load a stale copy.
+versions = {}
+for source in [*root.glob("*.html"), *root.glob("*/*.html"), *root.glob("*/*.css"), *root.glob("*/*/*.css")]:
+    for path, tag in re.findall(r"""["'(]([^"'()\s:?]+\.(?:css|js|webp|jpg))(?:\?v=([^"')\s]+))?["')]""",
+                                source.read_text(encoding="utf-8")):
+        asset = (source.parent / path).resolve()
+        assert asset.is_file(), (source.relative_to(root).as_posix(), path)
+        versions.setdefault(asset, {}).setdefault(tag, source.relative_to(root).as_posix())
+for asset, tags in versions.items():
+    assert len(tags) == 1, f"{asset.relative_to(root).as_posix()} has several versions: {tags}"
+print(f"PASS: {len(versions)} styles, scripts and images each use one version.")
+
+
 # Keep public shortcuts and service choices aligned with the actual brief.
 home = pages["index.html"]
 assert not home.xpath("//nav | //div[@class='wayfinding']")

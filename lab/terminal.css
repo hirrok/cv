@@ -9,7 +9,7 @@
 body{margin:0;background:#231a12;color:var(--ink);font:1rem/1.48 var(--mono);overflow-wrap:anywhere;isolation:isolate}
 body::before{content:"";position:fixed;inset:-6px;z-index:-1;background:
   linear-gradient(0deg,#0f0a07ba,transparent 74%),radial-gradient(ellipse at 58% 35%,#57330819,#160f09a0 96%),
-  url('../workshop/panorama.webp') 89% 54% / cover no-repeat;filter:blur(3px)}
+  url('../workshop/panorama.webp?v=R13.7') 89% 54% / cover no-repeat;filter:blur(3px)}
 a,button,input,textarea,select,summary{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 a,button,summary{cursor:pointer}
 a{color:inherit;text-underline-offset:4px}
